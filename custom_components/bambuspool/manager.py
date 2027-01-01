@@ -90,6 +90,69 @@ class BambuSpoolManager:
         self._hms_pending_tasks: dict[str, asyncio.Task[Any]] = {}
         self._hms_last_notified: dict[str, float] = {}
 
+    def _n(self, key: str, **kwargs: Any) -> str:
+        """Return localized notification string (nl/en/de/fr)."""
+        pref = str(self.settings.get("language") or "auto").lower()
+        lang = pref if pref in {"nl", "en", "de", "fr"} else str(getattr(self.hass.config, "language", "en") or "en")[:2].lower()
+        if lang not in {"nl", "en", "de", "fr"}:
+            lang = "en"
+        table = {
+            "nl": {
+                "hms_title": "BambuSpool: Fout op {printer}",
+                "hms_msg": "Er is een HMS- of printfout gedetecteerd op {printer}.",
+                "insuff_title": "BambuSpool: Te weinig filament ({printer})",
+                "insuff_msg": "Print vereist {needed} g, maar spoel #{sid} heeft nog {rem} g.",
+                "low_title": "BambuSpool: Spoel #{sid} bijna leeg",
+                "low_msg": "{name} (#{sid}) staat nu op {rem} g (drempel: {thresh} g).",
+                "status_failed": "mislukt ({pct}%)",
+                "status_done": "voltooid",
+                "print_title": "BambuSpool: Print {status}",
+                "dry_title": "BambuSpool: Droogsessie voltooid",
+                "dry_msg": "Droogsessie op {source} is afgerond.",
+            },
+            "en": {
+                "hms_title": "BambuSpool: Error on {printer}",
+                "hms_msg": "An HMS or print error was detected on {printer}.",
+                "insuff_title": "BambuSpool: Insufficient filament ({printer})",
+                "insuff_msg": "Print requires {needed} g, but spool #{sid} only has {rem} g left.",
+                "low_title": "BambuSpool: Spool #{sid} low stock",
+                "low_msg": "{name} (#{sid}) is now at {rem} g (threshold: {thresh} g).",
+                "status_failed": "failed ({pct}%)",
+                "status_done": "completed",
+                "print_title": "BambuSpool: Print {status}",
+                "dry_title": "BambuSpool: Drying session finished",
+                "dry_msg": "Drying session on {source} has finished.",
+            },
+            "de": {
+                "hms_title": "BambuSpool: Fehler auf {printer}",
+                "hms_msg": "Ein HMS- oder Druckfehler wurde auf {printer} erkannt.",
+                "insuff_title": "BambuSpool: Zu wenig Filament ({printer})",
+                "insuff_msg": "Druck benötigt {needed} g, aber Spule #{sid} hat nur noch {rem} g.",
+                "low_title": "BambuSpool: Spule #{sid} fast leer",
+                "low_msg": "{name} (#{sid}) hat noch {rem} g (Schwelle: {thresh} g).",
+                "status_failed": "fehlgeschlagen ({pct}%)",
+                "status_done": "abgeschlossen",
+                "print_title": "BambuSpool: Druck {status}",
+                "dry_title": "BambuSpool: Trocknung abgeschlossen",
+                "dry_msg": "Trocknungsvorgang auf {source} ist abgeschlossen.",
+            },
+            "fr": {
+                "hms_title": "BambuSpool : Erreur sur {printer}",
+                "hms_msg": "Une erreur HMS ou d'impression a été détectée sur {printer}.",
+                "insuff_title": "BambuSpool : Filament insuffisant ({printer})",
+                "insuff_msg": "L'impression nécessite {needed} g, mais la bobine #{sid} n'a que {rem} g.",
+                "low_title": "BambuSpool : Bobine #{sid} presque vide",
+                "low_msg": "{name} (#{sid}) est à {rem} g (seuil : {thresh} g).",
+                "status_failed": "échouée ({pct}%)",
+                "status_done": "terminée",
+                "print_title": "BambuSpool : Impression {status}",
+                "dry_title": "BambuSpool : Séchage terminé",
+                "dry_msg": "La session de séchage sur {source} est terminée.",
+            },
+        }
+        tmpl = table[lang].get(key, table["en"].get(key, key))
+        return tmpl.format(**kwargs)
+
     @property
     def cfg(self) -> dict[str, Any]:
         """Merged entry data + options."""
@@ -681,8 +744,8 @@ class BambuSpoolManager:
         self._hms_last_notified[eid] = now
         p_name = self._printer_display_name(px, use_scale_name=False)
         await self._async_send_notification(
-            f"BambuSpool: Fout op {p_name}",
-            f"Er is een HMS- of printfout gedetecteerd op {p_name}.",
+            self._n("hms_title", printer=p_name),
+            self._n("hms_msg", printer=p_name),
         )
 
     async def _async_on_printer_status_change(
@@ -748,8 +811,8 @@ class BambuSpoolManager:
             if 0 < rem_g < needed_g:
                 p_name = self._printer_display_name(px, use_scale_name=False)
                 await self._async_send_notification(
-                    f"BambuSpool: Te weinig filament ({p_name})",
-                    f"Print vereist {needed_g:.1f} g, maar spoel #{sid} heeft nog {rem_g:.1f} g.",
+                    self._n("insuff_title", printer=p_name),
+                    self._n("insuff_msg", needed=f"{needed_g:.1f}", sid=sid, rem=f"{rem_g:.1f}"),
                 )
 
     async def _async_finalize_print(self, px: str, failed: bool) -> None:
@@ -866,15 +929,19 @@ class BambuSpoolManager:
                 if 0 <= rem <= low_threshold:
                     name = self.spools_by_id.get(sid, {}).get("filament_name", f"#{sid}")
                     await self._async_send_notification(
-                        f"BambuSpool: Spoel #{sid} bijna leeg",
-                        f"{name} (#{sid}) staat nu op {rem:.0f} g (drempel: {low_threshold:.0f} g).",
+                        self._n("low_title", sid=sid),
+                        self._n("low_msg", name=name, sid=sid, rem=f"{rem:.0f}", thresh=f"{low_threshold:.0f}"),
                     )
 
         if self.settings.get("notifyPrintDone", False):
             p_full = self._printer_display_name(px, use_scale_name=False)
-            status_lbl = f"mislukt ({prog_pct:.0f}%)" if failed else "voltooid"
+            status_lbl = (
+                self._n("status_failed", pct=f"{prog_pct:.0f}")
+                if failed
+                else self._n("status_done")
+            )
             await self._async_send_notification(
-                f"BambuSpool: Print {status_lbl}",
+                self._n("print_title", status=status_lbl),
                 f"{p_full}: '{job_name}' ({effective_weight:.1f} g).",
             )
 
@@ -1068,8 +1135,8 @@ class BambuSpoolManager:
                 self.dry_log["sessions"] = [sess, *others][:60]
                 if self.settings.get("notifyDryDone", False):
                     await self._async_send_notification(
-                        "BambuSpool: Droogsessie voltooid",
-                        f"Droogsessie op {sess.get('source', 'AMS')} is afgerond.",
+                        self._n("dry_title"),
+                        self._n("dry_msg", source=sess.get("source", "AMS")),
                     )
                 await self._async_mqtt_publish("dry_log", self.dry_log, retain=True)
                 await self.async_save()

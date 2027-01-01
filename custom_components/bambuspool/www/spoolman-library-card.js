@@ -234,9 +234,22 @@
       return LIB_I18N[l]?.[key] || LIB_I18N.en[key] || key;
     }
 
+    _isHideArchived() {
+      const states = this._hass?.states || {};
+      const val =
+        states['sensor.bambuspool_printers_config']?.attributes?.settings?.hideArchived ??
+        states['sensor.spoolmanscale_printers_config']?.attributes?.settings?.hideArchived;
+      if (typeof val === 'boolean') return val;
+      try {
+        const raw = localStorage.getItem('spoolmanscale_printers_config');
+        if (raw) return JSON.parse(raw)?.settings?.hideArchived === true;
+      } catch (_e) {}
+      return false;
+    }
+
     _computeSignature() {
       const states = this._hass?.states || {};
-      const parts = [this._lang()];
+      const parts = [this._lang(), String(this._isHideArchived())];
       for (const k of Object.keys(states)) {
         if (k.startsWith('sensor.spoolman_spool_') && /^sensor\.spoolman_spool_\d+$/.test(k)) {
           const s = states[k];
@@ -614,6 +627,33 @@
       });
     }
 
+    _printerColorStyle(label) {
+      const states = this._hass?.states || {};
+      let list =
+        states['sensor.bambuspool_printers_config']?.attributes?.printers ||
+        states['sensor.spoolmanscale_printers_config']?.attributes?.printers;
+      if (!Array.isArray(list)) {
+        try {
+          const raw = localStorage.getItem('spoolmanscale_printers_config');
+          if (raw) list = JSON.parse(raw)?.printers;
+        } catch (_e) {}
+      }
+      if (!Array.isArray(list)) return '';
+      const prefix = String(label || '').split(':')[0].trim().toLowerCase();
+      const match = list.find((p) => {
+        if (!p) return false;
+        const sn = String(p.prefix || '').split('_')[0].toLowerCase();
+        const sc = String(p.scaleName || '').toLowerCase();
+        return prefix === sn || prefix === sc;
+      });
+      const hex = normalizeHex(match?.color);
+      if (!hex || hex === '#64748B') return '';
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      return `background:rgba(${r},${g},${b},0.14);color:${hex};border:1px solid rgba(${r},${g},${b},0.28);`;
+    }
+
     _getSpools() {
       const states = this._hass?.states || {};
       const amsById = {};
@@ -711,7 +751,9 @@
       matSel.value = mats.includes(prevMat) ? prevMat : 'ALL';
       this._material = matSel.value;
 
+      const hideArchived = this._isHideArchived();
       const filtered = all.filter((s) => {
+        if (hideArchived && s.archived && this._status !== 'ARCHIVED') return false;
         if (this._material !== 'ALL' && s.material !== this._material) return false;
         if (this._status === 'AMS' && !s.ams) return false;
         if (this._status === 'NONEMPTY' && s.remaining <= 0) return false;
@@ -754,7 +796,7 @@
           return `
             <tr data-spool-id="${s.id}" style="${s.archived ? 'opacity:0.74;' : ''}">
               <td><div class="swatch" style="background:${escapeHtml(s.hex)};"></div></td>
-              <td class="id-cell">#${s.id}${s.ams ? `<span class="ams-pill">${escapeHtml(s.ams.label)}</span>` : ''}</td>
+              <td class="id-cell">#${s.id}${s.ams ? `<span class="ams-pill" style="${this._printerColorStyle(s.ams.label)}">${escapeHtml(s.ams.label)}</span>` : ''}</td>
               <td>${escapeHtml(s.vendor)}</td>
               <td>${escapeHtml(s.name)}${s.archived ? `<span class="archive-pill">${escapeHtml(this._t('archive_badge'))}</span>` : ''}</td>
               <td><span class="mat-pill">${escapeHtml(s.material)}</span></td>

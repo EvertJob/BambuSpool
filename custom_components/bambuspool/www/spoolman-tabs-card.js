@@ -113,10 +113,58 @@
       close_lbl: 'Sluiten',
       err_prefix: 'Fout',
       copy_failed: 'Kopiëren mislukt',
+      json_copied: 'Diagnose-JSON gekopieerd naar klembord!',
+      json_downloaded: 'Diagnose-JSON gedownload!',
       dry_sess: 'Droogsessie',
       active_dry_sess: 'Actieve droogsessie',
       del_dry_tip: 'Droogsessie verwijderen',
       maint_since: 'Verbruik sinds laatste onderhoud',
+      maint_chip: 'Onderhoud',
+      active_lbl: 'Actief',
+      started_lbl: 'Gestart',
+      humidity_lbl: 'Luchtvochtigheid',
+      elapsed_lbl: 'Verstreken tijd',
+      target_rem_lbl: 'Doel / Resterend',
+      rem_prefix: 'nog',
+      linked_spools: 'Gekoppelde spoelen:',
+      click_zoom: 'Klik om te vergroten',
+      print_img_alt: 'Printafbeelding',
+      click_open: 'klik om te openen',
+      scale_online: 'Weegschaal Online',
+      scale_offline: 'Weegschaal Offline',
+      bambu_found: 'Bambu Lab printer(s) gevonden',
+      archive_badge: 'Archief',
+      reset_saved: 'Gereset (sla op)',
+      tare_sent: 'Tarra-commando verstuurd!',
+      select_recipient: 'Selecteer eerst minimaal 1 ontvanger.',
+      sending_test: 'Testmelding versturen...',
+      test_title: 'BambuSpool Testmelding',
+      test_body: 'Notificaties vanuit het BambuSpool dashboard werken!',
+      test_sent: 'Testmelding verstuurd',
+      color_lbl: 'Kleur',
+      door_open: 'Deur van de behuizing staat open',
+      del_btn: 'Verwijderen',
+      del_sec_title: 'Recent verwijderd (48 uur te herstellen)',
+      restore_btn: 'Terugzetten',
+      rem_48h: 'resterend',
+      del_step1_title: 'Printer verwijderen (Stap 1 van 4)',
+      del_step1_msg: 'Weet je zeker dat je deze printer wilt verwijderen? Hij verdwijnt uit het dashboard en blijft nog 48 uur in de prullenbak om terug te zetten.',
+      del_step1_btn: 'Doorgaan (1/4)',
+      del_step2_title: 'Naam bevestigen (Stap 2 van 4)',
+      del_step2_msg: 'Typ ter bevestiging de exacte printernaam over:',
+      del_step2_btn: 'Bevestig naam (2/4)',
+      del_step3_title: 'Beveiligingscode (Stap 3 van 4)',
+      del_step3_msg: 'Typ onderstaande 6-tekencode exact over:',
+      del_step3_btn: 'Bevestig code (3/4)',
+      del_step4_title: 'Laatste bevestiging (Stap 4 van 4)',
+      del_step4_msg: 'Laatste check: de printer wordt nu verwijderd en is daarna nog 48 uur terug te halen.',
+      del_step4_btn: 'Definitief verwijderen (4/4)',
+      cancel_btn: 'Annuleren',
+      hide_archived_lbl: 'Gearchiveerde spoelen verbergen in bibliotheek',
+      nozzle_lbl: 'Mondstuk',
+      left_lbl: 'Links',
+      right_lbl: 'Rechts',
+      skipped_lbl: 'overgeslagen',
     },
     en: {
       tab_printers: 'Printers',
@@ -231,10 +279,58 @@
       close_lbl: 'Close',
       err_prefix: 'Error',
       copy_failed: 'Copy failed',
+      json_copied: 'Diagnostic JSON copied to clipboard!',
+      json_downloaded: 'Diagnostic JSON downloaded!',
       dry_sess: 'Drying session',
       active_dry_sess: 'Active drying session',
       del_dry_tip: 'Delete drying session',
       maint_since: 'Usage since last maintenance',
+      maint_chip: 'Maintenance',
+      active_lbl: 'Active',
+      started_lbl: 'Started',
+      humidity_lbl: 'Humidity',
+      elapsed_lbl: 'Elapsed time',
+      target_rem_lbl: 'Target / Remaining',
+      rem_prefix: 'left:',
+      linked_spools: 'Linked spools:',
+      click_zoom: 'Click to enlarge',
+      print_img_alt: 'Print preview',
+      click_open: 'click to open',
+      scale_online: 'Scale Online',
+      scale_offline: 'Scale Offline',
+      bambu_found: 'Bambu Lab printer(s) found',
+      archive_badge: 'Archived',
+      reset_saved: 'Reset (save)',
+      tare_sent: 'Tare command sent!',
+      select_recipient: 'Select at least 1 recipient first.',
+      sending_test: 'Sending test notification...',
+      test_title: 'BambuSpool Test Notification',
+      test_body: 'Notifications from the BambuSpool dashboard work!',
+      test_sent: 'Test notification sent',
+      color_lbl: 'Color',
+      door_open: 'Enclosure door is open',
+      del_btn: 'Delete',
+      del_sec_title: 'Recently deleted (48h recovery)',
+      restore_btn: 'Restore',
+      rem_48h: 'remaining',
+      del_step1_title: 'Delete printer (Step 1 of 4)',
+      del_step1_msg: 'Are you sure you want to delete this printer? It will be hidden from the dashboard and kept recoverable for 48 hours.',
+      del_step1_btn: 'Continue (1/4)',
+      del_step2_title: 'Confirm name (Step 2 of 4)',
+      del_step2_msg: 'Type the exact printer name to confirm:',
+      del_step2_btn: 'Confirm name (2/4)',
+      del_step3_title: 'Security code (Step 3 of 4)',
+      del_step3_msg: 'Type the 6-character code below:',
+      del_step3_btn: 'Confirm code (3/4)',
+      del_step4_title: 'Final confirmation (Step 4 of 4)',
+      del_step4_msg: 'Final check: this printer will now be removed and remain recoverable for 48 hours.',
+      del_step4_btn: 'Delete printer (4/4)',
+      cancel_btn: 'Cancel',
+      hide_archived_lbl: 'Hide archived spools in library',
+      nozzle_lbl: 'Nozzle',
+      left_lbl: 'Left',
+      right_lbl: 'Right',
+      skipped_lbl: 'skipped',
     },
     de: {
       tab_printers: 'Drucker',
@@ -349,10 +445,58 @@
       close_lbl: 'Schließen',
       err_prefix: 'Fehler',
       copy_failed: 'Kopieren fehlgeschlagen',
+      json_copied: 'Diagnose-JSON in Zwischenablage kopiert!',
+      json_downloaded: 'Diagnose-JSON heruntergeladen!',
       dry_sess: 'Trocknungsvorgang',
       active_dry_sess: 'Aktiver Trocknungsvorgang',
       del_dry_tip: 'Trocknungsvorgang löschen',
       maint_since: 'Verbrauch seit letzter Wartung',
+      maint_chip: 'Wartung',
+      active_lbl: 'Aktiv',
+      started_lbl: 'Gestartet',
+      humidity_lbl: 'Luftfeuchtigkeit',
+      elapsed_lbl: 'Verstrichene Zeit',
+      target_rem_lbl: 'Ziel / Verbleibend',
+      rem_prefix: 'noch',
+      linked_spools: 'Verknüpfte Spulen:',
+      click_zoom: 'Zum Vergrößern klicken',
+      print_img_alt: 'Druckvorschau',
+      click_open: 'zum Öffnen klicken',
+      scale_online: 'Waage Online',
+      scale_offline: 'Waage Offline',
+      bambu_found: 'Bambu Lab Drucker gefunden',
+      archive_badge: 'Archiv',
+      reset_saved: 'Zurückgesetzt (speichern)',
+      tare_sent: 'Tara-Befehl gesendet!',
+      select_recipient: 'Bitte zuerst mindestens 1 Empfänger wählen.',
+      sending_test: 'Testbenachrichtigung wird gesendet...',
+      test_title: 'BambuSpool Testbenachrichtigung',
+      test_body: 'Benachrichtigungen aus dem BambuSpool-Dashboard funktionieren!',
+      test_sent: 'Testbenachrichtigung gesendet',
+      color_lbl: 'Farbe',
+      door_open: 'Gehäusetür ist geöffnet',
+      del_btn: 'Löschen',
+      del_sec_title: 'Kürzlich gelöscht (48 Std. wiederherstellbar)',
+      restore_btn: 'Wiederherstellen',
+      rem_48h: 'verbleibend',
+      del_step1_title: 'Drucker löschen (Schritt 1 von 4)',
+      del_step1_msg: 'Möchtest du diesen Drucker wirklich löschen? Er bleibt 48 Stunden lang wiederherstellbar.',
+      del_step1_btn: 'Weiter (1/4)',
+      del_step2_title: 'Namen bestätigen (Schritt 2 von 4)',
+      del_step2_msg: 'Gib den genauen Druckernamen ein:',
+      del_step2_btn: 'Namen bestätigen (2/4)',
+      del_step3_title: 'Sicherheitscode (Schritt 3 von 4)',
+      del_step3_msg: 'Gib den untenstehenden 6-stelligen Code ein:',
+      del_step3_btn: 'Code bestätigen (3/4)',
+      del_step4_title: 'Letzte Bestätigung (Schritt 4 von 4)',
+      del_step4_msg: 'Letzte Prüfung: Der Drucker wird entfernt und bleibt 48 Stunden wiederherstellbar.',
+      del_step4_btn: 'Drucker löschen (4/4)',
+      cancel_btn: 'Abbrechen',
+      hide_archived_lbl: 'Archivierte Spulen in Bibliothek ausblenden',
+      nozzle_lbl: 'Düse',
+      left_lbl: 'Links',
+      right_lbl: 'Rechts',
+      skipped_lbl: 'übersprungen',
     },
     fr: {
       tab_printers: 'Imprimantes',
@@ -467,10 +611,58 @@
       close_lbl: 'Fermer',
       err_prefix: 'Erreur',
       copy_failed: 'Échec de la copie',
+      json_copied: 'JSON de diagnostic copié dans le presse-papiers !',
+      json_downloaded: 'JSON de diagnostic téléchargé !',
       dry_sess: 'Session de séchage',
       active_dry_sess: 'Session de séchage active',
       del_dry_tip: 'Supprimer la session de séchage',
       maint_since: 'Consommation depuis la dernière maintenance',
+      maint_chip: 'Maintenance',
+      active_lbl: 'Actif',
+      started_lbl: 'Démarré',
+      humidity_lbl: 'Humidité',
+      elapsed_lbl: 'Temps écoulé',
+      target_rem_lbl: 'Objectif / Restant',
+      rem_prefix: 'reste',
+      linked_spools: 'Bobines liées :',
+      click_zoom: 'Cliquer pour agrandir',
+      print_img_alt: 'Aperçu',
+      click_open: 'cliquer pour ouvrir',
+      scale_online: 'Balance en ligne',
+      scale_offline: 'Balance hors ligne',
+      bambu_found: 'Imprimante(s) Bambu Lab trouvée(s)',
+      archive_badge: 'Archivé',
+      reset_saved: 'Réinitialisé (enregistrer)',
+      tare_sent: 'Commande de tare envoyée !',
+      select_recipient: 'Sélectionnez d’abord au moins 1 destinataire.',
+      sending_test: 'Envoi de la notification de test...',
+      test_title: 'Notification de test BambuSpool',
+      test_body: 'Les notifications du tableau de bord BambuSpool fonctionnent !',
+      test_sent: 'Notification de test envoyée',
+      color_lbl: 'Couleur',
+      door_open: 'Porte du caisson ouverte',
+      del_btn: 'Supprimer',
+      del_sec_title: 'Récemment supprimées (récupérable 48h)',
+      restore_btn: 'Restaurer',
+      rem_48h: 'restant',
+      del_step1_title: 'Supprimer l’imprimante (Étape 1/4)',
+      del_step1_msg: 'Voulez-vous vraiment supprimer cette imprimante ? Elle restera récupérable pendant 48 heures.',
+      del_step1_btn: 'Continuer (1/4)',
+      del_step2_title: 'Confirmer le nom (Étape 2/4)',
+      del_step2_msg: 'Saisissez le nom exact de l’imprimante :',
+      del_step2_btn: 'Confirmer le nom (2/4)',
+      del_step3_title: 'Code de sécurité (Étape 3/4)',
+      del_step3_msg: 'Saisissez le code à 6 caractères ci-dessous :',
+      del_step3_btn: 'Confirmer le code (3/4)',
+      del_step4_title: 'Dernière confirmation (Étape 4/4)',
+      del_step4_msg: 'Dernière vérification : l’imprimante sera supprimée et restera récupérable 48 heures.',
+      del_step4_btn: 'Supprimer (4/4)',
+      cancel_btn: 'Annuler',
+      hide_archived_lbl: 'Masquer les bobines archivées dans la bibliothèque',
+      nozzle_lbl: 'Buse',
+      left_lbl: 'Gauche',
+      right_lbl: 'Droite',
+      skipped_lbl: 'ignorés',
     },
   };
 
@@ -482,6 +674,17 @@
     if (/^[0-9a-fA-F]{6}$/.test(cleaned)) return `#${cleaned.toUpperCase()}`;
     if (/^[0-9a-fA-F]{8}$/.test(cleaned)) return `#${cleaned.slice(0, 6).toUpperCase()}`;
     return '#64748B';
+  };
+
+  const DEFAULT_PRINTER_COLORS = ['#2563EB', '#0D7377', '#7C3AED', '#EA580C', '#DB2777', '#059669'];
+
+  const printerPillStyle = (hex) => {
+    const clean = normalizeHex(hex);
+    if (!clean || clean === '#64748B') return '';
+    const r = parseInt(clean.slice(1, 3), 16);
+    const g = parseInt(clean.slice(3, 5), 16);
+    const b = parseInt(clean.slice(5, 7), 16);
+    return `background:rgba(${r},${g},${b},0.14);color:${clean};border:1px solid rgba(${r},${g},${b},0.28);`;
   };
 
   const escapeHtml = (str) =>
@@ -1308,7 +1511,7 @@
             <span id="lbl-tab-drying">${this._t('tab_drying')}</span>
           </button>
           <div class="status-group">
-            <button class="cog-btn" id="btn-settings" type="button" title="Instellingen, Status &amp; Live MQTT">
+            <button class="cog-btn" id="btn-settings" type="button" title="${this._t('settings_title')}">
               <ha-icon icon="mdi:cog"></ha-icon>
             </button>
           </div>
@@ -1529,7 +1732,23 @@
       return found;
     }
 
-    _getConfiguredPrinters() {
+    _getDeletedPrinters() {
+      const states = this._hass?.states || {};
+      let delList =
+        states['sensor.bambuspool_printers_config']?.attributes?.settings?.deletedPrinters ||
+        states['sensor.spoolmanscale_printers_config']?.attributes?.settings?.deletedPrinters;
+      if (!Array.isArray(delList)) {
+        try {
+          const raw = localStorage.getItem('spoolmanscale_printers_config');
+          if (raw) delList = JSON.parse(raw)?.settings?.deletedPrinters;
+        } catch (_e) {}
+      }
+      if (!Array.isArray(delList)) return [];
+      const now = Date.now();
+      return delList.filter((x) => x && x.prefix && Number(x.expiresAt || 0) > now);
+    }
+
+    _getConfiguredPrinters(includeDeleted = false) {
       const discovered = this._discoverPrinters();
       const states = this._hass?.states || {};
       let savedList =
@@ -1550,22 +1769,50 @@
           if (item && item.prefix) savedMap.set(item.prefix, item);
         }
       }
-      return discovered.map((d) => {
-        const cfg = savedMap.get(d.prefix);
-        return {
-          prefix: d.prefix,
-          shortName: d.shortName,
-          serial: d.serial,
-          enabled: cfg ? cfg.enabled !== false : true,
-          modelId: cfg?.modelId || d.detectedModelId,
-          name: cfg?.name || d.defaultName,
-          scaleName: cfg?.scaleName || d.shortName,
-          amsType: cfg?.amsType || d.detectedAmsType || 'ams',
-          amsUnits: Array.isArray(cfg?.amsUnits) ? cfg.amsUnits : d.detectedAmsUnits,
-          detectedAmsUnits: d.detectedAmsUnits,
-          lastMaintenanceG: Number(cfg?.lastMaintenanceG || 0),
-        };
+      const deletedSet = includeDeleted
+        ? new Set()
+        : new Set(this._getDeletedPrinters().map((x) => x.prefix));
+      const deletedSnapshotMap = new Map(this._getDeletedPrinters().map((x) => [x.prefix, x]));
+      return discovered
+        .filter((d) => !deletedSet.has(d.prefix))
+        .map((d, idx) => {
+          const cfg = savedMap.get(d.prefix) || deletedSnapshotMap.get(d.prefix);
+          return {
+            prefix: d.prefix,
+            shortName: d.shortName,
+            serial: d.serial,
+            enabled: cfg ? cfg.enabled !== false : true,
+            modelId: cfg?.modelId || d.detectedModelId,
+            name: cfg?.name || d.defaultName,
+            scaleName: cfg?.scaleName || d.shortName,
+            color: normalizeHex(cfg?.color) !== '#64748B' ? normalizeHex(cfg?.color) : DEFAULT_PRINTER_COLORS[idx % DEFAULT_PRINTER_COLORS.length],
+            amsType: cfg?.amsType || d.detectedAmsType || 'ams',
+            amsUnits: Array.isArray(cfg?.amsUnits) ? cfg.amsUnits : d.detectedAmsUnits,
+            detectedAmsUnits: d.detectedAmsUnits,
+            lastMaintenanceG: Number(cfg?.lastMaintenanceG || 0),
+          };
+        });
+    }
+
+    _printerColorStyle(label) {
+      const target = String(label || '').trim().toLowerCase();
+      if (!target) return '';
+      const prns = this._getConfiguredPrinters();
+      const match = prns.find((p) => {
+        const sn = String(p.shortName || '').toLowerCase();
+        const sc = String(p.scaleName || '').toLowerCase();
+        const nm = String(p.name || '').toLowerCase();
+        const px = String(p.prefix || '').toLowerCase();
+        return (
+          target === sn ||
+          target === sc ||
+          target === nm ||
+          target === px ||
+          (sc && target.startsWith(`${sc} `)) ||
+          (sn && target.startsWith(`${sn} `))
+        );
       });
+      return match?.color ? printerPillStyle(match.color) : '';
     }
 
     _getGlobalSettings() {
@@ -1591,6 +1838,7 @@
         scaleHost: saved?.scaleHost || '',
         defaultTab: saved?.defaultTab || 'last',
         showPhotoOverlays: saved?.showPhotoOverlays !== false,
+        hideArchived: saved?.hideArchived === true,
         notifyHmsError: saved?.notifyHmsError !== false,
         notifyPrintDone: saved?.notifyPrintDone === true,
         notifyDryDone: saved?.notifyDryDone === true,
@@ -1743,7 +1991,7 @@
       const histSel = sr.getElementById('hist-printer');
       if (histSel) {
         const curVal = histSel.value || this._historyPrinter || 'ALL';
-        const opts = [`<option value="ALL">Alle printers</option>`];
+        const opts = [`<option value="ALL">${this._t('all_printers')}</option>`];
         for (const p of allPrinters) {
           opts.push(`<option value="${escapeHtml(p.shortName)}">${escapeHtml(p.name)}</option>`);
         }
@@ -1875,7 +2123,7 @@
             alertsHtml += `
               <div class="printer-alert warn" data-more-info="${escapeHtml(doorEid)}">
                 <ha-icon icon="mdi:door-open"></ha-icon>
-                <span>Deur van de behuizing staat open</span>
+                <span>${this._t('door_open')}</span>
               </div>`;
           }
 
@@ -1897,7 +2145,7 @@
             chips.push(`<span class="hw-chip"><ha-icon icon="mdi:layers-outline"></ha-icon>${escapeHtml(bedType)}</span>`);
           }
           if (model.has_dual_nozzle && activeNozzle && activeNozzle !== 'unknown') {
-            chips.push(`<span class="hw-chip"><ha-icon icon="mdi:swap-horizontal"></ha-icon>Mondstuk: ${activeNozzle === 'left' ? 'Links' : activeNozzle === 'right' ? 'Rechts' : escapeHtml(activeNozzle)}</span>`);
+            chips.push(`<span class="hw-chip"><ha-icon icon="mdi:swap-horizontal"></ha-icon>${this._t('nozzle_lbl')}: ${activeNozzle === 'left' ? this._t('left_lbl') : activeNozzle === 'right' ? this._t('right_lbl') : escapeHtml(activeNozzle)}</span>`);
           }
           if (airDuct && !['unknown', 'unavailable', 'none'].includes(airDuct)) {
             chips.push(`<span class="hw-chip"><ha-icon icon="mdi:fan"></ha-icon>${escapeHtml(airDuct)}</span>`);
@@ -1909,11 +2157,11 @@
               const sinceG = Math.max(0, totalUsedG - (p.lastMaintenanceG || 0));
               const sinceKg = (sinceG / 1000).toFixed(1);
               const due = sinceG >= gSettings.maintenanceKg * 1000;
-              chips.push(`<span class="hw-chip ${due ? 'warn' : ''}" title="Verbruik sinds laatste onderhoud"><ha-icon icon="mdi:wrench-outline"></ha-icon>Onderhoud: ${sinceKg}/${gSettings.maintenanceKg} kg</span>`);
+              chips.push(`<span class="hw-chip ${due ? 'warn' : ''}" title="${this._t('maint_since')}"><ha-icon icon="mdi:wrench-outline"></ha-icon>${this._t('maint_chip')}: ${sinceKg}/${gSettings.maintenanceKg} kg</span>`);
             }
           }
           if (skippedObj > 0) {
-            chips.push(`<span class="hw-chip warn"><ha-icon icon="mdi:cancel"></ha-icon>${skippedObj}/${printableObj} overgeslagen</span>`);
+            chips.push(`<span class="hw-chip warn"><ha-icon icon="mdi:cancel"></ha-icon>${skippedObj}/${printableObj} ${this._t('skipped_lbl')}</span>`);
           }
 
           const jobName = states[jobEid]?.state || this._t('no_job');
@@ -2149,7 +2397,7 @@
           spIcon.className = isKnown ? (isOn ? 'on' : 'off') : 'unknown';
           if (spTxt) spTxt.textContent = isKnown ? (isOn ? this._t('connected') : this._t('offline')) : this._t('unknown');
           spPill.href = gSettings.spoolmanUrl;
-          spPill.title = isOn ? `Spoolman Online (${gSettings.spoolmanUrl}) — klik om te openen` : 'Spoolman Offline';
+          spPill.title = isOn ? `Spoolman Online (${gSettings.spoolmanUrl}) — ${this._t('click_open')}` : 'Spoolman Offline';
         }
 
         const sc = s['binary_sensor.bambuspool_scale_online'] || s['binary_sensor.spoolmanscale_online'];
@@ -2176,9 +2424,9 @@
             const sid = Number(tel?.attributes?.spool_id);
             const rssi = tel?.attributes?.rssi ? ` · Wi-Fi: ${tel.attributes.rssi} dBm` : '';
             const weightInfo = sid > 0 && Number.isFinite(w) ? ` · #${sid} (${Math.round(w)} g)` : '';
-            scPill.title = `${ip ? `http://${ip}` : 'Weegschaal Online'}${weightInfo}${rssi} — klik om te openen`;
+            scPill.title = `${ip ? `http://${ip}` : this._t('scale_online')}${weightInfo}${rssi} — ${this._t('click_open')}`;
           } else {
-            scPill.title = ip ? `Weegschaal Offline (${ip})` : 'Weegschaal Offline (wacht op MQTT LWT)';
+            scPill.title = ip ? `${this._t('scale_offline')} (${ip})` : this._t('scale_offline');
           }
         }
 
@@ -2197,8 +2445,8 @@
               ? this._t('no_printers')
               : this._t('not_installed');
           blPill.title = isOk
-            ? `${prns.length} Bambu Lab printer(s) gevonden — klik om integratie te openen`
-            : 'Open Home Assistant Integraties (Bambu Lab)';
+            ? `${prns.length} ${this._t('bambu_found')} — ${this._t('click_open')}`
+            : 'Home Assistant Integrations (Bambu Lab)';
         }
       }
 
@@ -2348,7 +2596,13 @@
                     <input type="checkbox" class="inp-prn-en" ${p.enabled ? 'checked' : ''} />
                     <span class="printer-cfg-title">${escapeHtml(p.name)}</span>
                   </label>
-                  <span class="printer-cfg-sub">${escapeHtml(p.serial || p.prefix)}</span>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--secondary-text-color);cursor:pointer;" title="${this._t('color_lbl')}">
+                      <span>${this._t('color_lbl')}</span>
+                      <input type="color" class="inp-prn-color" value="${escapeHtml(p.color || '#2563EB')}" style="width:28px;height:24px;padding:0;border:1px solid rgba(148,163,184,0.35);border-radius:6px;background:transparent;cursor:pointer;" />
+                    </label>
+                    <span class="printer-cfg-sub">${escapeHtml(p.serial || p.prefix)}</span>
+                  </div>
                 </div>
                 <div class="printer-cfg-fields">
                   <div class="printer-cfg-field">
@@ -2379,12 +2633,36 @@
                       </label>`
                     )
                     .join('')}
-                  <button type="button" class="maint-reset-btn" data-maint-prefix="${escapeHtml(p.prefix)}" data-maint-g="${Number(p.lastMaintenanceG || 0)}" title="${this._t('maint_reset_tip')}">${this._t('maint_reset')}</button>
+                  <div style="display:flex;gap:8px;margin-left:auto;">
+                    <button type="button" class="maint-reset-btn" data-maint-prefix="${escapeHtml(p.prefix)}" data-maint-g="${Number(p.lastMaintenanceG || 0)}" title="${this._t('maint_reset_tip')}">${this._t('maint_reset')}</button>
+                    <button type="button" class="prn-del-btn" data-del-prefix="${escapeHtml(p.prefix)}" data-del-name="${escapeHtml(p.name)}" style="height:28px;padding:0 10px;border-radius:8px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.1);color:#ef4444;font:inherit;font-size:12px;font-weight:700;cursor:pointer;">${this._t('del_btn')}</button>
+                  </div>
                 </div>
               </div>`
             )
             .join('')
         : `<div class="mqtt-empty">${this._t('no_printers_detected')}</div>`;
+      const deletedPrintersList = this._getDeletedPrinters();
+      const deletedPrintersHtml = deletedPrintersList.length
+        ? `<div class="section-title" style="margin-top:16px;">${this._t('del_sec_title')}</div>
+           <div class="setting-card">
+             ${deletedPrintersList
+               .map((dp) => {
+                 const remMs = Math.max(0, Number(dp.expiresAt || 0) - Date.now());
+                 const remH = Math.floor(remMs / 3600000);
+                 const remM = Math.floor((remMs % 3600000) / 60000);
+                 return `
+                   <div class="row">
+                     <div>
+                       <div style="font-weight:700;font-size:13px;">${escapeHtml(dp.name || dp.prefix)}</div>
+                       <div style="font-size:11.5px;color:var(--secondary-text-color);">${remH}h ${String(remM).padStart(2, '0')}m ${this._t('rem_48h')}</div>
+                     </div>
+                     <button type="button" class="test-btn prn-restore-btn" data-restore-prefix="${escapeHtml(dp.prefix)}">${this._t('restore_btn')}</button>
+                   </div>`;
+               })
+               .join('')}
+           </div>`
+        : '';
 
       const host = document.createElement('div');
       host.id = 'spoolman-settings-modal-host';
@@ -2752,6 +3030,7 @@
                     <div class="setting-card" id="printers-cfg-list">
                       ${printersSettingsHtml}
                     </div>
+                    ${deletedPrintersHtml}
                   </div>
                   <div class="stab-pane active" data-spane="connection">
                     <div class="section-title">${this._t('sec_live_status')}</div>
@@ -2815,6 +3094,10 @@
                       <div class="row">
                         <label for="inp-photo-overlays">${this._t('photo_overlays_lbl')}</label>
                         <input id="inp-photo-overlays" type="checkbox" ${gSettings.showPhotoOverlays ? 'checked' : ''} />
+                      </div>
+                      <div class="row">
+                        <label for="inp-hide-archived">${this._t('hide_archived_lbl')}</label>
+                        <input id="inp-hide-archived" type="checkbox" ${gSettings.hideArchived ? 'checked' : ''} />
                       </div>
                       <div class="row">
                         <label for="inp-maint-kg">${this._t('maint_kg_lbl')}</label>
@@ -3044,11 +3327,11 @@
           const jsonStr = JSON.stringify(buildSafeDiagnostics(), null, 2);
           await navigator.clipboard.writeText(jsonStr);
           expMsg.style.color = '#16a34a';
-          expMsg.textContent = 'Diagnose-JSON gekopieerd naar klembord!';
+          expMsg.textContent = this._t('json_copied');
           setTimeout(() => { if (expMsg) expMsg.textContent = ''; }, 3000);
         } catch (err) {
           expMsg.style.color = '#ef4444';
-          expMsg.textContent = `Kopiëren mislukt: ${err?.message || err}`;
+          expMsg.textContent = `${this._t('copy_failed')}: ${err?.message || err}`;
         }
       });
 
@@ -3063,7 +3346,7 @@
         a.click();
         URL.revokeObjectURL(url);
         expMsg.style.color = '#16a34a';
-        expMsg.textContent = 'Diagnose-JSON gedownload!';
+        expMsg.textContent = this._t('json_downloaded');
         setTimeout(() => { if (expMsg) expMsg.textContent = ''; }, 3000);
       });
 
@@ -3134,6 +3417,131 @@
         msMenu.classList.remove('open');
       });
 
+      shadow.querySelectorAll('.prn-del-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const px = btn.getAttribute('data-del-prefix');
+          const pName = btn.getAttribute('data-del-name') || px;
+          const printerObj = configuredPrinters.find((x) => x.prefix === px);
+          if (!printerObj) return;
+          const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+          let secCode = '';
+          for (let i = 0; i < 6; i++) secCode += chars[Math.floor(Math.random() * chars.length)];
+          let step = 1;
+
+          const ov = document.createElement('div');
+          ov.style.cssText = 'position:fixed;inset:0;z-index:10002;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:16px;';
+          const box = document.createElement('div');
+          box.style.cssText = 'width:min(440px,100%);background:var(--card-background-color,#fff);color:var(--primary-text-color,#0f172a);border-radius:16px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.35);display:grid;gap:12px;font-family:inherit;';
+          ov.appendChild(box);
+          shadow.appendChild(ov);
+
+          const renderStep = () => {
+            if (step === 1) {
+              box.innerHTML = `
+                <div style="font-weight:800;font-size:16px;color:#ef4444;">${this._t('del_step1_title')}</div>
+                <div style="font-size:13px;line-height:1.45;"><b>${escapeHtml(pName)}</b><br/>${this._t('del_step1_msg')}</div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" class="test-btn" id="del-cancel">${this._t('cancel_btn')}</button>
+                  <button type="button" class="save-btn" id="del-next" style="background:#ef4444;">${this._t('del_step1_btn')}</button>
+                </div>`;
+              box.querySelector('#del-cancel').onclick = () => ov.remove();
+              box.querySelector('#del-next').onclick = () => { step = 2; renderStep(); };
+            } else if (step === 2) {
+              box.innerHTML = `
+                <div style="font-weight:800;font-size:16px;color:#ef4444;">${this._t('del_step2_title')}</div>
+                <div style="font-size:13px;line-height:1.45;">${this._t('del_step2_msg')} <code style="padding:2px 6px;border-radius:6px;background:rgba(148,163,184,0.18);font-weight:700;">${escapeHtml(pName)}</code></div>
+                <input id="del-inp-name" type="text" class="input-txt" placeholder="${escapeHtml(pName)}" style="width:100%;box-sizing:border-box;" />
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" class="test-btn" id="del-cancel">${this._t('cancel_btn')}</button>
+                  <button type="button" class="save-btn" id="del-next" disabled style="background:#ef4444;opacity:0.5;">${this._t('del_step2_btn')}</button>
+                </div>`;
+              const inp = box.querySelector('#del-inp-name');
+              const nxt = box.querySelector('#del-next');
+              inp.focus();
+              inp.oninput = () => {
+                const ok = inp.value.trim() === pName.trim();
+                nxt.disabled = !ok;
+                nxt.style.opacity = ok ? '1' : '0.5';
+              };
+              box.querySelector('#del-cancel').onclick = () => ov.remove();
+              nxt.onclick = () => { step = 3; renderStep(); };
+            } else if (step === 3) {
+              box.innerHTML = `
+                <div style="font-weight:800;font-size:16px;color:#ef4444;">${this._t('del_step3_title')}</div>
+                <div style="font-size:13px;line-height:1.45;">${this._t('del_step3_msg')}</div>
+                <div style="text-align:center;padding:10px;border-radius:10px;background:rgba(239,68,68,0.1);border:1px dashed rgba(239,68,68,0.4);font-family:monospace;font-size:20px;font-weight:800;letter-spacing:4px;user-select:all;">${secCode}</div>
+                <input id="del-inp-code" type="text" class="input-txt" placeholder="${secCode}" style="width:100%;box-sizing:border-box;text-transform:uppercase;font-family:monospace;" />
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" class="test-btn" id="del-cancel">${this._t('cancel_btn')}</button>
+                  <button type="button" class="save-btn" id="del-next" disabled style="background:#ef4444;opacity:0.5;">${this._t('del_step3_btn')}</button>
+                </div>`;
+              const inp = box.querySelector('#del-inp-code');
+              const nxt = box.querySelector('#del-next');
+              inp.focus();
+              inp.oninput = () => {
+                const ok = inp.value.trim().toUpperCase() === secCode;
+                nxt.disabled = !ok;
+                nxt.style.opacity = ok ? '1' : '0.5';
+              };
+              box.querySelector('#del-cancel').onclick = () => ov.remove();
+              nxt.onclick = () => { step = 4; renderStep(); };
+            } else if (step === 4) {
+              box.innerHTML = `
+                <div style="font-weight:800;font-size:16px;color:#ef4444;">${this._t('del_step4_title')}</div>
+                <div style="font-size:13px;line-height:1.45;"><b>${escapeHtml(pName)}</b><br/>${this._t('del_step4_msg')}</div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                  <button type="button" class="test-btn" id="del-cancel">${this._t('cancel_btn')}</button>
+                  <button type="button" class="save-btn" id="del-confirm" style="background:#dc2626;">${this._t('del_step4_btn')}</button>
+                </div>`;
+              box.querySelector('#del-cancel').onclick = () => ov.remove();
+              box.querySelector('#del-confirm').onclick = async () => {
+                const now = Date.now();
+                const prevDel = this._getDeletedPrinters().filter((x) => x.prefix !== px);
+                prevDel.push({ ...printerObj, deletedAt: now, expiresAt: now + 48 * 3600 * 1000 });
+                const curPrinters = this._getConfiguredPrinters().filter((x) => x.prefix !== px);
+                const curSettings = { ...this._getGlobalSettings(), deletedPrinters: prevDel };
+                const payloadObj = { printers: curPrinters, settings: curSettings };
+                localStorage.setItem('spoolmanscale_printers_config', JSON.stringify(payloadObj));
+                await this._hass.callService('mqtt', 'publish', {
+                  topic: 'spoolmanscale/printers/config',
+                  retain: true,
+                  payload: JSON.stringify(payloadObj),
+                });
+                ov.remove();
+                this._lastPrintersSig = '';
+                this._renderPrinters();
+                this._closeSettingsModal();
+                this._openSettingsModal();
+              };
+            }
+          };
+          renderStep();
+        });
+      });
+
+      shadow.querySelectorAll('.prn-restore-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const px = btn.getAttribute('data-restore-prefix');
+          const delList = this._getDeletedPrinters();
+          const target = delList.find((x) => x.prefix === px);
+          const nextDel = delList.filter((x) => x.prefix !== px);
+          const curPrinters = this._getConfiguredPrinters();
+          if (target) curPrinters.push(target);
+          const curSettings = { ...this._getGlobalSettings(), deletedPrinters: nextDel };
+          const payloadObj = { printers: curPrinters, settings: curSettings };
+          localStorage.setItem('spoolmanscale_printers_config', JSON.stringify(payloadObj));
+          await this._hass.callService('mqtt', 'publish', {
+            topic: 'spoolmanscale/printers/config',
+            retain: true,
+            payload: JSON.stringify(payloadObj),
+          });
+          this._lastPrintersSig = '';
+          this._renderPrinters();
+          this._closeSettingsModal();
+          this._openSettingsModal();
+        });
+      });
+
       shadow.querySelectorAll('.maint-reset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const px = btn.getAttribute('data-maint-prefix');
@@ -3141,7 +3549,7 @@
             (this._hass?.states?.[`sensor.${px}_totaalgebruik`] || this._hass?.states?.[`sensor.${px}_total_usage`])?.state || 0
           );
           btn.setAttribute('data-maint-g', String(curTotal));
-          btn.textContent = 'Gereset (sla op)';
+          btn.textContent = this._t('reset_saved');
           btn.style.borderColor = '#16a34a';
           btn.style.color = '#16a34a';
         });
@@ -3157,7 +3565,7 @@
             payload: JSON.stringify({ cmd: 'tare' }),
           });
           msgEl.style.color = '#16a34a';
-          msgEl.textContent = 'Tarra-commando verstuurd!';
+          msgEl.textContent = this._t('tare_sent');
           setTimeout(() => {
             if (msgEl) msgEl.textContent = '';
           }, 2500);
@@ -3220,6 +3628,7 @@
               enabled: row.querySelector('.inp-prn-en')?.checked !== false,
               name: row.querySelector('.inp-prn-name')?.value?.trim() || prefix,
               scaleName: row.querySelector('.inp-prn-scale')?.value?.trim() || prefix.split('_')[0].toUpperCase(),
+              color: row.querySelector('.inp-prn-color')?.value || '#2563EB',
               modelId: row.querySelector('.inp-prn-model')?.value || 'a1',
               amsType: row.querySelector('.inp-prn-ams-type')?.value || 'ams',
               amsUnits,
@@ -3232,6 +3641,7 @@
             scaleHost: shadow.getElementById('inp-scale-host')?.value?.trim() || '',
             defaultTab: shadow.getElementById('inp-default-tab')?.value || 'last',
             showPhotoOverlays: shadow.getElementById('inp-photo-overlays')?.checked !== false,
+            hideArchived: shadow.getElementById('inp-hide-archived')?.checked === true,
             maintenanceKg: Math.max(0, Number(shadow.getElementById('inp-maint-kg')?.value ?? 10)),
             notifyHmsError: shadow.getElementById('inp-hms-on')?.checked !== false,
             notifyPrintDone: shadow.getElementById('inp-done-on')?.checked === true,
@@ -3242,6 +3652,7 @@
             notifyInsufficient: insuffChecked,
             deductOnFail: failChecked,
             notifyServices: svc,
+            deletedPrinters: this._getDeletedPrinters(),
           };
           const payloadObj = { printers: printerCfg, settings: settingsObj };
           localStorage.setItem('spoolmanscale_printers_config', JSON.stringify(payloadObj));
@@ -3268,7 +3679,7 @@
           this._refreshTabLabels();
           this._renderPrinters();
           this._renderHistory();
-          this._renderDrying();
+          this._renderDrySessions();
           const libCard = this.shadowRoot?.querySelector('spoolman-library-card');
           if (libCard && this._hass) libCard.hass = this._hass;
           msgEl.style.color = '#16a34a';
@@ -3288,28 +3699,28 @@
         const targets = [...selectedSet];
         if (!targets.length) {
           msgEl.style.color = '#ef4444';
-          msgEl.textContent = 'Selecteer eerst minimaal 1 ontvanger.';
+          msgEl.textContent = this._t('select_recipient');
           return;
         }
         try {
           msgEl.style.color = '#64748b';
-          msgEl.textContent = 'Testmelding versturen...';
+          msgEl.textContent = this._t('sending_test');
           for (const fullSvc of targets) {
             const [dom, svcName] = fullSvc.split('.', 2);
             if (!dom || !svcName) continue;
             await this._hass.callService(dom, svcName, {
-              title: 'BambuSpool Testmelding',
-              message: 'Notificaties vanuit het BambuSpool dashboard werken!',
+              title: this._t('test_title'),
+              message: this._t('test_body'),
             });
           }
           msgEl.style.color = '#22c55e';
-          msgEl.textContent = `Testmelding verstuurd (${targets.length})!`;
+          msgEl.textContent = `${this._t('test_sent')} (${targets.length})!`;
           setTimeout(() => {
             if (msgEl) msgEl.textContent = '';
           }, 3000);
         } catch (err) {
           msgEl.style.color = '#ef4444';
-          msgEl.textContent = `Fout: ${err?.message || err}`;
+          msgEl.textContent = `${this._t('err_prefix')}: ${err?.message || err}`;
         }
       });
 
@@ -3453,33 +3864,33 @@
                 <ha-card class="active-dry-card">
                   <div class="active-dry-top">
                     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                      <span class="active-dry-badge"><span class="pulse-dot"></span>Actief</span>
+                      <span class="active-dry-badge"><span class="pulse-dot"></span>${this._t('active_lbl')}</span>
                       <span style="font-size:16px;font-weight:700;">${escapeHtml(s.source || 'AMS')}${dryMat && dryMat !== 'unknown' ? ` · ${escapeHtml(dryMat)}` : ''}</span>
                     </div>
                     <div style="font-size:12.5px;color:var(--secondary-text-color);">
-                      Gestart: <b>${escapeHtml(formatDateTime(startIso))}</b>
+                      ${this._t('started_lbl')}: <b>${escapeHtml(formatDateTime(startIso))}</b>
                     </div>
                   </div>
                   <div class="active-dry-metrics">
                     <div class="dry-metric-box">
-                      <div class="dry-metric-lbl">Temperatuur</div>
+                      <div class="dry-metric-lbl">${this._t('th_temp')}</div>
                       <div class="dry-metric-val" style="color:#f97316;">${escapeHtml(tempText)}</div>
                     </div>
                     <div class="dry-metric-box">
-                      <div class="dry-metric-lbl">Luchtvochtigheid</div>
+                      <div class="dry-metric-lbl">${this._t('humidity_lbl')}</div>
                       <div class="dry-metric-val" style="color:#0ea5e9;">${escapeHtml(humText)}</div>
                     </div>
                     <div class="dry-metric-box">
-                      <div class="dry-metric-lbl">Verstreken tijd</div>
+                      <div class="dry-metric-lbl">${this._t('elapsed_lbl')}</div>
                       <div class="dry-metric-val">${escapeHtml(formatDuration(elapsedMin))}</div>
                     </div>
                     <div class="dry-metric-box">
-                      <div class="dry-metric-lbl">Doel / Resterend</div>
-                      <div class="dry-metric-val">${escapeHtml(durLabel)}${remMin !== null ? ` · nog ${escapeHtml(formatDuration(remMin))}` : ''}</div>
+                      <div class="dry-metric-lbl">${this._t('target_rem_lbl')}</div>
+                      <div class="dry-metric-val">${escapeHtml(durLabel)}${remMin !== null ? ` · ${this._t('rem_prefix')} ${escapeHtml(formatDuration(remMin))}` : ''}</div>
                     </div>
                   </div>
                   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px;">
-                    <span style="font-size:12px;font-weight:600;color:var(--secondary-text-color);margin-right:4px;">Gekoppelde spoelen:</span>
+                    <span style="font-size:12px;font-weight:600;color:var(--secondary-text-color);margin-right:4px;">${this._t('linked_spools')}</span>
                     ${
                       s.spoolObjs.length
                         ? s.spoolObjs
@@ -3491,7 +3902,7 @@
                               </span>`
                             )
                             .join('')
-                        : '<span style="font-size:12.5px;color:var(--secondary-text-color);">Geen toegewezen spoelen</span>'
+                        : `<span style="font-size:12.5px;color:var(--secondary-text-color);">${this._t('no_assigned_spools')}</span>`
                     }
                   </div>
                   <div class="active-chart-slot" data-slot-cid="${escapeHtml(cid)}"></div>
@@ -3517,7 +3928,7 @@
               if (!Number.isFinite(sid) || sid <= 0) return;
               window.dispatchEvent(
                 new CustomEvent('ll-custom', {
-                  detail: { spool_detail: { spool_id: sid, title: 'Actieve droogsessie' } },
+                  detail: { spool_detail: { spool_id: sid, title: this._t('active_dry_sess') } },
                 })
               );
             });
@@ -3541,9 +3952,9 @@
           <tr class="dry-hist-row" data-dry-key="${escapeHtml(rowKey)}" style="cursor:pointer;">
             <td style="white-space:nowrap;">
               ${escapeHtml(formatDateTime(s.start_ts || s.ts))}
-              ${isAct ? '<span class="active-dry-badge" style="margin-left:6px;padding:1px 7px;font-size:10.5px;">Actief</span>' : ''}
+              ${isAct ? `<span class="active-dry-badge" style="margin-left:6px;padding:1px 7px;font-size:10.5px;">${this._t('active_lbl')}</span>` : ''}
             </td>
-            <td><span class="printer-pill">${escapeHtml(s.source || 'AMS')}</span></td>
+            <td><span class="printer-pill" style="${this._printerColorStyle(s.source)}">${escapeHtml(s.source || 'AMS')}</span></td>
             <td>${s.temp_c !== null && s.temp_c !== undefined ? `${escapeHtml(String(s.temp_c))} °C` : '—'}</td>
             <td>${s.duration ? `${escapeHtml(String(s.duration))}${/^\d+$/.test(String(s.duration)) ? 'u' : ''}` : '—'}</td>
             <td>
@@ -3555,19 +3966,19 @@
                           (o) => `
                           <span class="spool-chip dry-spool-chip" data-dry-sid="${o.id}" style="cursor:pointer;padding:3px 8px;border-radius:999px;background:rgba(148,163,184,0.12);">
                             <span class="swatch" style="background:${escapeHtml(o.hex)};"></span>
-                            <span>#${o.id} · ${escapeHtml(o.name)}</span>${o.archived ? '<span class="archive-pill">Archief</span>' : ''}
+                            <span>#${o.id} · ${escapeHtml(o.name)}</span>${o.archived ? `<span class="archive-pill">${this._t('archive_badge')}</span>` : ''}
                           </span>`
                         )
                         .join('')}
                     </div>`
-                  : '<span>Geen toegewezen spoelen in AMS</span>'
+                  : `<span>${this._t('no_assigned_ams')}</span>`
               }
             </td>
             <td style="text-align:right;white-space:nowrap;">
               <button class="dry-chart-btn" data-dry-key="${escapeHtml(rowKey)}" type="button" title="Grafiek tonen/verbergen" style="appearance:none;border:none;background:${isExpanded ? 'rgba(14,165,233,0.22)' : 'rgba(14,165,233,0.12)'};color:#0ea5e9;width:30px;height:30px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-right:4px;">
                 <ha-icon icon="mdi:chart-line" style="--mdc-icon-size:17px;"></ha-icon>
               </button>
-              <button class="dry-del-btn" data-dry-orig-idx="${s.origIdx}" type="button" title="Droogsessie verwijderen" style="appearance:none;border:none;background:rgba(239,68,68,0.12);color:#ef4444;width:30px;height:30px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
+              <button class="dry-del-btn" data-dry-orig-idx="${s.origIdx}" type="button" title="${this._t('del_dry_tip')}" style="appearance:none;border:none;background:rgba(239,68,68,0.12);color:#ef4444;width:30px;height:30px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
                 <ha-icon icon="mdi:delete-outline" style="--mdc-icon-size:17px;"></ha-icon>
               </button>
             </td>
@@ -3655,7 +4066,7 @@
               }),
             });
           } catch (err) {
-            console.error('Fout bij verwijderen droogsessie:', err);
+            console.error('Failed to delete drying session:', err);
           }
         });
       });
@@ -3788,7 +4199,7 @@
       const totalCost = filtered.reduce((acc, e) => acc + (e.costEur || 0), 0);
       const hasAnyCost = filtered.some((e) => e.costEur !== null);
       const haCur = this._hass?.config?.currency || 'EUR';
-      summary.textContent = `${filtered.length} print${filtered.length === 1 ? '' : 's'} · ${totalG.toFixed(1)} g verbruikt${totalMins > 0 ? ` · ${formatDuration(totalMins)}` : ''}${hasAnyCost ? ` · ${formatEur(totalCost, haCur)}` : ''}`;
+      summary.textContent = `${filtered.length} print${filtered.length === 1 ? '' : 's'} · ${totalG.toFixed(1)} g ${this._t('th_used').toLowerCase()}${totalMins > 0 ? ` · ${formatDuration(totalMins)}` : ''}${hasAnyCost ? ` · ${formatEur(totalCost, haCur)}` : ''}`;
 
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="9" class="empty">${this._t('hist_empty')}</td></tr>`;
@@ -3808,27 +4219,27 @@
                       (sp) => `
                       <span class="spool-chip" style="padding:2px 7px;border-radius:999px;background:rgba(148,163,184,0.12);font-size:12px;">
                         <span class="swatch" style="background:${escapeHtml(sp.hex)};"></span>
-                        <span>#${sp.spool_id} (${Number(sp.used_g || 0).toFixed(1)} g)</span>${sp.archived ? '<span class="archive-pill">Archief</span>' : ''}
+                        <span>#${sp.spool_id} (${Number(sp.used_g || 0).toFixed(1)} g)</span>${sp.archived ? `<span class="archive-pill">${this._t('archive_badge')}</span>` : ''}
                       </span>`
                     )
                     .join('')}
                 </div>`
               : `<span class="spool-chip">
                   <span class="swatch" style="background:${escapeHtml(e.spools[0]?.hex || '')};"></span>
-                  <span>#${e.spools[0]?.spool_id || e.spool_id} · ${escapeHtml(e.spools[0]?.spoolName || '')}</span>${e.spools[0]?.archived ? '<span class="archive-pill">Archief</span>' : ''}
+                  <span>#${e.spools[0]?.spool_id || e.spool_id} · ${escapeHtml(e.spools[0]?.spoolName || '')}</span>${e.spools[0]?.archived ? `<span class="archive-pill">${this._t('archive_badge')}</span>` : ''}
                 </span>`;
           return `
           <tr data-hist-idx="${idx}">
             <td>
               ${
                 imgSrc
-                  ? `<img class="print-thumb" data-img-src="${escapeHtml(imgSrc)}" data-img-title="${escapeHtml(e.job || 'Printafbeelding')}" src="${escapeHtml(imgSrc)}" alt="Print" title="Klik om te vergroten" loading="lazy" />`
-                  : `<div class="print-thumb-empty" title="Geen printafbeelding"><ha-icon icon="mdi:cube-outline" style="--mdc-icon-size:20px;opacity:0.7;"></ha-icon></div>`
+                  ? `<img class="print-thumb" data-img-src="${escapeHtml(imgSrc)}" data-img-title="${escapeHtml(e.job || this._t('print_img_alt'))}" src="${escapeHtml(imgSrc)}" alt="Print" title="${this._t('click_zoom')}" loading="lazy" />`
+                  : `<div class="print-thumb-empty" title="${this._t('no_cover')}"><ha-icon icon="mdi:cube-outline" style="--mdc-icon-size:20px;opacity:0.7;"></ha-icon></div>`
               }
             </td>
             <td style="white-space:nowrap;">${escapeHtml(formatDateTime(e.ts))}</td>
-            <td style="font-weight:600;">${escapeHtml(e.job || 'Onbekend')}${e.failed ? `<span class="fail-pill">Mislukt${e.fail_pct !== null && Number.isFinite(e.fail_pct) ? ` ${e.fail_pct}%` : ''}</span>` : ''}</td>
-            <td><span class="printer-pill">${escapeHtml(e.printer || '—')}${escapeHtml(slotLabel)}</span></td>
+            <td style="font-weight:600;">${escapeHtml(e.job || this._t('unknown'))}${e.failed ? `<span class="fail-pill">${this._t('failed')}${e.fail_pct !== null && Number.isFinite(e.fail_pct) ? ` ${e.fail_pct}%` : ''}</span>` : ''}</td>
+            <td><span class="printer-pill" style="${this._printerColorStyle(e.printer)}">${escapeHtml(e.printer || '—')}${escapeHtml(slotLabel)}</span></td>
             <td>${spoolsHtml}</td>
             <td style="white-space:nowrap;">${escapeHtml(formatDuration(e.duration_min))}</td>
             <td>${e.layers ? escapeHtml(String(e.layers)) : '—'}</td>
@@ -3865,7 +4276,7 @@
                 spool_detail: {
                   spool_id: entry.spool_id,
                   print_entry: entry,
-                  title: 'Printgeschiedenis',
+                  title: this._t('hist_title'),
                 },
               },
             })

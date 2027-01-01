@@ -16,6 +16,22 @@
       fil_cost: 'Filamentkosten', clear_slot: 'Slot leegmaken', dried_today: 'Gedroogd vandaag',
       archive_btn: 'Archiveren', unarchive_btn: 'Uit archief halen',
       sess: 'sessie', sess_pl: 'sessies', spools: 'Spoelen',
+      active: 'Actief', finished: 'Afgerond', unknown: 'Onbekend',
+      print_img: 'Printafbeelding', click_zoom: 'Klik om te vergroten',
+      loading_ams: 'Bezig met laden in AMS...', dried_saved: 'Droogdatum opgeslagen!',
+      archive_err: 'Fout bij archiveren',
+      rename_job: 'Hernoemen', job_name_ph: 'Taaknaam...', job_renamed: 'Taaknaam opgeslagen!', rename_err: 'Opslaan mislukt',
+      save_btn: 'Opslaan', print_time: 'Printtijd', finished_at: 'Afgerond op',
+      spools_used_cnt: 'Aantal gebruikte rollen', spools_unit: 'rollen',
+      total_print_w: 'Totaal printgewicht', share: 'aandeel', est_len: 'Geschatte lengte',
+      layers: 'Aantal lagen', fill_price: 'Vul prijs in bij Spoolman',
+      spools_in_print: 'Gebruikte rollen in deze print', of_print: 'van print',
+      spools_used_sub: 'rollen gebruikt', print_details: 'Printdetails',
+      clearing_slot: 'Slot wordt leeggemaakt...', slot_cleared: 'is leeggemaakt.', clear_err: 'Fout bij leegmaken',
+      saving_dry_date: 'Droogdatum opslaan...', save_err: 'Fout bij opslaan', manual: 'Handmatig',
+      archiving: 'Spoel wordt gearchiveerd...', archived_done: 'gearchiveerd in Spoolman (niet verwijderd).',
+      unarchiving: 'Spoel wordt hersteld uit archief...', unarchived_done: 'hersteld uit archief.',
+      unarchive_err: 'Fout bij herstellen',
     },
     en: {
       spool: 'Spool', empty: 'Empty', empty_slot: 'Empty slot', archive: 'Archived',
@@ -30,6 +46,22 @@
       fil_cost: 'Filament cost', clear_slot: 'Clear slot', dried_today: 'Dried today',
       archive_btn: 'Archive', unarchive_btn: 'Unarchive',
       sess: 'session', sess_pl: 'sessions', spools: 'Spools',
+      active: 'Active', finished: 'Finished', unknown: 'Unknown',
+      print_img: 'Print preview', click_zoom: 'Click to enlarge',
+      loading_ams: 'Loading into AMS...', dried_saved: 'Drying date saved!',
+      archive_err: 'Archive failed',
+      rename_job: 'Rename', job_name_ph: 'Job name...', job_renamed: 'Job renamed!', rename_err: 'Rename failed',
+      save_btn: 'Save', print_time: 'Print time', finished_at: 'Finished at',
+      spools_used_cnt: 'Spools used', spools_unit: 'spools',
+      total_print_w: 'Total print weight', share: 'share', est_len: 'Estimated length',
+      layers: 'Layers', fill_price: 'Set price in Spoolman',
+      spools_in_print: 'Spools used in this print', of_print: 'of print',
+      spools_used_sub: 'spools used', print_details: 'Print details',
+      clearing_slot: 'Clearing slot...', slot_cleared: 'cleared.', clear_err: 'Clear failed',
+      saving_dry_date: 'Saving drying date...', save_err: 'Save failed', manual: 'Manual',
+      archiving: 'Archiving spool...', archived_done: 'archived in Spoolman (not deleted).',
+      unarchiving: 'Restoring spool from archive...', unarchived_done: 'restored from archive.',
+      unarchive_err: 'Restore failed',
     },
     de: {
       spool: 'Spule', empty: 'Leer', empty_slot: 'Leerer Slot', archive: 'Archiv',
@@ -44,6 +76,22 @@
       fil_cost: 'Filamentkosten', clear_slot: 'Slot leeren', dried_today: 'Heute getrocknet',
       archive_btn: 'Archivieren', unarchive_btn: 'Aus Archiv holen',
       sess: 'Vorgang', sess_pl: 'Vorgänge', spools: 'Spulen',
+      active: 'Aktiv', finished: 'Abgeschlossen', unknown: 'Unbekannt',
+      print_img: 'Druckvorschau', click_zoom: 'Zum Vergrößern klicken',
+      loading_ams: 'Wird ins AMS geladen...', dried_saved: 'Trocknungsdatum gespeichert!',
+      archive_err: 'Archivierung fehlgeschlagen',
+      rename_job: 'Umbenennen', job_name_ph: 'Auftragsname...', job_renamed: 'Name gespeichert!', rename_err: 'Speichern fehlgeschlagen',
+      save_btn: 'Speichern', print_time: 'Druckzeit', finished_at: 'Abgeschlossen am',
+      spools_used_cnt: 'Verwendete Spulen', spools_unit: 'Spulen',
+      total_print_w: 'Gesamtdruckgewicht', share: 'Anteil', est_len: 'Geschätzte Länge',
+      layers: 'Schichten', fill_price: 'Preis in Spoolman angeben',
+      spools_in_print: 'Verwendete Spulen in diesem Druck', of_print: 'vom Druck',
+      spools_used_sub: 'Spulen verwendet', print_details: 'Druckdetails',
+      clearing_slot: 'Slot wird geleert...', slot_cleared: 'geleert.', clear_err: 'Leeren fehlgeschlagen',
+      saving_dry_date: 'Trocknungsdatum speichern...', save_err: 'Speichern fehlgeschlagen', manual: 'Manuell',
+      archiving: 'Spule wird archiviert...', archived_done: 'in Spoolman archiviert (nicht gelöscht).',
+      unarchiving: 'Spule wird wiederhergestellt...', unarchived_done: 'aus Archiv wiederhergestellt.',
+      unarchive_err: 'Wiederherstellen fehlgeschlagen',
     },
     fr: {
       spool: 'Bobine', empty: 'Vide', empty_slot: 'Emplacement vide', archive: 'Archivé',
@@ -58,6 +106,22 @@
       fil_cost: 'Coût filament', clear_slot: 'Vider l’emplacement', dried_today: 'Séché aujourd’hui',
       archive_btn: 'Archiver', unarchive_btn: 'Désarchiver',
       sess: 'session', sess_pl: 'sessions', spools: 'Bobines',
+      active: 'Actif', finished: 'Terminé', unknown: 'Inconnu',
+      print_img: 'Aperçu', click_zoom: 'Cliquer pour agrandir',
+      loading_ams: 'Chargement dans l’AMS...', dried_saved: 'Date de séchage enregistrée !',
+      archive_err: 'Échec de l’archivage',
+      rename_job: 'Renommer', job_name_ph: 'Nom de la tâche...', job_renamed: 'Nom enregistré !', rename_err: 'Échec',
+      save_btn: 'Enregistrer', print_time: 'Durée', finished_at: 'Terminé le',
+      spools_used_cnt: 'Bobines utilisées', spools_unit: 'bobines',
+      total_print_w: 'Poids total', share: 'part', est_len: 'Longueur estimée',
+      layers: 'Couches', fill_price: 'Définir le prix dans Spoolman',
+      spools_in_print: 'Bobines utilisées', of_print: 'de l’impression',
+      spools_used_sub: 'bobines utilisées', print_details: 'Détails',
+      clearing_slot: 'Vidage de l’emplacement...', slot_cleared: 'vidé.', clear_err: 'Échec du vidage',
+      saving_dry_date: 'Enregistrement de la date...', save_err: 'Échec', manual: 'Manuel',
+      archiving: 'Archivage de la bobine...', archived_done: 'archivée dans Spoolman (non supprimée).',
+      unarchiving: 'Restauration de la bobine...', unarchived_done: 'restaurée depuis les archives.',
+      unarchive_err: 'Échec de la restauration',
     },
   };
 
@@ -863,7 +927,7 @@
                 ${spoolAttrs.archived === true ? `<span class="badge">${_pt('archive')}</span>` : ''}
                 ${hex ? `<span class="badge">${escapeHtml(hex)}</span>` : ''}
               </div>
-              <button class="back-btn" id="back-to-spool-btn" type="button" aria-label="Terug" title="Terug" style="display:none;"><ha-icon icon="mdi:arrow-left"></ha-icon></button>
+              <button class="back-btn" id="back-to-spool-btn" type="button" aria-label="${_pt('back')}" title="${_pt('back')}" style="display:none;"><ha-icon icon="mdi:arrow-left"></ha-icon></button>
               <div class="hero-actions">
                 ${
                   hasSpool
@@ -879,7 +943,18 @@
               </div>
             </div>
             <div>
-              <div class="hero-title" id="hero-title">${escapeHtml(vendor ? `${vendor} · ${filamentName}` : filamentName)}</div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="hero-title" id="hero-title">${escapeHtml(vendor ? `${vendor} · ${filamentName}` : filamentName)}</div>
+                <button id="btn-edit-job" type="button" title="${_pt('rename_job')}" aria-label="${_pt('rename_job')}" style="display:none;appearance:none;border:none;background:rgba(148,163,184,0.18);color:inherit;width:28px;height:28px;border-radius:999px;cursor:pointer;align-items:center;justify-content:center;">
+                  <ha-icon icon="mdi:pencil-outline" style="--mdc-icon-size:16px;"></ha-icon>
+                </button>
+              </div>
+              <div id="hero-rename-row" style="display:none;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap;">
+                <input id="inp-rename-job" type="text" placeholder="${_pt('job_name_ph')}" style="flex:1;min-width:180px;height:34px;padding:0 10px;border-radius:9px;border:1px solid rgba(148,163,184,0.45);background:var(--card-background-color,#fff);color:var(--primary-text-color,#0f172a);font:inherit;font-size:14px;font-weight:600;" />
+                <button class="btn-action" id="btn-rename-job" type="button" style="background:#0d7377;color:#fff;height:34px;padding:0 14px;">${_pt('save_btn')}</button>
+                <button class="close-btn" id="btn-cancel-rename" type="button" aria-label="${_pt('close')}" style="width:30px;height:30px;">&times;</button>
+                <span id="rename-job-msg" style="font-size:12px;font-weight:600;"></span>
+              </div>
               <div class="hero-sub" id="hero-sub">${escapeHtml(material)}</div>
             </div>
           </div>
@@ -906,7 +981,7 @@
                               ${amsSlotsList.map((s) => {
                                 const st = states[s.slot];
                                 const sid = Number(st?.attributes?.spool_id ?? st?.state);
-                                const occ = Number.isFinite(sid) && sid > 0 ? `#${sid}` : 'Leeg';
+                                const occ = Number.isFinite(sid) && sid > 0 ? `#${sid}` : _pt('empty');
                                 const sel = currentAmsSlot?.slot === s.slot ? 'selected' : '';
                                 return `<option value="${escapeHtml(s.slot)}" ${sel}>${escapeHtml(s.title)} (${occ})</option>`;
                               }).join('')}
@@ -964,7 +1039,7 @@
                                   return `
                                   <div class="log-row" data-log-index="${idx}">
                                     <div class="log-left">
-                                      <div class="log-job">${escapeHtml(entry.job || 'Onbekend')}</div>
+                                      <div class="log-job">${escapeHtml(entry.job || _pt('unknown'))}</div>
                                       <div class="log-meta">${escapeHtml(entry.printer || 'Printer')}${entry.duration_min ? ` · ${escapeHtml(formatDuration(entry.duration_min))}` : ''} · ${escapeHtml(formatDateTime(entry.ts))}</div>
                                     </div>
                                     <div class="log-right">
@@ -984,7 +1059,7 @@
             <div class="print-detail-view" id="print-detail-view">
               <div class="print-top-layout">
                 <div id="print-detail-cover">
-                  <img id="print-detail-img" src="" alt="Printafbeelding" title="Klik om te vergroten" style="width:100%;max-height:260px;object-fit:contain;border-radius:14px;background:rgba(148,163,184,0.12);cursor:zoom-in;display:none;" />
+                  <img id="print-detail-img" src="" alt="${_pt('print_img')}" title="${_pt('click_zoom')}" style="width:100%;max-height:260px;object-fit:contain;border-radius:14px;background:rgba(148,163,184,0.12);cursor:zoom-in;display:none;" />
                   <div id="print-detail-placeholder" style="display:none;height:180px;border-radius:14px;border:1px solid rgba(148,163,184,0.22);background:linear-gradient(135deg, rgba(148,163,184,0.15), rgba(148,163,184,0.05));align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--secondary-text-color,#64748b);font-size:12.5px;font-weight:500;">
                     <ha-icon icon="mdi:cube-outline" style="--mdc-icon-size:32px;opacity:0.65;"></ha-icon>
                     <span>Geen printafbeelding beschikbaar</span>
@@ -1017,6 +1092,8 @@
     const heroBadges = shadow.getElementById('hero-badges');
     const heroTitle = shadow.getElementById('hero-title');
     const heroSub = shadow.getElementById('hero-sub');
+    const editJobBtn = shadow.getElementById('btn-edit-job');
+    const renameRow = shadow.getElementById('hero-rename-row');
 
     const origBadgesHtml = heroBadges.innerHTML;
     const origTitle = heroTitle.textContent;
@@ -1026,6 +1103,9 @@
       printView.classList.remove('active');
       dryHistView.classList.remove('active');
       spoolView.classList.remove('hidden');
+      if (editJobBtn) editJobBtn.style.display = 'none';
+      if (renameRow) renameRow.style.display = 'none';
+      heroTitle.style.display = '';
       if (spoolmanLink) spoolmanLink.style.display = 'inline-flex';
       if (popupHistory.length > 0) {
         backBtn.style.display = 'inline-flex';
@@ -1046,11 +1126,11 @@
       if (spoolmanLink) spoolmanLink.style.display = 'none';
       backBtn.style.display = 'inline-flex';
       heroBadges.style.display = 'none';
-      heroTitle.textContent = 'Drooghistorie';
-      heroSub.textContent = `Spoel #${spoolId} · ${vendor ? `${vendor} ${filamentName}` : filamentName}`;
+      heroTitle.textContent = _pt('dry_hist');
+      heroSub.textContent = `${_pt('spool')} #${spoolId} · ${vendor ? `${vendor} ${filamentName}` : filamentName}`;
 
       if (!spoolDrySessions.length) {
-        dryHistList.innerHTML = `<div class="log-empty">Nog geen droogsessies vastgelegd voor deze spoel.</div>`;
+        dryHistList.innerHTML = `<div class="log-empty">${_pt('no_dry_spool')}</div>`;
         return;
       }
 
@@ -1068,7 +1148,7 @@
             <div class="dry-sess-card">
               <div class="dry-sess-head">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <span class="dry-status-pill ${isAct ? 'active' : 'finished'}">${isAct ? 'Actief' : 'Afgerond'}</span>
+                  <span class="dry-status-pill ${isAct ? 'active' : 'finished'}">${isAct ? _pt('active') : _pt('finished')}</span>
                   <span style="font-weight:700;font-size:13.5px;">${escapeHtml(sess.source || 'AMS')}</span>
                   ${sess.temp_c ? `<span style="font-size:12px;color:#f97316;font-weight:700;">${sess.temp_c} °C</span>` : ''}
                 </div>
@@ -1207,22 +1287,22 @@
         { label: 'Status', value: isFailedPrint ? `${_pt('failed')}${failPctText}` : _pt('completed') },
         { label: 'Printer', value: printerFull },
         { label: 'AMS Slot', value: slotText },
-        { label: 'Printtijd', value: formatDuration(entry.duration_min) },
-        { label: 'Afgerond op', value: formatDateTime(entry.ts) },
+        { label: _pt('print_time'), value: formatDuration(entry.duration_min) },
+        { label: _pt('finished_at'), value: formatDateTime(entry.ts) },
         ...(usedSpools.length <= 1
           ? [{ label: _pt('used_this'), value: formatNum(entry.used_g, 2, ' g') }]
-          : [{ label: 'Aantal gebruikte rollen', value: `${usedSpools.length} rollen` }]),
+          : [{ label: _pt('spools_used_cnt'), value: `${usedSpools.length} ${_pt('spools_unit')}` }]),
         {
-          label: 'Totaal printgewicht',
+          label: _pt('total_print_w'),
           value: totalPrintW
-            ? `${formatNum(totalPrintW, 2, ' g')}${sharePct !== null ? ` (${formatNum(sharePct, 0, '%')} aandeel)` : ''}`
+            ? `${formatNum(totalPrintW, 2, ' g')}${sharePct !== null ? ` (${formatNum(sharePct, 0, '%')} ${_pt('share')})` : ''}`
             : '—',
         },
-        { label: 'Geschatte lengte', value: estLengthM !== null ? formatNum(estLengthM, 2, ' m') : '—' },
-        { label: 'Aantal lagen', value: entry.layers ? String(entry.layers) : '—' },
+        { label: _pt('est_len'), value: estLengthM !== null ? formatNum(estLengthM, 2, ' m') : '—' },
+        { label: _pt('layers'), value: entry.layers ? String(entry.layers) : '—' },
         {
           label: _pt('fil_cost'),
-          value: entryCost !== null && Number.isFinite(entryCost) ? formatEur(entryCost) : 'Vul prijs in bij Spoolman',
+          value: entryCost !== null && Number.isFinite(entryCost) ? formatEur(entryCost) : _pt('fill_price'),
         },
       ];
 
@@ -1231,7 +1311,7 @@
         if (usedSpools.length) {
           spoolsBox.style.display = 'block';
           spoolsBox.innerHTML = `
-            <div class="log-title">Gebruikte rollen in deze print (${usedSpools.length})</div>
+            <div class="log-title">${_pt('spools_in_print')} (${usedSpools.length})</div>
             <div class="log-list">
               ${usedSpools
                 .map((sp) => {
@@ -1243,8 +1323,8 @@
                     <div class="log-left" style="display:flex;align-items:center;gap:10px;">
                       <span style="width:14px;height:14px;border-radius:4px;background:${escapeHtml(swatch)};border:1px solid rgba(15,23,42,0.18);flex-shrink:0;"></span>
                       <div style="min-width:0;">
-                        <div class="log-job">#${sp.spool_id} · ${escapeHtml(sp.spoolName || `Spoel #${sp.spool_id}`)}${sp.archived ? '<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(100,116,139,0.18);color:#64748b;">Archief</span>' : ''}</div>
-                        <div class="log-meta">${sp.slot ? `AMS Slot ${sp.slot}` : 'AMS'}${spPct !== null ? ` · ${spPct}% van print` : ''}</div>
+                        <div class="log-job">#${sp.spool_id} · ${escapeHtml(sp.spoolName || `${_pt('spool')} #${sp.spool_id}`)}${sp.archived ? `<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(100,116,139,0.18);color:#64748b;">${_pt('archive')}</span>` : ''}</div>
+                        <div class="log-meta">${sp.slot ? `AMS Slot ${sp.slot}` : 'AMS'}${spPct !== null ? ` · ${spPct}% ${_pt('of_print')}` : ''}</div>
                       </div>
                     </div>
                     <div class="log-right">
@@ -1301,11 +1381,11 @@
 
       heroBadges.style.display = 'none';
       if (spoolmanLink) spoolmanLink.style.display = 'none';
-      heroTitle.textContent = entry.job || 'Printdetails';
+      heroTitle.textContent = entry.job || _pt('print_details');
       heroSub.textContent =
         usedSpools.length > 1
-          ? `${printerFull} · ${usedSpools.length} rollen gebruikt (${usedSpools.map((s) => `#${s.spool_id}`).join(' + ')})`
-          : `${printerFull} · Spoel #${spoolId} (${vendor ? `${vendor} ${filamentName}` : filamentName})`;
+          ? `${printerFull} · ${usedSpools.length} ${_pt('spools_used_sub')} (${usedSpools.map((s) => `#${s.spool_id}`).join(' + ')})`
+          : `${printerFull} · ${_pt('spool')} #${spoolId} (${vendor ? `${vendor} ${filamentName}` : filamentName})`;
       if (popupHistory.length > 0 || !cfg.print_entry) {
         backBtn.style.display = 'inline-flex';
       } else {
@@ -1313,6 +1393,93 @@
       }
       spoolView.classList.add('hidden');
       printView.classList.add('active');
+
+      const renameInp = shadow.getElementById('inp-rename-job');
+      const renameBtn = shadow.getElementById('btn-rename-job');
+      const cancelRenameBtn = shadow.getElementById('btn-cancel-rename');
+      const renameMsg = shadow.getElementById('rename-job-msg');
+      if (editJobBtn) editJobBtn.style.display = 'inline-flex';
+      if (renameRow) renameRow.style.display = 'none';
+      heroTitle.style.display = '';
+      if (renameInp) renameInp.value = String(entry.job || '');
+      if (renameMsg) renameMsg.textContent = '';
+
+      if (editJobBtn && renameRow && renameInp) {
+        editJobBtn.onclick = () => {
+          heroTitle.style.display = 'none';
+          editJobBtn.style.display = 'none';
+          renameRow.style.display = 'flex';
+          renameInp.value = String(entry.job || '');
+          renameInp.focus();
+          renameInp.select();
+        };
+      }
+      if (cancelRenameBtn && renameRow) {
+        cancelRenameBtn.onclick = () => {
+          renameRow.style.display = 'none';
+          heroTitle.style.display = '';
+          if (editJobBtn) editJobBtn.style.display = 'inline-flex';
+          if (renameMsg) renameMsg.textContent = '';
+        };
+      }
+      if (renameBtn && renameInp) {
+        const doSave = async () => {
+          const newJob = renameInp.value.trim();
+          const oldJob = String(entry.job || '');
+          if (!newJob || newJob === oldJob) {
+            if (cancelRenameBtn) cancelRenameBtn.click();
+            return;
+          }
+          renameBtn.disabled = true;
+          if (renameMsg) { renameMsg.style.color = 'var(--secondary-text-color)'; renameMsg.textContent = '...'; }
+          try {
+            const curHa = document.querySelector('home-assistant')?.hass;
+            const curLogs = (curHa?.states?.['sensor.bambuspool_print_log'] || curHa?.states?.['sensor.spoolmanscale_print_log'])?.attributes?.logs;
+            const nextLogs = JSON.parse(JSON.stringify(curLogs && typeof curLogs === 'object' ? curLogs : {}));
+            let changed = 0;
+            for (const list of Object.values(nextLogs)) {
+              if (!Array.isArray(list)) continue;
+              for (const item of list) {
+                if (
+                  item &&
+                  String(item.ts || '') === String(entry.ts || '') &&
+                  String(item.printer || '') === String(entry.printer || '') &&
+                  String(item.job || '') === oldJob
+                ) {
+                  item.job = newJob;
+                  changed++;
+                }
+              }
+            }
+            if (changed === 0 && hasSpool) {
+              const sidKey = String(spoolId);
+              if (Array.isArray(nextLogs[sidKey])) {
+                const f = nextLogs[sidKey].find((x) => x && String(x.ts || '') === String(entry.ts || ''));
+                if (f) { f.job = newJob; changed++; }
+              }
+            }
+            await curHa.callService('mqtt', 'publish', {
+              topic: 'spoolmanscale/spool_log',
+              retain: true,
+              payload: JSON.stringify({ logs: nextLogs }),
+            });
+            entry.job = newJob;
+            heroTitle.textContent = newJob;
+            if (renameRow) renameRow.style.display = 'none';
+            heroTitle.style.display = '';
+            if (editJobBtn) editJobBtn.style.display = 'inline-flex';
+          } catch (err) {
+            if (renameMsg) { renameMsg.style.color = '#ef4444'; renameMsg.textContent = `${_pt('rename_err')}: ${err?.message || err}`; }
+          } finally {
+            renameBtn.disabled = false;
+          }
+        };
+        renameBtn.onclick = doSave;
+        renameInp.onkeydown = (ev) => {
+          if (ev.key === 'Enter') doSave();
+          if (ev.key === 'Escape' && cancelRenameBtn) cancelRenameBtn.click();
+        };
+      }
     };
 
     backBtn.addEventListener('click', () => {
@@ -1347,7 +1514,7 @@
         if (!targetSlot || !ha?.hass) return;
         const w = Number(remainingG ?? 0);
         try {
-          setFeedback('Bezig met laden in AMS...');
+          setFeedback(_pt('loading_ams'));
           await ha.hass.callService('mqtt', 'publish', {
             topic: 'spoolmanscale/ams/assign',
             retain: false,
@@ -1373,7 +1540,7 @@
       clearBtn.addEventListener('click', async () => {
         if (!ha?.hass) return;
         try {
-          setFeedback('Slot wordt leeggemaakt...');
+          setFeedback(_pt('clearing_slot'));
           if (currentAmsSlot.helper && states[currentAmsSlot.helper]) {
             await ha.hass.callService('input_number', 'set_value', {
               entity_id: currentAmsSlot.helper,
@@ -1391,10 +1558,10 @@
               color: '',
             }),
           });
-          setFeedback(`${currentAmsSlot.title} is leeggemaakt.`);
+          setFeedback(`${currentAmsSlot.title} ${_pt('slot_cleared')}`);
           setTimeout(closeModal, 650);
         } catch (err) {
-          setFeedback(`Fout bij leegmaken: ${err?.message || err}`);
+          setFeedback(`${_pt('clear_err')}: ${err?.message || err}`);
         }
       });
     }
@@ -1404,7 +1571,7 @@
       dryBtn.addEventListener('click', async () => {
         if (!ha?.hass) return;
         try {
-          setFeedback('Droogdatum opslaan...');
+          setFeedback(_pt('saving_dry_date'));
           const dryAttrs = (ha.hass.states?.['sensor.bambuspool_dry_log'] || ha.hass.states?.['sensor.spoolmanscale_dry_log'])?.attributes || {};
           const prevLogs =
             dryAttrs.logs && typeof dryAttrs.logs === 'object' ? { ...dryAttrs.logs } : {};
@@ -1413,7 +1580,7 @@
           prevLogs[String(spoolId)] = nowIso;
           const newSession = {
             ts: nowIso,
-            source: 'Handmatig',
+            source: _pt('manual'),
             temp_c: null,
             duration: null,
             spools: [spoolId],
@@ -1426,9 +1593,9 @@
               sessions: [newSession, ...prevSessions].slice(0, 50),
             }),
           });
-          setFeedback('Droogdatum opgeslagen!');
+          setFeedback(_pt('dried_saved'));
         } catch (err) {
-          setFeedback(`Fout bij opslaan: ${err?.message || err}`);
+          setFeedback(`${_pt('save_err')}: ${err?.message || err}`);
         }
       });
     }
@@ -1446,12 +1613,12 @@
       archiveBtn.addEventListener('click', async () => {
         if (!ha?.hass) return;
         try {
-          setFeedback('Spoel wordt gearchiveerd...');
+          setFeedback(_pt('archiving'));
           await setArchived(true);
-          setFeedback(`Spoel #${spoolId} gearchiveerd in Spoolman (niet verwijderd).`);
+          setFeedback(`${_pt('spool')} #${spoolId} ${_pt('archived_done')}`);
           setTimeout(closeModal, 750);
         } catch (err) {
-          setFeedback(`Fout bij archiveren: ${err?.message || err}`);
+          setFeedback(`${_pt('archive_err')}: ${err?.message || err}`);
         }
       });
     }
@@ -1461,12 +1628,12 @@
       unarchiveBtn.addEventListener('click', async () => {
         if (!ha?.hass) return;
         try {
-          setFeedback('Spoel wordt hersteld uit archief...');
+          setFeedback(_pt('unarchiving'));
           await setArchived(false);
-          setFeedback(`Spoel #${spoolId} hersteld uit archief.`);
+          setFeedback(`${_pt('spool')} #${spoolId} ${_pt('unarchived_done')}`);
           setTimeout(closeModal, 750);
         } catch (err) {
-          setFeedback(`Fout bij herstellen: ${err?.message || err}`);
+          setFeedback(`${_pt('unarchive_err')}: ${err?.message || err}`);
         }
       });
     }
@@ -1544,7 +1711,7 @@
         }
       </style>
       <div class="lb-backdrop">
-        <button class="lb-close" type="button" aria-label="Sluiten">&times;</button>
+        <button class="lb-close" type="button" aria-label="${_pt('close')}">&times;</button>
         <img class="lb-img" src="${escapeHtml(src)}" alt="${escapeHtml(title || 'Printafbeelding')}" />
         ${title ? `<div class="lb-title">${escapeHtml(title)}</div>` : ''}
       </div>
