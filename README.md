@@ -131,7 +131,7 @@ BambuSpool includes a zero-dependency **WebGL 3D Model Viewer** (`custom:spoolma
 ### Prerequisites
 1. **[Home Assistant](https://www.home-assistant.io/)** `2024.8.0` or newer (with **[HACS](https://hacs.xyz/)** recommended for 1-click installation & updates).
 2. **[Bambu Lab Integration (`ha-bambulab`)](https://github.com/greghesp/ha-bambulab)** — installed via HACS and configured for at least one Bambu Lab printer ([Documentation](https://docs.bambulab.ha.dev/)).
-3. **[Spoolman](https://github.com/Donkie/Spoolman)** — running as a Docker container, standalone server, or **[Spoolman Home Assistant Add-on](https://github.com/FaserF/hassio-addons/tree/master/spoolman)** (default port `7912`).
+3. **[Spoolman](https://github.com/Donkie/Spoolman)** — running as a Docker container, standalone server, or as a Home Assistant App via **[Bytenoodle's Add-on Repository](https://github.com/bytenoodle/hassioaddon)** ([1-Click Add Repository](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https://github.com/bytenoodle/hassioaddon)) on default port `7912`.
 4. **[Home Assistant MQTT Integration](https://www.home-assistant.io/integrations/mqtt/)** + an MQTT broker such as the **[Mosquitto Broker Add-on](https://github.com/home-assistant/addons/tree/master/mosquitto)** — used for instant UI settings sync and optional ESP32 scale communication.
 5. *(Optional)* **[SpoolmanScale (ESP32-S3 Scale)](https://github.com/Niko11111/SpoolmanScale)** — physical NFC + load-cell scale (see [ESP32 Scale Firmware](#esp32-scale-firmware-firmwarebin) below).
 
