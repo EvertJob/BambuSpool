@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-16a34a?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-16a34a?style=for-the-badge">
   <img alt="HACS" src="https://img.shields.io/badge/HACS-Ready-0ea5e9?style=for-the-badge">
   <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-2024.8%2B-41bdf5?style=for-the-badge&logo=homeassistant&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/i18n-NL%20%7C%20EN%20%7C%20DE%20%7C%20FR-f97316?style=for-the-badge">
@@ -20,10 +20,10 @@
 
 ---
 
-## Table of Contents / Inhoudsopgave
-1. [Architecture — Who Does What?](#architecture--who-does-wat--wie-doet-wat)
-2. [Nederlandse Uitleg — Wie doet wat?](#nederlands--wie-doet-wat-in-het-systeem)
-3. [Key Features](#key-features)
+## Table of Contents
+1. [Architecture — Who Does What?](#architecture--who-does-what)
+2. [Key Features](#key-features)
+3. [Local 3D Model Viewer (.STL & .3MF)](#local-3d-model-viewer-stl--3mf)
 4. [Supported Bambu Lab Printers & AMS Units](#supported-bambu-lab-printers--ams-units)
 5. [Screenshots](#screenshots)
 6. [Installation (HACS & Manual)](#installation)
@@ -34,7 +34,7 @@
 
 ---
 
-## Architecture — Who Does What? / Wie doet wat?
+## Architecture — Who Does What?
 
 <p align="center">
   <img alt="BambuSpool System Architecture" src="images/architecture.svg" width="940">
@@ -49,25 +49,6 @@
 | **3. BambuSpool (`bambuspool` — this integration)** | **Yes** | **The brain & UI inside Home Assistant.** Auto-discovers your Bambu printers & AMS slots, links Spoolman spools to AMS trays, tracks active slots every 30s during multi-color or failover prints, deducts exact grams from Spoolman when a print finishes (or proportionally on failure), snapshots 3D print cover images, records AMS drying temperature/humidity curves, sends smart alerts, and renders the full **BambuSpool** sidebar app. |
 | **4. MQTT Broker (e.g. Mosquitto)** | **Yes** | Real-time local message bus used to synchronize dashboard settings, instant AMS slot assignments, and live ESP32 scale telemetry (`spoolmanscale/#`). Includes a built-in nested **Live MQTT Monitor** in Settings. |
 | **5. ESP32 Scale (`SpoolmanScale`)** | *Optional* | Physical load-cell + NFC reader scale. Weighs a spool, updates Spoolman, dynamically receives your custom printer names from BambuSpool (`ams/registry`), and lets you assign a weighed spool directly to an AMS slot from the scale's screen (`ams/assign`). *Without a scale, you simply assign spools to AMS slots with one click in the BambuSpool UI.* |
-
----
-
-## Nederlands — Wie doet wat in het systeem?
-
-BambuSpool verbindt vier losse werelden tot één naadloos geheel in Home Assistant, zonder dat je zelf YAML-automatiseringen, helpers of Lovelace-resources hoeft aan te maken:
-
-1. **Bambu Lab Integratie (`ha-bambulab`) — *De ogen en oren op de printer***
-   Leest realtime uit wat elke Bambu-printer doet: printstatus (`running`, `pause`, `finish`, `failed`), laagopbouw, nozzle-/bed-/kamertemperatuur (actueel én doel), welk AMS-slot op dit moment in de extruder zit, de 3D-coverafbeelding van het model, HMS-foutmeldingen en (op AMS 2 Pro / AMS HT) de live droogtemperatuur en luchtvochtigheid.
-2. **Spoolman Server — *De centrale voorraadadministratie***
-   Bewaart al je filamentrollen met ID, merk, materiaal, kleurcode, aanschafprijs, start-/tarragewicht en archiefstatus. BambuSpool praat rechtstreeks met de Spoolman REST API (`/api/v1/...`), waardoor een aparte Spoolman-integratie in Home Assistant niet eens verplicht is (maar wel ondersteund wordt als je die al hebt).
-3. **BambuSpool (`custom_components/bambuspool`) — *Het brein én het dashboard***
-   * **Tijdens het printen:** Controleert elke 30 seconden welk AMS-slot actief print en slaat direct een lokale kopie op van de 3D-printafbeelding (`/local/bambuspool_covers/...`), zodat oude prints in je geschiedenis altijd hun eigen afbeelding behouden.
-   * **Multi-color & leegloop-failover:** Raakt rol #27 halverwege een print leeg en schakelt de AMS automatisch over naar rol #28 in Slot 2? Of print je met 3 kleuren tegelijk? BambuSpool verdeelt het verbruikte gewicht na afloop naar rato over alle gebruikte spoelen en boekt dit automatisch af in Spoolman.
-   * **Mislukte prints:** Wordt een print op 42% afgebroken? Dan verschijnt hij netjes met badge `Mislukt 42%` in de printgeschiedenis en wordt (indien ingeschakeld) alleen 42% van het filamentgewicht afgeboekt.
-   * **Droogsessies & langetermijn-grafieken:** Zodra een AMS-droogsessie start, slaat BambuSpool elke 2 minuten temperatuur (`°C`) en luchtvochtigheid (`%RH`) op bij de sessie en koppelt alle aanwezige spoelen. Daardoor kun je ook na 6+ maanden het volledige droogverloop terugzien, zowel in het tabblad **Droogsessies** als door op een spoel op **Laatst gedroogd** te klikken.
-   * **Niet-destructief archiveren:** Is een rol onder de 5 gram gekomen? Dan kun je hem vanuit de spoelpopup archiveren. Hij wordt **nooit verwijderd**, zodat historische prints en kostenberekeningen intact blijven en de spoel met een `Archief`-badge herkenbaar blijft.
-4. **MQTT & Optionele ESP32 Weegschaal (`SpoolmanScale`) — *Fysiek wegen & direct toewijzen***
-   Heb je een ESP32-weegschaal met NFC-lezer? BambuSpool stuurt automatisch jouw ingestelde printernamen (*Naam op weegschaal*) en actieve AMS-sloten naar de weegschaal. Leg een rol op de weegschaal, kies het AMS-slot op het display en BambuSpool koppelt de rol direct in Home Assistant. Heb je géén weegschaal? Geen probleem: klik op een AMS-slot of spoel in BambuSpool en kies **Laad in AMS**.
 
 ---
 
@@ -86,6 +67,29 @@ BambuSpool verbindt vier losse werelden tot één naadloos geheel in Home Assist
 * **Multi-Language UI** — Built-in translations for **English (`en`)**, **Nederlands (`nl`)**, **Deutsch (`de`)**, and **Français (`fr`)** (follows Home Assistant language automatically or manual override in Settings).
 * **Local 3D Model Viewer (`.STL` & `.3MF`)** — Built-in WebGL 3D inspector (`custom:spoolman-stl-viewer` & **3D Viewer** tab) running 100% locally in your browser with Spoolman spool color preview & search, volume/weight/cost & print time estimation, IndexedDB recent models cache, Smart Snap CAD measurements (Distance with `ΔX/ΔY/ΔZ`, 1-click Circle Diameter & auto-center snap, Area, Angle, custom measurement names), and 1-click A4 Technical Drawing PDF export.
 * **Privacy-Safe JSON Diagnostics Export** — Built-in 1-click **Copy JSON / Download JSON** in Settings (plus Home Assistant's native integration diagnostics) that automatically redacts URLs, IP addresses, serial numbers, and personal notify device names.
+
+---
+
+## Local 3D Model Viewer (`.STL` & `.3MF`)
+
+BambuSpool includes a zero-dependency **WebGL 3D Model Viewer** (`custom:spoolman-stl-viewer` and the **3D Viewer** tab) that runs **100% locally inside your browser** — your `.stl` and `.3mf` files are never uploaded to any external server.
+
+<p align="center">
+  <img alt="BambuSpool 3D Model Viewer" src="docs/screenshots/07-3d-model-viewer.jpg" width="940">
+</p>
+
+### Highlights
+* **Pure Local WebGL Rendering:** Drag-and-drop `.stl` (binary & ASCII) or `.3mf` files directly into Home Assistant with smooth 360° orbit, pan, zoom, wireframe toggle, build-plate grid fit check, and auto-spin.
+* **Live Spoolman Color Preview:** Search your Spoolman inventory (`#id`, brand, material, or color name like `white`) and preview the 3D model in your actual filament color — or pick any custom color.
+* **Print Estimates & `.3MF` Slicer Metadata:** Automatically computes model dimensions (`X × Y × Z mm`), solid volume, triangle count, estimated weight, filament cost (using your Spoolman spool price & density), and estimated print time (or extracts exact slicer print time & weight from `.3mf` metadata).
+* **Smart CAD Measurements & Auto-Circle Snap:**
+  * **Distance (2 pts):** Live preview line with total distance and `ΔX · ΔY · ΔZ` axis breakdown.
+  * **Diameter (1-click / 3 pts):** Hovering near any circular hole or cylinder automatically detects the circle arc and calculates the circumcircle diameter (`Ø mm`) in a single click (with 3-point fallback).
+  * **Smart Center / Vertex / Midpoint Snap:** Automatically snaps to circle centers (for effortless center-to-center hole measurements), sharp vertices, and edge midpoints with live visual indicators.
+  * **Area (3+ pts) & Angle (3 pts):** Measure polygon surface areas (`mm²` / `cm²`) and angles (`°`).
+  * **Custom Measurement Names:** Click the edit icon next to any measurement (`M1`, `M2`, ...) to give it a custom label.
+* **1-Click Technical Drawing PDF Export:** Exports an A4 landscape technical drawing PDF containing **Front**, **Right**, **Top**, and **Isometric 3D** views, bounding dimensions, model stats, and all your custom measurements projected onto the drawing.
+* **Recent Models Cache (IndexedDB):** Previously loaded models and their custom measurements are cached locally in your browser so you can reopen them in one click without re-selecting the file.
 
 ---
 
@@ -136,7 +140,7 @@ BambuSpool verbindt vier losse werelden tot één naadloos geheel in Home Assist
 
 1. Open **HACS** in Home Assistant.
 2. Search for **BambuSpool** under **Integrations** (or click the **⋮** menu top-right -> **Custom repositories** -> add your GitHub URL with category **Integration**).
-3. Click **Download** (`v1.0.0`).
+3. Click **Download** (`v1.2.0`).
 4. **Restart Home Assistant** once so the new Python domain `bambuspool` is registered.
 
 ### Option B: Manual Installation
