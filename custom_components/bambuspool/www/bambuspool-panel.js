@@ -8,6 +8,7 @@
   })();
   const MODULES = [
     `/bambuspool_static/drying-chart.js?v=${encodeURIComponent(_panelVer)}`,
+    `/bambuspool_static/stl-viewer.js?v=${encodeURIComponent(_panelVer)}`,
     `/bambuspool_static/spool-detail-popup.js?v=${encodeURIComponent(_panelVer)}`,
     `/bambuspool_static/spoolman-library-card.js?v=${encodeURIComponent(_panelVer)}`,
     `/bambuspool_static/spoolman-tabs-card.js?v=${encodeURIComponent(_panelVer)}`,

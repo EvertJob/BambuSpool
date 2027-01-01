@@ -5,6 +5,7 @@
       tab_filaments: 'Filamenten',
       tab_history: 'Geschiedenis',
       tab_drying: 'Droogsessies',
+      tab_viewer: '3D Viewer',
       scale: 'Weegschaal',
       in_use: 'IN GEBRUIK',
       loaded: 'Geladen',
@@ -171,6 +172,7 @@
       tab_filaments: 'Filaments',
       tab_history: 'History',
       tab_drying: 'Drying',
+      tab_viewer: '3D Viewer',
       scale: 'Scale',
       in_use: 'IN USE',
       loaded: 'Loaded',
@@ -337,6 +339,7 @@
       tab_filaments: 'Filamente',
       tab_history: 'Verlauf',
       tab_drying: 'Trocknung',
+      tab_viewer: '3D-Viewer',
       scale: 'Waage',
       in_use: 'AKTIV',
       loaded: 'Geladen',
@@ -503,6 +506,7 @@
       tab_filaments: 'Filaments',
       tab_history: 'Historique',
       tab_drying: 'Séchage',
+      tab_viewer: 'Vue 3D',
       scale: 'Balance',
       in_use: 'EN COURS',
       loaded: 'Chargé',
@@ -1510,6 +1514,10 @@
             <ha-icon icon="mdi:hair-dryer"></ha-icon>
             <span id="lbl-tab-drying">${this._t('tab_drying')}</span>
           </button>
+          <button class="tab-btn" data-tab="viewer" type="button">
+            <ha-icon icon="mdi:cube-scan"></ha-icon>
+            <span id="lbl-tab-viewer">${this._t('tab_viewer')}</span>
+          </button>
           <div class="status-group">
             <button class="cog-btn" id="btn-settings" type="button" title="${this._t('settings_title')}">
               <ha-icon icon="mdi:cog"></ha-icon>
@@ -1582,6 +1590,9 @@
               </table>
             </div>
           </ha-card>
+        </div>
+        <div class="pane" id="pane-viewer">
+          <spoolman-stl-viewer id="stl-viewer-el"></spoolman-stl-viewer>
         </div>
       `;
 
@@ -1874,6 +1885,7 @@
         'lbl-tab-filaments': 'tab_filaments',
         'lbl-tab-history': 'tab_history',
         'lbl-tab-drying': 'tab_drying',
+        'lbl-tab-viewer': 'tab_viewer',
         'lbl-pill-scale': 'scale',
         'lbl-hist-title': 'hist_title',
         'lbl-dry-title': 'tab_drying',
@@ -3089,6 +3101,7 @@
                           <option value="filaments" ${gSettings.defaultTab === 'filaments' ? 'selected' : ''}>${this._t('tab_filaments')}</option>
                           <option value="history" ${gSettings.defaultTab === 'history' ? 'selected' : ''}>${this._t('tab_history')}</option>
                           <option value="drying" ${gSettings.defaultTab === 'drying' ? 'selected' : ''}>${this._t('tab_drying')}</option>
+                          <option value="viewer" ${gSettings.defaultTab === 'viewer' ? 'selected' : ''}>${this._t('tab_viewer')}</option>
                         </select>
                       </div>
                       <div class="row">
@@ -3729,16 +3742,18 @@
     }
 
     _switchTab(tab) {
-      const valid = ['printers', 'filaments', 'history', 'drying'].includes(tab) ? tab : 'printers';
+      const valid = ['printers', 'filaments', 'history', 'drying', 'viewer'].includes(tab) ? tab : 'printers';
       this._activeTab = valid;
       sessionStorage.setItem(STORAGE_KEY, valid);
       const sr = this.shadowRoot;
       sr.querySelectorAll('.tab-btn').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-tab') === valid);
       });
-      ['printers', 'filaments', 'history', 'drying'].forEach((p) => {
+      ['printers', 'filaments', 'history', 'drying', 'viewer'].forEach((p) => {
         sr.getElementById(`pane-${p}`)?.classList.toggle('active', p === valid);
       });
+      const viewerEl = sr.getElementById('stl-viewer-el');
+      if (viewerEl && this._hass) viewerEl.hass = this._hass;
     }
 
     _renderDrySessions() {

@@ -84,6 +84,7 @@ BambuSpool verbindt vier losse werelden tot één naadloos geheel in Home Assist
 * **Interactive Print History & Cost Tracking** — Grouped 1-row-per-print table with zoomable 3D model snapshots, automatic cost calculation using Home Assistant's native currency (`hass.config.currency`), and drill-down popups with back-stack navigation (`Print Details` -> `Used Spool` -> `Drying History`).
 * **Reusable Live & Historical Drying Charts** — Dual-axis SVG chart (`°C` left axis, `%RH` right axis) with hover/touch tooltips, live updates during active drying, and persistent storage independent of Home Assistant's short-term `recorder` purge window.
 * **Multi-Language UI** — Built-in translations for **English (`en`)**, **Nederlands (`nl`)**, **Deutsch (`de`)**, and **Français (`fr`)** (follows Home Assistant language automatically or manual override in Settings).
+* **Local 3D Model Viewer (`.STL` & `.3MF`)** — Built-in WebGL 3D inspector (`custom:spoolman-stl-viewer` & **3D Viewer** tab) running 100% locally in your browser with Spoolman spool color preview & search, volume/weight/cost & print time estimation, IndexedDB recent models cache, Smart Snap CAD measurements (Distance with `ΔX/ΔY/ΔZ`, 1-click Circle Diameter & auto-center snap, Area, Angle, custom measurement names), and 1-click A4 Technical Drawing PDF export.
 * **Privacy-Safe JSON Diagnostics Export** — Built-in 1-click **Copy JSON / Download JSON** in Settings (plus Home Assistant's native integration diagnostics) that automatically redacts URLs, IP addresses, serial numbers, and personal notify device names.
 
 ---
@@ -167,6 +168,11 @@ filaments_cards:
 ```yaml
 # Standalone searchable & filterable Spoolman inventory table
 type: custom:spoolman-library-card
+```
+
+```yaml
+# Standalone 3D .STL / .3MF model viewer with Spoolman spool colors, smart measurements & PDF drawing export
+type: custom:spoolman-stl-viewer
 ```
 
 ---

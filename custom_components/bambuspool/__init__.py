@@ -34,6 +34,7 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 FRONTEND_MODULES = (
     "drying-chart.js",
+    "stl-viewer.js",
     "spool-detail-popup.js",
     "spoolman-library-card.js",
     "spoolman-tabs-card.js",
