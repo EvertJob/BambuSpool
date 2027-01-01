@@ -116,6 +116,10 @@ BambuSpool verbindt vier losse werelden tot één naadloos geheel in Home Assist
 | :---: | :---: |
 | ![Spool Detail Popup](docs/screenshots/05-spool-detail-popup.jpg) | ![Settings Modal](docs/screenshots/06-settings-modal.jpg) |
 
+| Local 3D Model Viewer & Smart Measurements |
+| :---: |
+| ![3D Model Viewer](docs/screenshots/07-3d-model-viewer.jpg) |
+
 ---
 
 ## Installation
