@@ -1,6 +1,7 @@
 {
   "domain": "bambuspool",
   "name": "BambuSpool",
+  "categories": ["computers_network.printers"],
   "codeowners": ["@EvertJob"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "mqtt"],

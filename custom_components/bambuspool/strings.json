@@ -30,20 +30,20 @@
         "title": "BambuSpool Options",
         "description": "Update Spoolman connection, active printers, sidebar settings, and thresholds.",
         "data": {
-          "spoolman_url": "Spoolman Server URL",
-          "printers": "Bambu Lab Printers",
+          "spoolman_url": "[%key:component::bambuspool::config::step::user::data::spoolman_url%]",
+          "printers": "[%key:component::bambuspool::config::step::user::data::printers%]",
           "show_sidebar": "Show BambuSpool in Home Assistant sidebar",
-          "sidebar_title": "Sidebar title",
-          "sidebar_icon": "Sidebar icon",
-          "low_stock_g": "Low-stock threshold (grams)",
-          "deduct_on_fail": "Deduct proportional filament on failed print",
-          "mqtt_prefix": "MQTT base topic (ESP32 Scale)"
+          "sidebar_title": "[%key:component::bambuspool::config::step::user::data::sidebar_title%]",
+          "sidebar_icon": "[%key:component::bambuspool::config::step::user::data::sidebar_icon%]",
+          "low_stock_g": "[%key:component::bambuspool::config::step::user::data::low_stock_g%]",
+          "deduct_on_fail": "[%key:component::bambuspool::config::step::user::data::deduct_on_fail%]",
+          "mqtt_prefix": "[%key:component::bambuspool::config::step::user::data::mqtt_prefix%]"
         }
       }
     },
     "error": {
-      "cannot_connect": "Cannot connect to Spoolman API. Verify the URL and port (default 7912).",
-      "invalid_url": "Please enter a valid http:// or https:// URL."
+      "cannot_connect": "[%key:component::bambuspool::config::error::cannot_connect%]",
+      "invalid_url": "[%key:component::bambuspool::config::error::invalid_url%]"
     }
   }
 }
