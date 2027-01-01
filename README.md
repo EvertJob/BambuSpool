@@ -171,6 +171,17 @@ type: custom:spoolman-library-card
 
 ---
 
+## ESP32 Scale Firmware (`firmware.bin`)
+
+If you use the WT32-SC01 Plus ESP32-S3 filament scale with BambuSpool's AMS assignment & MQTT features:
+
+1. **First install the official firmware:** Flash the official [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) firmware onto your ESP32-S3 scale first (via its web flasher) and connect it to your Wi-Fi network.
+2. **Download [`firmware.bin`](firmware/firmware.bin):** Grab [`firmware/firmware.bin`](firmware/firmware.bin) from this repository (or from the [latest Release](https://github.com/EvertJob/BambuSpool/releases/latest)).
+3. **Upload via the scale's web interface:** Open your scale's IP address in a browser, go to the **Firmware / OTA Update** section, and upload `firmware.bin`.
+4. **Configure MQTT:** Enter your Home Assistant MQTT broker host, port (`1883`), username, and password in the scale's web interface.
+
+---
+
 ## MQTT Protocol (Optional ESP32 Scale)
 
 BambuSpool is 100% compatible with the `spoolmanscale` MQTT topic structure (customizable base prefix in Integration Options):
@@ -189,7 +200,7 @@ BambuSpool is 100% compatible with the `spoolmanscale` MQTT topic structure (cus
 ## Troubleshooting & Privacy-Safe Diagnostics Export
 
 Need help or opening a GitHub Issue?
-1. Open **BambuSpool -> ⚙️ Settings -> Diagnose**.
+1. Open **BambuSpool -> ⚙️ Settings -> Help**.
 2. Click **Copy JSON** or **Download JSON** (or use **Settings -> Devices & Services -> BambuSpool -> ⋮ -> Download diagnostics**).
 3. Attach the JSON to your GitHub issue. All private fields (Spoolman URLs, scale hostnames/IPs, printer serial prefixes, and notification targets) are automatically redacted (`[REDACTED]`).
 

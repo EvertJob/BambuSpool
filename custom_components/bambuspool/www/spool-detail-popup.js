@@ -2,6 +2,76 @@
   if (window.__spoolDetailPopupRegistered) return;
   window.__spoolDetailPopupRegistered = true;
 
+  const POPUP_I18N = {
+    nl: {
+      spool: 'Spoel', empty: 'Leeg', empty_slot: 'Leeg slot', archive: 'Archief',
+      back: 'Terug', close: 'Sluiten', mat_size: 'Materiaal & maat',
+      dry_set: 'Drooginstelling', rem_weight: 'Resterend gewicht', start_tare: 'Start / Tarra',
+      used: 'Verbruikt', rem_len: 'Resterende lengte', last_weigh: 'Laatste weging',
+      last_used: 'Laatst gebruikt', last_dried: 'Laatst gedroogd',
+      print_hist_hdr: 'Printgeschiedenis (klik op een print voor details)',
+      no_prints_spool: 'Nog geen prints gelogd voor deze spoel.',
+      dry_hist: 'Drooghistorie', no_dry_spool: 'Nog geen droogsessies vastgelegd voor deze spoel.',
+      failed: 'Mislukt', completed: 'Voltooid', used_this: 'Verbruikt (deze spoel)',
+      fil_cost: 'Filamentkosten', clear_slot: 'Slot leegmaken', dried_today: 'Gedroogd vandaag',
+      archive_btn: 'Archiveren', unarchive_btn: 'Uit archief halen',
+      sess: 'sessie', sess_pl: 'sessies', spools: 'Spoelen',
+    },
+    en: {
+      spool: 'Spool', empty: 'Empty', empty_slot: 'Empty slot', archive: 'Archived',
+      back: 'Back', close: 'Close', mat_size: 'Material & size',
+      dry_set: 'Drying setting', rem_weight: 'Remaining weight', start_tare: 'Initial / Tare',
+      used: 'Used', rem_len: 'Remaining length', last_weigh: 'Last weighed',
+      last_used: 'Last used', last_dried: 'Last dried',
+      print_hist_hdr: 'Print history (tap a print for details)',
+      no_prints_spool: 'No prints logged for this spool yet.',
+      dry_hist: 'Drying history', no_dry_spool: 'No drying sessions recorded for this spool yet.',
+      failed: 'Failed', completed: 'Completed', used_this: 'Used (this spool)',
+      fil_cost: 'Filament cost', clear_slot: 'Clear slot', dried_today: 'Dried today',
+      archive_btn: 'Archive', unarchive_btn: 'Unarchive',
+      sess: 'session', sess_pl: 'sessions', spools: 'Spools',
+    },
+    de: {
+      spool: 'Spule', empty: 'Leer', empty_slot: 'Leerer Slot', archive: 'Archiv',
+      back: 'Zurück', close: 'Schließen', mat_size: 'Material & Größe',
+      dry_set: 'Trocknungseinstellung', rem_weight: 'Restgewicht', start_tare: 'Start / Tara',
+      used: 'Verbraucht', rem_len: 'Restlänge', last_weigh: 'Letzte Wägung',
+      last_used: 'Zuletzt verwendet', last_dried: 'Zuletzt getrocknet',
+      print_hist_hdr: 'Druckverlauf (für Details antippen)',
+      no_prints_spool: 'Noch keine Drucke für diese Spule erfasst.',
+      dry_hist: 'Trocknungsverlauf', no_dry_spool: 'Noch keine Trocknungsvorgänge für diese Spule erfasst.',
+      failed: 'Fehlgeschlagen', completed: 'Abgeschlossen', used_this: 'Verbraucht (diese Spule)',
+      fil_cost: 'Filamentkosten', clear_slot: 'Slot leeren', dried_today: 'Heute getrocknet',
+      archive_btn: 'Archivieren', unarchive_btn: 'Aus Archiv holen',
+      sess: 'Vorgang', sess_pl: 'Vorgänge', spools: 'Spulen',
+    },
+    fr: {
+      spool: 'Bobine', empty: 'Vide', empty_slot: 'Emplacement vide', archive: 'Archivé',
+      back: 'Retour', close: 'Fermer', mat_size: 'Matériau & taille',
+      dry_set: 'Paramètre séchage', rem_weight: 'Poids restant', start_tare: 'Initial / Tare',
+      used: 'Utilisé', rem_len: 'Longueur restante', last_weigh: 'Dernière pesée',
+      last_used: 'Dernière utilisation', last_dried: 'Dernier séchage',
+      print_hist_hdr: 'Historique (appuyer pour détails)',
+      no_prints_spool: 'Aucune impression enregistrée pour cette bobine.',
+      dry_hist: 'Historique de séchage', no_dry_spool: 'Aucune session de séchage pour cette bobine.',
+      failed: 'Échoué', completed: 'Terminé', used_this: 'Utilisé (cette bobine)',
+      fil_cost: 'Coût filament', clear_slot: 'Vider l’emplacement', dried_today: 'Séché aujourd’hui',
+      archive_btn: 'Archiver', unarchive_btn: 'Désarchiver',
+      sess: 'session', sess_pl: 'sessions', spools: 'Bobines',
+    },
+  };
+
+  const _popupLang = () => {
+    const ha = document.querySelector('home-assistant');
+    const st = ha?.hass?.states || {};
+    const pref = st['sensor.bambuspool_printers_config']?.attributes?.settings?.language ||
+      st['sensor.spoolmanscale_printers_config']?.attributes?.settings?.language ||
+      localStorage.getItem('bambuspool_lang') || 'auto';
+    const raw = pref && pref !== 'auto' ? pref : String(ha?.hass?.language || navigator.language || 'en').slice(0, 2).toLowerCase();
+    return POPUP_I18N[raw] ? raw : 'en';
+  };
+  const _pt = (k) => POPUP_I18N[_popupLang()]?.[k] || POPUP_I18N.en[k] || k;
+
   const normalizeHex = (raw) => {
     if (!raw || typeof raw !== 'string') return '';
     const cleaned = raw.trim().replace(/^#/, '');
@@ -268,7 +338,7 @@
       spoolAttrs.filament_name ||
       slotAttrs.filament ||
       trayAttrs.name ||
-      (hasSpool ? `Spoel #${spoolId}` : 'Leeg slot');
+      (hasSpool ? `${_pt('spool')} #${spoolId}` : _pt('empty_slot'));
     const material = spoolAttrs.filament_material || trayAttrs.type || '—';
 
     const spoolNozzleVal =
@@ -340,34 +410,34 @@
     const lastUsed = spoolAttrs.last_used ? formatDateTime(spoolAttrs.last_used) : '—';
 
     const items = [
-      { label: 'Materiaal & maat', value: specLine },
+      { label: _pt('mat_size'), value: specLine },
       { label: 'Nozzle temp', value: nozzleText },
       { label: 'Bed temp', value: formatNum(bedTempVal, 0, ' °C') },
-      { label: 'Drooginstelling', value: dryText },
-      { label: 'Resterend gewicht', value: formatNum(remainingG, 1, ' g') },
+      { label: _pt('dry_set'), value: dryText },
+      { label: _pt('rem_weight'), value: formatNum(remainingG, 1, ' g') },
       {
-        label: 'Start / Tarra',
+        label: _pt('start_tare'),
         value: `${formatNum(initialG, 0, ' g')} / ${formatNum(tareG, 0, ' g')}`,
       },
       {
-        label: 'Verbruikt',
+        label: _pt('used'),
         value:
           usedG !== undefined && usedPct !== undefined
             ? `${formatNum(usedG, 1, ' g')} (${formatNum(usedPct, 1, '%')})`
             : formatNum(usedG, 1, ' g'),
       },
-      { label: 'Resterende lengte', value: formatNum(remainingLengthM, 2, ' m') },
-      { label: 'Laatste weging', value: lastWeighed },
-      { label: 'Laatst gebruikt', value: lastUsed },
-      { label: 'K-waarde', value: trayAttrs.k_value !== undefined ? String(trayAttrs.k_value) : '—' },
+      { label: _pt('rem_len'), value: formatNum(remainingLengthM, 2, ' m') },
+      { label: _pt('last_weigh'), value: lastWeighed },
+      { label: _pt('last_used'), value: lastUsed },
+      { label: 'K-factor', value: trayAttrs.k_value !== undefined ? String(trayAttrs.k_value) : '—' },
       {
         id: 'cell-last-dried',
-        label: 'Laatst gedroogd',
-        value: lastDriedIso ? formatDateTime(lastDriedIso) : 'Niet geregistreerd',
+        label: _pt('last_dried'),
+        value: lastDriedIso ? formatDateTime(lastDriedIso) : '—',
         clickable: spoolDrySessions.length > 0,
         hint:
           spoolDrySessions.length > 0
-            ? `${spoolDrySessions.length} sessie${spoolDrySessions.length === 1 ? '' : 's'} ›`
+            ? `${spoolDrySessions.length} ${spoolDrySessions.length === 1 ? _pt('sess') : _pt('sess_pl')} ›`
             : '',
       },
       { label: 'NFC Tag', value: tags || '—' },
@@ -789,8 +859,8 @@
             <div class="hero-top">
               <div class="badges" id="hero-badges">
                 <span class="badge">${escapeHtml(cfg.title || 'AMS Slot')}</span>
-                <span class="badge">${hasSpool ? `Spoel #${spoolId}` : 'Leeg'}</span>
-                ${spoolAttrs.archived === true ? '<span class="badge">Archief</span>' : ''}
+                <span class="badge">${hasSpool ? `${_pt('spool')} #${spoolId}` : _pt('empty')}</span>
+                ${spoolAttrs.archived === true ? `<span class="badge">${_pt('archive')}</span>` : ''}
                 ${hex ? `<span class="badge">${escapeHtml(hex)}</span>` : ''}
               </div>
               <button class="back-btn" id="back-to-spool-btn" type="button" aria-label="Terug" title="Terug" style="display:none;"><ha-icon icon="mdi:arrow-left"></ha-icon></button>
@@ -805,7 +875,7 @@
                       </a>`
                     : ''
                 }
-                <button class="close-btn" type="button" aria-label="Sluiten">&times;</button>
+                <button class="close-btn" type="button" aria-label="${_pt('close')}">&times;</button>
               </div>
             </div>
             <div>
@@ -846,12 +916,12 @@
                       }
                       ${
                         currentAmsSlot
-                          ? `<button class="btn-action btn-clear" id="btn-ams-clear" type="button">Slot leegmaken</button>`
+                          ? `<button class="btn-action btn-clear" id="btn-ams-clear" type="button">${_pt('clear_slot')}</button>`
                           : ''
                       }
                       ${
                         hasSpool
-                          ? `<button class="btn-action btn-dry" id="btn-dried-today" type="button">Gedroogd vandaag</button>`
+                          ? `<button class="btn-action btn-dry" id="btn-dried-today" type="button">${_pt('dried_today')}</button>`
                           : ''
                       }
                       ${
@@ -861,12 +931,12 @@
                         remainingG !== null &&
                         Number.isFinite(Number(remainingG)) &&
                         Number(remainingG) < 5
-                          ? `<button class="btn-action btn-archive" id="btn-spool-archive" type="button">Archiveren</button>`
+                          ? `<button class="btn-action btn-archive" id="btn-spool-archive" type="button">${_pt('archive_btn')}</button>`
                           : ''
                       }
                       ${
                         hasSpool && spoolAttrs.archived === true
-                          ? `<button class="btn-action btn-archive" id="btn-spool-unarchive" type="button">Herstellen uit archief</button>`
+                          ? `<button class="btn-action btn-archive" id="btn-spool-unarchive" type="button">${_pt('unarchive_btn')}</button>`
                           : ''
                       }
                       <div class="ams-feedback" id="ams-feedback" style="display:none;"></div>
@@ -876,7 +946,7 @@
               ${
                 hasSpool
                   ? `<div class="log-section">
-                      <div class="log-title">Printgeschiedenis (klik op een print voor details)</div>
+                      <div class="log-title">${_pt('print_hist_hdr')}</div>
                       ${
                         spoolLogs.length
                           ? `<div class="log-list">
@@ -905,7 +975,7 @@
                                 })
                                 .join('')}
                             </div>`
-                          : `<div class="log-empty">Nog geen prints gelogd voor deze spoel.</div>`
+                          : `<div class="log-empty">${_pt('no_prints_spool')}</div>`
                       }
                     </div>`
                   : ''
@@ -1134,13 +1204,13 @@
           ? ` (${Math.round(Number(entry.fail_pct))}%)`
           : '';
       const printItems = [
-        { label: 'Status', value: isFailedPrint ? `Mislukt${failPctText}` : 'Voltooid' },
+        { label: 'Status', value: isFailedPrint ? `${_pt('failed')}${failPctText}` : _pt('completed') },
         { label: 'Printer', value: printerFull },
         { label: 'AMS Slot', value: slotText },
         { label: 'Printtijd', value: formatDuration(entry.duration_min) },
         { label: 'Afgerond op', value: formatDateTime(entry.ts) },
         ...(usedSpools.length <= 1
-          ? [{ label: 'Verbruikt (deze spoel)', value: formatNum(entry.used_g, 2, ' g') }]
+          ? [{ label: _pt('used_this'), value: formatNum(entry.used_g, 2, ' g') }]
           : [{ label: 'Aantal gebruikte rollen', value: `${usedSpools.length} rollen` }]),
         {
           label: 'Totaal printgewicht',
@@ -1151,7 +1221,7 @@
         { label: 'Geschatte lengte', value: estLengthM !== null ? formatNum(estLengthM, 2, ' m') : '—' },
         { label: 'Aantal lagen', value: entry.layers ? String(entry.layers) : '—' },
         {
-          label: 'Filamentkosten',
+          label: _pt('fil_cost'),
           value: entryCost !== null && Number.isFinite(entryCost) ? formatEur(entryCost) : 'Vul prijs in bij Spoolman',
         },
       ];

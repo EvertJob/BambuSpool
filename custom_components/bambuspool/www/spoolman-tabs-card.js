@@ -89,6 +89,34 @@
       diag_desc: 'Exporteert de configuratie, gedetecteerde printer-entiteiten, DB-versie en statuschecks als JSON voor support op GitHub. IP-adressen, serienummers en apparaatnamen worden automatisch geanonimiseerd.',
       copy_json_btn: 'Kopieer JSON',
       dl_json_btn: 'Download JSON',
+      connected: 'Verbonden',
+      unknown: 'Onbekend',
+      installed: 'Geïnstalleerd',
+      no_printers: 'Geen printers',
+      not_installed: 'Niet geïnstalleerd',
+      waiting_mqtt: 'Wachten op MQTT-berichten op',
+      no_ams: 'Geen AMS',
+      no_ams_ext: 'Geen AMS (extern)',
+      active_ams_units: 'Actieve AMS-units:',
+      dash_name: 'Dashboardnaam',
+      scale_name: 'Naam op weegschaal',
+      maint_reset: 'Onderhoud reset',
+      maint_reset_tip: 'Reset onderhoudsteller naar huidig totaalverbruik',
+      no_printers_detected: 'Geen Bambu Lab printers gedetecteerd in Home Assistant.',
+      no_printers_sel: 'Geen printers geselecteerd',
+      no_job: 'Geen taak',
+      none_selected: 'Geen geselecteerd',
+      spool_lbl: 'Spoel',
+      no_assigned_spools: 'Geen toegewezen spoelen',
+      no_assigned_ams: 'Geen toegewezen spoelen in AMS',
+      no_cover: 'Geen printafbeelding',
+      close_lbl: 'Sluiten',
+      err_prefix: 'Fout',
+      copy_failed: 'Kopiëren mislukt',
+      dry_sess: 'Droogsessie',
+      active_dry_sess: 'Actieve droogsessie',
+      del_dry_tip: 'Droogsessie verwijderen',
+      maint_since: 'Verbruik sinds laatste onderhoud',
     },
     en: {
       tab_printers: 'Printers',
@@ -179,6 +207,34 @@
       diag_desc: 'Exports configuration, detected printer entities, DB version, and status checks as JSON for GitHub support. IP addresses, serial numbers, and device names are automatically anonymized.',
       copy_json_btn: 'Copy JSON',
       dl_json_btn: 'Download JSON',
+      connected: 'Connected',
+      unknown: 'Unknown',
+      installed: 'Installed',
+      no_printers: 'No printers',
+      not_installed: 'Not installed',
+      waiting_mqtt: 'Waiting for MQTT messages on',
+      no_ams: 'No AMS',
+      no_ams_ext: 'No AMS (external)',
+      active_ams_units: 'Active AMS units:',
+      dash_name: 'Dashboard name',
+      scale_name: 'Scale name',
+      maint_reset: 'Reset maintenance',
+      maint_reset_tip: 'Reset maintenance counter to current total usage',
+      no_printers_detected: 'No Bambu Lab printers detected in Home Assistant.',
+      no_printers_sel: 'No printers selected',
+      no_job: 'No job',
+      none_selected: 'None selected',
+      spool_lbl: 'Spool',
+      no_assigned_spools: 'No assigned spools',
+      no_assigned_ams: 'No assigned spools in AMS',
+      no_cover: 'No print preview',
+      close_lbl: 'Close',
+      err_prefix: 'Error',
+      copy_failed: 'Copy failed',
+      dry_sess: 'Drying session',
+      active_dry_sess: 'Active drying session',
+      del_dry_tip: 'Delete drying session',
+      maint_since: 'Usage since last maintenance',
     },
     de: {
       tab_printers: 'Drucker',
@@ -269,6 +325,34 @@
       diag_desc: 'Exportiert Konfiguration, erkannte Drucker-Entitäten, DB-Version und Statusprüfungen als JSON (automatisch anonymisiert).',
       copy_json_btn: 'JSON kopieren',
       dl_json_btn: 'JSON herunterladen',
+      connected: 'Verbunden',
+      unknown: 'Unbekannt',
+      installed: 'Installiert',
+      no_printers: 'Keine Drucker',
+      not_installed: 'Nicht installiert',
+      waiting_mqtt: 'Warte auf MQTT-Nachrichten auf',
+      no_ams: 'Kein AMS',
+      no_ams_ext: 'Kein AMS (extern)',
+      active_ams_units: 'Aktive AMS-Einheiten:',
+      dash_name: 'Dashboard-Name',
+      scale_name: 'Name auf Waage',
+      maint_reset: 'Wartung zurücksetzen',
+      maint_reset_tip: 'Wartungszähler auf aktuellen Gesamtverbrauch zurücksetzen',
+      no_printers_detected: 'Keine Bambu Lab Drucker in Home Assistant erkannt.',
+      no_printers_sel: 'Keine Drucker ausgewählt',
+      no_job: 'Kein Auftrag',
+      none_selected: 'Keine ausgewählt',
+      spool_lbl: 'Spule',
+      no_assigned_spools: 'Keine zugewiesenen Spulen',
+      no_assigned_ams: 'Keine zugewiesenen Spulen im AMS',
+      no_cover: 'Keine Druckvorschau',
+      close_lbl: 'Schließen',
+      err_prefix: 'Fehler',
+      copy_failed: 'Kopieren fehlgeschlagen',
+      dry_sess: 'Trocknungsvorgang',
+      active_dry_sess: 'Aktiver Trocknungsvorgang',
+      del_dry_tip: 'Trocknungsvorgang löschen',
+      maint_since: 'Verbrauch seit letzter Wartung',
     },
     fr: {
       tab_printers: 'Imprimantes',
@@ -359,6 +443,34 @@
       diag_desc: 'Exporte la configuration, les entités détectées et les vérifications de statut au format JSON (anonymisé).',
       copy_json_btn: 'Copier JSON',
       dl_json_btn: 'Télécharger JSON',
+      connected: 'Connecté',
+      unknown: 'Inconnu',
+      installed: 'Installé',
+      no_printers: 'Aucune imprimante',
+      not_installed: 'Non installé',
+      waiting_mqtt: 'En attente de messages MQTT sur',
+      no_ams: 'Pas d’AMS',
+      no_ams_ext: 'Pas d’AMS (externe)',
+      active_ams_units: 'Unités AMS actives :',
+      dash_name: 'Nom du tableau de bord',
+      scale_name: 'Nom sur balance',
+      maint_reset: 'Réinitialiser maintenance',
+      maint_reset_tip: 'Réinitialiser le compteur de maintenance',
+      no_printers_detected: 'Aucune imprimante Bambu Lab détectée dans Home Assistant.',
+      no_printers_sel: 'Aucune imprimante sélectionnée',
+      no_job: 'Aucune tâche',
+      none_selected: 'Aucune sélection',
+      spool_lbl: 'Bobine',
+      no_assigned_spools: 'Aucune bobine assignée',
+      no_assigned_ams: 'Aucune bobine assignée dans l’AMS',
+      no_cover: 'Aucun aperçu',
+      close_lbl: 'Fermer',
+      err_prefix: 'Erreur',
+      copy_failed: 'Échec de la copie',
+      dry_sess: 'Session de séchage',
+      active_dry_sess: 'Session de séchage active',
+      del_dry_tip: 'Supprimer la session de séchage',
+      maint_since: 'Consommation depuis la dernière maintenance',
     },
   };
 
@@ -1643,7 +1755,7 @@
         pane.innerHTML = `
           <ha-card style="padding:28px;text-align:center;border-radius:18px;">
             <ha-icon icon="mdi:printer-3d-off" style="--mdc-icon-size:40px;opacity:0.45;"></ha-icon>
-            <div style="font-weight:700;font-size:15px;margin-top:10px;">Geen printers geselecteerd</div>
+            <div style="font-weight:700;font-size:15px;margin-top:10px;">${this._t('no_printers_sel')}</div>
             <div style="font-size:13px;color:var(--secondary-text-color);margin-top:4px;">
               Open het instellingen-menu (tandwiel rechtsboven) om een of meer Bambu Lab printers in te schakelen.
             </div>
@@ -1804,13 +1916,13 @@
             chips.push(`<span class="hw-chip warn"><ha-icon icon="mdi:cancel"></ha-icon>${skippedObj}/${printableObj} overgeslagen</span>`);
           }
 
-          const jobName = states[jobEid]?.state || 'Geen taak';
+          const jobName = states[jobEid]?.state || this._t('no_job');
           const coverPic = states[coverEid]?.attributes?.entity_picture || '';
 
           let hasAbrasiveOnStainless = false;
           const shortPrefix = px.split('_')[0];
           const amsTypeMap = {
-            none: { label: 'Geen AMS', slots: 0 },
+            none: { label: this._t('no_ams'), slots: 0 },
             ams_lite: { label: 'AMS Lite', slots: 4 },
             ams: { label: 'AMS', slots: 4 },
             ams_2_pro: { label: 'AMS 2 Pro', slots: 4 },
@@ -2035,7 +2147,7 @@
           const isKnown = sp && sp.state !== 'unavailable' && sp.state !== 'unknown';
           spIcon.setAttribute('icon', isOn ? 'mdi:link' : 'mdi:link-off');
           spIcon.className = isKnown ? (isOn ? 'on' : 'off') : 'unknown';
-          if (spTxt) spTxt.textContent = isKnown ? (isOn ? 'Verbonden' : 'Offline') : 'Onbekend';
+          if (spTxt) spTxt.textContent = isKnown ? (isOn ? this._t('connected') : this._t('offline')) : this._t('unknown');
           spPill.href = gSettings.spoolmanUrl;
           spPill.title = isOn ? `Spoolman Online (${gSettings.spoolmanUrl}) — klik om te openen` : 'Spoolman Offline';
         }
@@ -2050,7 +2162,7 @@
           const isKnown = sc && sc.state !== 'unavailable' && sc.state !== 'unknown';
           scIcon.setAttribute('icon', isOn ? 'mdi:link' : 'mdi:link-off');
           scIcon.className = isKnown ? (isOn ? 'on' : 'off') : 'unknown';
-          if (scTxt) scTxt.textContent = isKnown ? (isOn ? 'Verbonden' : 'Offline') : 'Onbekend';
+          if (scTxt) scTxt.textContent = isKnown ? (isOn ? this._t('connected') : this._t('offline')) : this._t('unknown');
 
           const ip = gSettings.scaleHost || tel?.attributes?.ip;
           if (ip) {
@@ -2080,10 +2192,10 @@
           blIcon.setAttribute('icon', isOk ? 'mdi:link' : hasComp ? 'mdi:alert-circle-outline' : 'mdi:link-off');
           blIcon.className = isOk ? 'on' : hasComp ? 'unknown' : 'off';
           blTxt.textContent = isOk
-            ? 'Geïnstalleerd'
+            ? this._t('installed')
             : hasComp
-              ? 'Geen printers'
-              : 'Niet geïnstalleerd';
+              ? this._t('no_printers')
+              : this._t('not_installed');
           blPill.title = isOk
             ? `${prns.length} Bambu Lab printer(s) gevonden — klik om integratie te openen`
             : 'Open Home Assistant Integraties (Bambu Lab)';
@@ -2109,7 +2221,7 @@
       if (!listEl) return;
       const msgs = (this._hass.states?.['sensor.bambuspool_mqtt_feed'] || this._hass.states?.['sensor.spoolmanscale_mqtt_feed'])?.attributes?.messages;
       if (!Array.isArray(msgs) || !msgs.length) {
-        listEl.innerHTML = `<div class="mqtt-empty">Wachten op MQTT-berichten op <code>spoolmanscale/#</code>...</div>`;
+        listEl.innerHTML = `<div class="mqtt-empty">${this._t('waiting_mqtt')} <code>spoolmanscale/#</code>...</div>`;
         return;
       }
 
@@ -2216,7 +2328,7 @@
           .join('');
       const amsTypeOptionsHtml = (selectedAms) => {
         const opts = [
-          ['none', 'Geen AMS (extern)'],
+          ['none', this._t('no_ams_ext')],
           ['ams_lite', 'AMS Lite (4 slots)'],
           ['ams', 'AMS (4 slots)'],
           ['ams_2_pro', 'AMS 2 Pro (4 slots)'],
@@ -2240,12 +2352,12 @@
                 </div>
                 <div class="printer-cfg-fields">
                   <div class="printer-cfg-field">
-                    <span class="printer-cfg-lbl">Dashboardnaam</span>
-                    <input type="text" class="input-txt inp-prn-name" value="${escapeHtml(p.name)}" placeholder="Dashboardnaam" />
+                    <span class="printer-cfg-lbl">${this._t('dash_name')}</span>
+                    <input type="text" class="input-txt inp-prn-name" value="${escapeHtml(p.name)}" placeholder="${this._t('dash_name')}" />
                   </div>
                   <div class="printer-cfg-field">
-                    <span class="printer-cfg-lbl">Naam op weegschaal</span>
-                    <input type="text" class="input-txt inp-prn-scale" value="${escapeHtml(p.scaleName || p.shortName)}" placeholder="Bijv. A1 of X2D" maxlength="20" />
+                    <span class="printer-cfg-lbl">${this._t('scale_name')}</span>
+                    <input type="text" class="input-txt inp-prn-scale" value="${escapeHtml(p.scaleName || p.shortName)}" placeholder="A1 / X2D" maxlength="20" />
                   </div>
                   <div class="printer-cfg-field">
                     <span class="printer-cfg-lbl">Model</span>
@@ -2257,7 +2369,7 @@
                   </div>
                 </div>
                 <div class="printer-cfg-ams-units">
-                  <span class="printer-cfg-lbl">Actieve AMS-units:</span>
+                  <span class="printer-cfg-lbl">${this._t('active_ams_units')}</span>
                   ${(p.detectedAmsUnits || [1])
                     .map(
                       (u) => `
@@ -2267,12 +2379,12 @@
                       </label>`
                     )
                     .join('')}
-                  <button type="button" class="maint-reset-btn" data-maint-prefix="${escapeHtml(p.prefix)}" data-maint-g="${Number(p.lastMaintenanceG || 0)}" title="Reset onderhoudsteller naar huidig totaalverbruik">Onderhoud reset</button>
+                  <button type="button" class="maint-reset-btn" data-maint-prefix="${escapeHtml(p.prefix)}" data-maint-g="${Number(p.lastMaintenanceG || 0)}" title="${this._t('maint_reset_tip')}">${this._t('maint_reset')}</button>
                 </div>
               </div>`
             )
             .join('')
-        : `<div class="mqtt-empty">Geen Bambu Lab printers gedetecteerd in Home Assistant.</div>`;
+        : `<div class="mqtt-empty">${this._t('no_printers_detected')}</div>`;
 
       const host = document.createElement('div');
       host.id = 'spoolman-settings-modal-host';
@@ -2608,7 +2720,7 @@
                 <div class="hdr-title">${this._t('settings_title')}</div>
                 <div class="hdr-sub">${this._t('settings_sub')}</div>
               </div>
-              <button class="close-btn" type="button" aria-label="Sluiten">&times;</button>
+              <button class="close-btn" type="button" aria-label="${this._t('close_lbl')}">&times;</button>
             </div>
             <div class="settings-shell">
               <div class="settings-nav" role="tablist">
@@ -2985,7 +3097,7 @@
       const updateMsLabel = () => {
         const arr = [...selectedSet];
         if (!arr.length) {
-          msLbl.textContent = 'Geen geselecteerd';
+          msLbl.textContent = this._t('none_selected');
         } else if (arr.length === 1) {
           msLbl.textContent = arr[0].replace(/^notify\./, '');
         } else {
@@ -3238,7 +3350,7 @@
           const hex = normalizeHex(spAttrs.filament_color_hex);
           const name = spAttrs.filament_name
             ? `${spAttrs.filament_vendor_name ? `${spAttrs.filament_vendor_name} · ` : ''}${spAttrs.filament_name}`
-            : `Spoel #${sid}`;
+            : `${this._t('spool_lbl')} #${sid}`;
           return { id: sid, hex, name, archived: Boolean(spAttrs.archived) };
         });
         return { ...sess, origIdx, spoolObjs };
@@ -3595,7 +3707,7 @@
           const hex = normalizeHex(spAttrs.filament_color_hex);
           const spoolName = spAttrs.filament_name
             ? `${spAttrs.filament_vendor_name ? `${spAttrs.filament_vendor_name} · ` : ''}${spAttrs.filament_name}`
-            : `Spoel #${sid}`;
+            : `${this._t('spool_lbl')} #${sid}`;
 
           for (const item of list) {
             const costEur =
