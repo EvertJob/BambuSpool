@@ -1,14 +1,16 @@
 (() => {
   const _panelVer = (() => {
     try {
-      return new URL(import.meta.url).searchParams.get('v') || '1.0.0';
+      const v = new URL(import.meta.url).searchParams.get('v') || '1.0.0';
+      return `${v}-${Date.now()}`;
     } catch {
-      return '1.0.0';
+      return String(Date.now());
     }
   })();
   const MODULES = [
     `/bambuspool_static/drying-chart.js?v=${encodeURIComponent(_panelVer)}`,
     `/bambuspool_static/stl-viewer.js?v=${encodeURIComponent(_panelVer)}`,
+    `/bambuspool_static/bambu-flow-builder.js?v=${encodeURIComponent(_panelVer)}`,
     `/bambuspool_static/spool-detail-popup.js?v=${encodeURIComponent(_panelVer)}`,
     `/bambuspool_static/spoolman-library-card.js?v=${encodeURIComponent(_panelVer)}`,
     `/bambuspool_static/spoolman-tabs-card.js?v=${encodeURIComponent(_panelVer)}`,

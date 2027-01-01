@@ -6,6 +6,7 @@
       tab_history: 'Geschiedenis',
       tab_drying: 'Droogsessies',
       tab_viewer: '3D Viewer',
+      tab_flows: 'Flows',
       scale: 'Weegschaal',
       in_use: 'IN GEBRUIK',
       loaded: 'Geladen',
@@ -52,6 +53,54 @@
       tap_details: 'Tik voor details',
       total_lbl: 'totaal',
       nav_connection: 'Verbinding & Status',
+      nav_appearance: 'Grafische instellingen',
+      sec_appearance: 'Weergave & Indeling',
+      ams_cols_lbl: 'AMS-sloten naast elkaar',
+      ams_cols_1: '1 (onder elkaar)',
+      ams_cols_2: '2 naast elkaar',
+      ams_cols_4: '4 naast elkaar',
+      printer_layout_lbl: 'Printer indeling',
+      printer_layout_grid: 'Naast elkaar (kolommen)',
+      printer_layout_horiz: 'Boven elkaar (printer links, spoelen rechts)',
+      printer_cols_lbl: 'Printers naast elkaar',
+      printer_scale_lbl: 'Printer-afbeelding grootte',
+      printer_photo_vis_lbl: 'Printer-afbeelding tonen',
+      vis_all: 'Overal',
+      vis_desktop: 'Alleen desktop',
+      vis_mobile: 'Alleen mobiel',
+      vis_none: 'Verbergen',
+      sec_presets: 'Snelle presets',
+      preset_desktop_compact: 'Desktop (Compact)',
+      preset_desktop_grid4: 'Desktop (4 kolommen)',
+      preset_mobile: 'Mobiel (Compact)',
+      preset_applied: 'Preset ingevuld — klik op Opslaan om te bewaren.',
+      sec_prn_sensors: 'Sensoren (auto / handmatig aanpassen)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Printuren-sensor',
+      prn_sns_status: 'Printstatus-sensor',
+      prn_sns_prog: 'Voortgang-sensor',
+      prn_sns_weight: 'Printgewicht-sensor',
+      prn_sns_light: 'Kamerverlichting',
+      prn_sns_rem: 'Resterende tijd',
+      prn_sns_end: 'Eindtijd',
+      prn_sns_cl: 'Huidige laag',
+      prn_sns_tl: 'Totaal lagen',
+      prn_sns_phase: 'Huidige fase',
+      prn_sns_nozt: 'Nozzle temperatuur',
+      prn_sns_noz_tgt: 'Nozzle doeltemp',
+      prn_sns_bedt: 'Bed temperatuur',
+      prn_sns_bed_tgt: 'Bed doeltemp',
+      prn_sns_chambt: 'Kamer temperatuur',
+      prn_sns_chamb_tgt: 'Kamer doeltemp',
+      prn_sns_hms: 'HMS fouten',
+      prn_sns_perr: 'Printfout',
+      prn_sns_door: 'Deur sensor',
+      prn_sns_nozs: 'Nozzle grootte',
+      prn_sns_noztp: 'Nozzle type',
+      prn_sns_bedtp: 'Printbed type',
+      prn_sns_job: 'Taaknaam',
+      prn_sns_cover: 'Cover afbeelding',
+      hours_short: 'u',
       nav_notifications: 'Notificaties',
       nav_mqtt: 'Live MQTT',
       nav_help: 'Help',
@@ -67,6 +116,8 @@
       scale_host_lbl: 'Weegschaal IP / Host (optioneel)',
       scale_host_ph: 'Automatisch via telemetry',
       default_tab_lbl: 'Standaard starttabblad',
+      sec_tab_order: 'Tabbladen & Volgorde',
+      tab_min_one: 'Minimaal één tabblad moet zichtbaar blijven.',
       default_tab_last: 'Laatst geopende onthouden',
       photo_overlays_lbl: 'Temperatuur- & statusoverlays op printerfoto',
       maint_kg_lbl: 'Onderhoudsdrempel per printer (kg, 0 = uit)',
@@ -78,6 +129,7 @@
       hms_on_lbl: 'Melding bij HMS-fout / printfout',
       done_on_lbl: 'Melding bij print klaar',
       dry_done_on_lbl: 'Melding bij droogsessie klaar',
+      flows_enabled_lbl: 'Visuele Flows gebruiken (Flow Builder)',
       abrasive_on_lbl: 'Waarschuwing abrasief filament op RVS nozzle',
       notify_svcs_lbl: 'Notificatie-service(s)',
       select_lbl: 'Selecteer...',
@@ -173,6 +225,7 @@
       tab_history: 'History',
       tab_drying: 'Drying',
       tab_viewer: '3D Viewer',
+      tab_flows: 'Flows',
       scale: 'Scale',
       in_use: 'IN USE',
       loaded: 'Loaded',
@@ -219,6 +272,54 @@
       tap_details: 'Tap for details',
       total_lbl: 'total',
       nav_connection: 'Connection & Status',
+      nav_appearance: 'Appearance',
+      sec_appearance: 'Display & Layout',
+      ams_cols_lbl: 'AMS slots per row',
+      ams_cols_1: '1 (stacked)',
+      ams_cols_2: '2 side by side',
+      ams_cols_4: '4 side by side',
+      printer_layout_lbl: 'Printer layout',
+      printer_layout_grid: 'Side by side (columns)',
+      printer_layout_horiz: 'Stacked (printer left, spools right)',
+      printer_cols_lbl: 'Printers per row',
+      printer_scale_lbl: 'Printer image size',
+      printer_photo_vis_lbl: 'Show printer image',
+      vis_all: 'Everywhere',
+      vis_desktop: 'Desktop only',
+      vis_mobile: 'Mobile only',
+      vis_none: 'Hide',
+      sec_presets: 'Quick presets',
+      preset_desktop_compact: 'Desktop (Compact)',
+      preset_desktop_grid4: 'Desktop (4 columns)',
+      preset_mobile: 'Mobile (Compact)',
+      preset_applied: 'Preset applied — click Save to store.',
+      sec_prn_sensors: 'Sensors (auto / customize)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Print hours sensor',
+      prn_sns_status: 'Print status sensor',
+      prn_sns_prog: 'Progress sensor',
+      prn_sns_weight: 'Print weight sensor',
+      prn_sns_light: 'Chamber light',
+      prn_sns_rem: 'Remaining time',
+      prn_sns_end: 'End time',
+      prn_sns_cl: 'Current layer',
+      prn_sns_tl: 'Total layers',
+      prn_sns_phase: 'Current stage',
+      prn_sns_nozt: 'Nozzle temperature',
+      prn_sns_noz_tgt: 'Nozzle target temp',
+      prn_sns_bedt: 'Bed temperature',
+      prn_sns_bed_tgt: 'Bed target temp',
+      prn_sns_chambt: 'Chamber temperature',
+      prn_sns_chamb_tgt: 'Chamber target temp',
+      prn_sns_hms: 'HMS errors',
+      prn_sns_perr: 'Print error',
+      prn_sns_door: 'Door sensor',
+      prn_sns_nozs: 'Nozzle size',
+      prn_sns_noztp: 'Nozzle type',
+      prn_sns_bedtp: 'Bed type',
+      prn_sns_job: 'Task name',
+      prn_sns_cover: 'Cover image',
+      hours_short: 'h',
       nav_notifications: 'Notifications',
       nav_mqtt: 'Live MQTT',
       nav_help: 'Help',
@@ -234,6 +335,8 @@
       scale_host_lbl: 'Scale IP / Host (optional)',
       scale_host_ph: 'Automatic via telemetry',
       default_tab_lbl: 'Default start tab',
+      sec_tab_order: 'Tabs & Order',
+      tab_min_one: 'At least one tab must remain visible.',
       default_tab_last: 'Remember last opened',
       photo_overlays_lbl: 'Temperature & status overlays on printer photo',
       maint_kg_lbl: 'Maintenance threshold per printer (kg, 0 = off)',
@@ -245,6 +348,7 @@
       hms_on_lbl: 'Notify on HMS / print error',
       done_on_lbl: 'Notify when print finishes',
       dry_done_on_lbl: 'Notify when drying finishes',
+      flows_enabled_lbl: 'Enable Visual Flows (Flow Builder)',
       abrasive_on_lbl: 'Warn on abrasive filament with stainless nozzle',
       notify_svcs_lbl: 'Notification service(s)',
       select_lbl: 'Select...',
@@ -340,6 +444,7 @@
       tab_history: 'Verlauf',
       tab_drying: 'Trocknung',
       tab_viewer: '3D-Viewer',
+      tab_flows: 'Flows',
       scale: 'Waage',
       in_use: 'AKTIV',
       loaded: 'Geladen',
@@ -386,6 +491,54 @@
       tap_details: 'Für Details tippen',
       total_lbl: 'gesamt',
       nav_connection: 'Verbindung & Status',
+      nav_appearance: 'Darstellung',
+      sec_appearance: 'Anzeige & Layout',
+      ams_cols_lbl: 'AMS-Slots pro Reihe',
+      ams_cols_1: '1 (untereinander)',
+      ams_cols_2: '2 nebeneinander',
+      ams_cols_4: '4 nebeneinander',
+      printer_layout_lbl: 'Drucker-Layout',
+      printer_layout_grid: 'Nebeneinander (Spalten)',
+      printer_layout_horiz: 'Untereinander (Drucker links, Spulen rechts)',
+      printer_cols_lbl: 'Drucker pro Reihe',
+      printer_scale_lbl: 'Druckerbild-Größe',
+      printer_photo_vis_lbl: 'Druckerbild anzeigen',
+      vis_all: 'Überall',
+      vis_desktop: 'Nur Desktop',
+      vis_mobile: 'Nur Mobil',
+      vis_none: 'Ausblenden',
+      sec_presets: 'Schnell-Presets',
+      preset_desktop_compact: 'Desktop (Kompakt)',
+      preset_desktop_grid4: 'Desktop (4 Spalten)',
+      preset_mobile: 'Mobil (Kompakt)',
+      preset_applied: 'Preset übernommen — zum Speichern auf Speichern klicken.',
+      sec_prn_sensors: 'Sensoren (Auto / anpassen)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Druckstunden-Sensor',
+      prn_sns_status: 'Druckstatus-Sensor',
+      prn_sns_prog: 'Fortschritt-Sensor',
+      prn_sns_weight: 'Druckgewicht-Sensor',
+      prn_sns_light: 'Kammerlicht',
+      prn_sns_rem: 'Restzeit',
+      prn_sns_end: 'Endzeit',
+      prn_sns_cl: 'Aktuelle Schicht',
+      prn_sns_tl: 'Gesamtschichten',
+      prn_sns_phase: 'Aktuelle Phase',
+      prn_sns_nozt: 'Düsentemperatur',
+      prn_sns_noz_tgt: 'Düsen-Zieltemp',
+      prn_sns_bedt: 'Betttemperatur',
+      prn_sns_bed_tgt: 'Bett-Zieltemp',
+      prn_sns_chambt: 'Kammertemperatur',
+      prn_sns_chamb_tgt: 'Kammer-Zieltemp',
+      prn_sns_hms: 'HMS-Fehler',
+      prn_sns_perr: 'Druckfehler',
+      prn_sns_door: 'Türsensor',
+      prn_sns_nozs: 'Düsengröße',
+      prn_sns_noztp: 'Düsentyp',
+      prn_sns_bedtp: 'Druckbetttyp',
+      prn_sns_job: 'Auftragsname',
+      prn_sns_cover: 'Cover-Bild',
+      hours_short: 'Std',
       nav_notifications: 'Benachrichtigungen',
       nav_mqtt: 'Live MQTT',
       nav_help: 'Hilfe',
@@ -401,6 +554,8 @@
       scale_host_lbl: 'Waage IP / Host (optional)',
       scale_host_ph: 'Automatisch via Telemetrie',
       default_tab_lbl: 'Standard-Starttab',
+      sec_tab_order: 'Tabs & Reihenfolge',
+      tab_min_one: 'Mindestens ein Tab muss sichtbar bleiben.',
       default_tab_last: 'Zuletzt geöffneten merken',
       photo_overlays_lbl: 'Temperatur- & Status-Overlays auf Druckerfoto',
       maint_kg_lbl: 'Wartungsschwelle pro Drucker (kg, 0 = aus)',
@@ -412,6 +567,7 @@
       hms_on_lbl: 'Bei HMS- / Druckfehler benachrichtigen',
       done_on_lbl: 'Bei Druckende benachrichtigen',
       dry_done_on_lbl: 'Bei Trocknungsende benachrichtigen',
+      flows_enabled_lbl: 'Visuelle Flows aktivieren (Flow Builder)',
       abrasive_on_lbl: 'Warnung bei abrasivem Filament auf Edelstahldüse',
       notify_svcs_lbl: 'Benachrichtigungsdienst(e)',
       select_lbl: 'Auswählen...',
@@ -507,6 +663,7 @@
       tab_history: 'Historique',
       tab_drying: 'Séchage',
       tab_viewer: 'Vue 3D',
+      tab_flows: 'Flux',
       scale: 'Balance',
       in_use: 'EN COURS',
       loaded: 'Chargé',
@@ -553,6 +710,54 @@
       tap_details: 'Appuyer pour détails',
       total_lbl: 'total',
       nav_connection: 'Connexion & Statut',
+      nav_appearance: 'Apparence',
+      sec_appearance: 'Affichage & Disposition',
+      ams_cols_lbl: 'Emplacements AMS par ligne',
+      ams_cols_1: '1 (empilés)',
+      ams_cols_2: '2 côte à côte',
+      ams_cols_4: '4 côte à côte',
+      printer_layout_lbl: 'Disposition des imprimantes',
+      printer_layout_grid: 'Côte à côte (colonnes)',
+      printer_layout_horiz: 'Empilées (imprimante à gauche, bobines à droite)',
+      printer_cols_lbl: 'Imprimantes par ligne',
+      printer_scale_lbl: 'Taille de l’image imprimante',
+      printer_photo_vis_lbl: 'Afficher l’image imprimante',
+      vis_all: 'Partout',
+      vis_desktop: 'Bureau uniquement',
+      vis_mobile: 'Mobile uniquement',
+      vis_none: 'Masquer',
+      sec_presets: 'Préréglages rapides',
+      preset_desktop_compact: 'Bureau (Compact)',
+      preset_desktop_grid4: 'Bureau (4 colonnes)',
+      preset_mobile: 'Mobile (Compact)',
+      preset_applied: 'Préréglage appliqué — cliquez sur Enregistrer.',
+      sec_prn_sensors: 'Capteurs (auto / personnaliser)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Capteur heures d’impression',
+      prn_sns_status: 'Capteur statut',
+      prn_sns_prog: 'Capteur progression',
+      prn_sns_weight: 'Capteur poids',
+      prn_sns_light: 'Éclairage chambre',
+      prn_sns_rem: 'Temps restant',
+      prn_sns_end: 'Heure de fin',
+      prn_sns_cl: 'Couche actuelle',
+      prn_sns_tl: 'Total couches',
+      prn_sns_phase: 'Étape actuelle',
+      prn_sns_nozt: 'Température buse',
+      prn_sns_noz_tgt: 'Cible buse',
+      prn_sns_bedt: 'Température plateau',
+      prn_sns_bed_tgt: 'Cible plateau',
+      prn_sns_chambt: 'Température chambre',
+      prn_sns_chamb_tgt: 'Cible chambre',
+      prn_sns_hms: 'Erreurs HMS',
+      prn_sns_perr: 'Erreur d’impression',
+      prn_sns_door: 'Capteur porte',
+      prn_sns_nozs: 'Taille buse',
+      prn_sns_noztp: 'Type buse',
+      prn_sns_bedtp: 'Type plateau',
+      prn_sns_job: 'Nom tâche',
+      prn_sns_cover: 'Image couverture',
+      hours_short: 'h',
       nav_notifications: 'Notifications',
       nav_mqtt: 'Live MQTT',
       nav_help: 'Aide',
@@ -568,6 +773,8 @@
       scale_host_lbl: 'IP / Hôte balance (optionnel)',
       scale_host_ph: 'Automatique via télémétrie',
       default_tab_lbl: 'Onglet par défaut',
+      sec_tab_order: 'Onglets & Ordre',
+      tab_min_one: 'Au moins un onglet doit rester visible.',
       default_tab_last: 'Mémoriser le dernier ouvert',
       photo_overlays_lbl: 'Superpositions température & statut sur photo',
       maint_kg_lbl: 'Seuil de maintenance par imprimante (kg, 0 = désactivé)',
@@ -579,6 +786,7 @@
       hms_on_lbl: 'Notifier en cas d’erreur HMS / impression',
       done_on_lbl: 'Notifier à la fin de l’impression',
       dry_done_on_lbl: 'Notifier à la fin du séchage',
+      flows_enabled_lbl: 'Activer les flux visuels (Flow Builder)',
       abrasive_on_lbl: 'Alerter si filament abrasif sur buse inox',
       notify_svcs_lbl: 'Service(s) de notification',
       select_lbl: 'Sélectionner...',
@@ -668,6 +876,1758 @@
       right_lbl: 'Droite',
       skipped_lbl: 'ignorés',
     },
+    es: {
+      tab_printers: 'Impresoras',
+      tab_filaments: 'Filamentos',
+      tab_history: 'Historial',
+      tab_drying: 'Secado',
+      tab_viewer: 'Visor 3D',
+      tab_flows: 'Flujos',
+      scale: 'Báscula',
+      in_use: 'EN USO',
+      loaded: 'Cargado',
+      empty: 'Vacío',
+      printing: 'Imprimiendo',
+      paused: 'Pausado',
+      finished: 'Finalizado',
+      failed: 'Fallido',
+      offline: 'Desconectado',
+      idle: 'Inactivo',
+      progress: 'Progreso',
+      layer: 'Capa',
+      settings_title: 'Ajustes y Live MQTT',
+      settings_sub: 'Notificaciones BambuSpool, impresoras y mensajes MQTT en vivo',
+      lang_label: 'Idioma',
+      save_btn: 'Guardar ajustes',
+      test_btn: 'Probar notificación',
+      tare_btn: 'Tarar báscula',
+      saved: '¡Guardado!',
+      loading: 'Cargando...',
+      hist_title: 'Historial de Impresión',
+      hist_search_ph: 'Buscar por trabajo, bobina o #ID...',
+      all_printers: 'Todas las impresoras',
+      th_photo: 'Foto',
+      th_date: 'Fecha',
+      th_job: 'Trabajo',
+      th_printer: 'Impresora',
+      th_spool: 'Bobina',
+      th_duration: 'Duración',
+      th_layers: 'Capas',
+      th_used: 'Usado',
+      th_cost: 'Coste',
+      hist_empty: 'Aún no hay impresiones en el historial.',
+      dry_search_ph: 'Buscar por #ID, filamento u origen (AMS / Manual)...',
+      th_source: 'Origen',
+      th_temp: 'Temperatura',
+      th_spools: 'Bobinas',
+      th_actions: 'Acciones',
+      no_active_drying: 'No hay ninguna sesión de secado activa.',
+      dry_empty: 'Aún no hay sesiones de secado registradas.',
+      tap_cover: 'Toca para ver la vista previa',
+      hms_detected: '¡Error HMS detectado!',
+      print_err_detected: '¡Error de impresión detectado!',
+      tap_details: 'Toca para detalles',
+      total_lbl: 'total',
+      nav_connection: 'Conexión y Estado',
+      nav_appearance: 'Apariencia',
+      sec_appearance: 'Visualización y Diseño',
+      ams_cols_lbl: 'Ranuras AMS por fila',
+      ams_cols_1: '1 (apiladas)',
+      ams_cols_2: '2 lado a lado',
+      ams_cols_4: '4 lado a lado',
+      printer_layout_lbl: 'Diseño de impresoras',
+      printer_layout_grid: 'Lado a lado (columnas)',
+      printer_layout_horiz: 'Apiladas (impresora izq., bobinas der.)',
+      printer_cols_lbl: 'Impresoras por fila',
+      printer_scale_lbl: 'Tamaño de imagen de impresora',
+      printer_photo_vis_lbl: 'Mostrar imagen de impresora',
+      vis_all: 'En todas partes',
+      vis_desktop: 'Solo escritorio',
+      vis_mobile: 'Solo móvil',
+      vis_none: 'Ocultar',
+      sec_presets: 'Preajustes rápidos',
+      preset_desktop_compact: 'Escritorio (Compacto)',
+      preset_desktop_grid4: 'Escritorio (4 columnas)',
+      preset_mobile: 'Móvil (Compacto)',
+      preset_applied: 'Preajuste aplicado — pulsa Guardar.',
+      sec_prn_sensors: 'Sensores (auto / personalizar)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Sensor de horas',
+      prn_sns_status: 'Sensor de estado',
+      prn_sns_prog: 'Sensor de progreso',
+      prn_sns_weight: 'Sensor de peso',
+      prn_sns_light: 'Luz de cámara',
+      prn_sns_rem: 'Tiempo restante',
+      prn_sns_end: 'Hora de fin',
+      prn_sns_cl: 'Capa actual',
+      prn_sns_tl: 'Capas totales',
+      prn_sns_phase: 'Etapa actual',
+      prn_sns_nozt: 'Temp. boquilla',
+      prn_sns_noz_tgt: 'Temp. objetivo boquilla',
+      prn_sns_bedt: 'Temp. cama',
+      prn_sns_bed_tgt: 'Temp. objetivo cama',
+      prn_sns_chambt: 'Temp. cámara',
+      prn_sns_chamb_tgt: 'Temp. objetivo cámara',
+      prn_sns_hms: 'Errores HMS',
+      prn_sns_perr: 'Error de impresión',
+      prn_sns_door: 'Sensor de puerta',
+      prn_sns_nozs: 'Tamaño de boquilla',
+      prn_sns_noztp: 'Tipo de boquilla',
+      prn_sns_bedtp: 'Tipo de cama',
+      prn_sns_job: 'Nombre de tarea',
+      prn_sns_cover: 'Imagen de portada',
+      hours_short: 'h',
+      nav_notifications: 'Notificaciones',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Ayuda',
+      sec_printers_auto: 'Impresoras (Auto-detectadas)',
+      sec_live_status: 'Estado de Conexión en Vivo',
+      checking: 'Comprobando...',
+      bambu_integ: 'Integración Bambu Lab',
+      scale_action: 'Acción de báscula',
+      sec_conn_disp: 'Conexión y Pantalla',
+      currency_via_ha: 'Moneda vía HA',
+      lang_auto: 'Automático (Home Assistant)',
+      spoolman_url_lbl: 'URL del servidor Spoolman',
+      scale_host_lbl: 'IP / Host de báscula (opcional)',
+      scale_host_ph: 'Automático vía telemetría',
+      default_tab_lbl: 'Pestaña inicial',
+      sec_tab_order: 'Pestañas y Orden',
+      tab_min_one: 'Debe permanecer visible al menos una pestaña.',
+      default_tab_last: 'Recordar la última abierta',
+      photo_overlays_lbl: 'Superposiciones de temperatura y estado en la foto',
+      maint_kg_lbl: 'Umbral de mantenimiento por impresora (kg, 0 = desactivado)',
+      sec_notif_thresh: 'Notificaciones y Umbrales',
+      low_on_lbl: 'Avisar cuando quede poco filamento',
+      low_g_lbl: 'Umbral de stock bajo (gramos)',
+      insuff_on_lbl: 'Avisar si falta filamento al iniciar',
+      fail_on_lbl: 'Descontar filamento en fallo (progreso%)',
+      hms_on_lbl: 'Avisar en error HMS / impresión',
+      done_on_lbl: 'Avisar al finalizar la impresión',
+      dry_done_on_lbl: 'Avisar al finalizar el secado',
+      flows_enabled_lbl: 'Activar Flujos Visuales (Flow Builder)',
+      abrasive_on_lbl: 'Advertir filamento abrasivo en boquilla de acero inox.',
+      notify_svcs_lbl: 'Servicio(s) de notificación',
+      select_lbl: 'Seleccionar...',
+      sec_help_github: 'Ayuda y Soporte GitHub',
+      help_intro: '¿Tienes algún problema o quieres reportar un error/mejora? Abre un issue en GitHub.',
+      help_json_req: '<strong>Importante:</strong> Al abrir un issue en GitHub, <strong>adjunta siempre el JSON de diagnóstico</strong>.',
+      gh_repo_btn: 'Repositorio GitHub',
+      gh_issue_btn: 'Abrir Issue en GitHub',
+      sec_diag_export: 'Exportar JSON de Diagnóstico (sin datos privados)',
+      diag_desc: 'Exporta configuración, entidades detectadas, versión de BD y estado como JSON para soporte. IP, números de serie y dispositivos se anonimizan.',
+      copy_json_btn: 'Copiar JSON',
+      dl_json_btn: 'Descargar JSON',
+      connected: 'Conectado',
+      unknown: 'Desconocido',
+      installed: 'Instalado',
+      no_printers: 'Sin impresoras',
+      not_installed: 'No instalado',
+      waiting_mqtt: 'Esperando mensajes MQTT en',
+      no_ams: 'Sin AMS',
+      no_ams_ext: 'Sin AMS (externo)',
+      active_ams_units: 'Unidades AMS activas:',
+      dash_name: 'Nombre en panel',
+      scale_name: 'Nombre en báscula',
+      maint_reset: 'Reiniciar mant.',
+      maint_reset_tip: 'Reiniciar contador de mantenimiento al total actual',
+      no_printers_detected: 'No se detectaron impresoras Bambu Lab en Home Assistant.',
+      no_printers_sel: 'Ninguna impresora seleccionada',
+      no_job: 'Sin trabajo',
+      none_selected: 'Ninguno seleccionado',
+      spool_lbl: 'Bobina',
+      no_assigned_spools: 'Sin bobinas asignadas',
+      no_assigned_ams: 'Sin bobinas asignadas en AMS',
+      no_cover: 'Sin vista previa',
+      close_lbl: 'Cerrar',
+      err_prefix: 'Error',
+      copy_failed: 'Error al copiar',
+      json_copied: '¡JSON de diagnóstico copiado al portapapeles!',
+      json_downloaded: '¡JSON de diagnóstico descargado!',
+      dry_sess: 'Sesión de secado',
+      active_dry_sess: 'Sesión de secado activa',
+      del_dry_tip: 'Eliminar sesión de secado',
+      maint_since: 'Uso desde el último mantenimiento',
+      maint_chip: 'Mantenimiento',
+      active_lbl: 'Activo',
+      started_lbl: 'Iniciado',
+      humidity_lbl: 'Humedad',
+      elapsed_lbl: 'Tiempo transcurrido',
+      target_rem_lbl: 'Objetivo / Restante',
+      rem_prefix: 'restante:',
+      linked_spools: 'Bobinas vinculadas:',
+      click_zoom: 'Clic para ampliar',
+      print_img_alt: 'Vista previa',
+      click_open: 'clic para abrir',
+      scale_online: 'Báscula en línea',
+      scale_offline: 'Báscula desconectada',
+      bambu_found: 'impresora(s) Bambu Lab encontrada(s)',
+      archive_badge: 'Archivada',
+      reset_saved: 'Reiniciado (guardar)',
+      tare_sent: '¡Comando de tara enviado!',
+      select_recipient: 'Selecciona al menos 1 destinatario primero.',
+      sending_test: 'Enviando notificación de prueba...',
+      test_title: 'Notificación de prueba BambuSpool',
+      test_body: '¡Las notificaciones del panel BambuSpool funcionan!',
+      test_sent: 'Notificación de prueba enviada',
+      color_lbl: 'Color',
+      door_open: 'La puerta de la cámara está abierta',
+      del_btn: 'Eliminar',
+      del_sec_title: 'Eliminadas recientemente (recuperación 48h)',
+      restore_btn: 'Restaurar',
+      rem_48h: 'restante',
+      del_step1_title: 'Eliminar impresora (Paso 1 de 4)',
+      del_step1_msg: '¿Seguro que quieres eliminar esta impresora? Se ocultará y podrá recuperarse durante 48 horas.',
+      del_step1_btn: 'Continuar (1/4)',
+      del_step2_title: 'Confirmar nombre (Paso 2 de 4)',
+      del_step2_msg: 'Escribe el nombre exacto de la impresora para confirmar:',
+      del_step2_btn: 'Confirmar nombre (2/4)',
+      del_step3_title: 'Código de seguridad (Paso 3 de 4)',
+      del_step3_msg: 'Escribe el código de 6 caracteres:',
+      del_step3_btn: 'Confirmar código (3/4)',
+      del_step4_title: 'Confirmación final (Paso 4 de 4)',
+      del_step4_msg: 'Última comprobación: la impresora se eliminará y podrá recuperarse durante 48 horas.',
+      del_step4_btn: 'Eliminar impresora (4/4)',
+      cancel_btn: 'Cancelar',
+      hide_archived_lbl: 'Ocultar bobinas archivadas en la biblioteca',
+      nozzle_lbl: 'Boquilla',
+      left_lbl: 'Izquierda',
+      right_lbl: 'Derecha',
+      skipped_lbl: 'omitidos',
+    },
+    it: {
+      tab_printers: 'Stampanti',
+      tab_filaments: 'Filamenti',
+      tab_history: 'Cronologia',
+      tab_drying: 'Essiccazione',
+      tab_viewer: 'Visore 3D',
+      tab_flows: 'Flussi',
+      scale: 'Bilancia',
+      in_use: 'IN USO',
+      loaded: 'Caricato',
+      empty: 'Vuoto',
+      printing: 'In stampa',
+      paused: 'In pausa',
+      finished: 'Terminata',
+      failed: 'Fallita',
+      offline: 'Offline',
+      idle: 'Inattiva',
+      progress: 'Avanzamento',
+      layer: 'Layer',
+      settings_title: 'Impostazioni & Live MQTT',
+      settings_sub: 'Notifiche BambuSpool, stampanti e messaggi broker dal vivo',
+      lang_label: 'Lingua',
+      save_btn: 'Salva impostazioni',
+      test_btn: 'Test notifica',
+      tare_btn: 'Tara bilancia',
+      saved: 'Salvato!',
+      loading: 'Caricamento...',
+      hist_title: 'Cronologia Stampe',
+      hist_search_ph: 'Cerca per lavoro, bobina o #ID...',
+      all_printers: 'Tutte le stampanti',
+      th_photo: 'Foto',
+      th_date: 'Data',
+      th_job: 'Lavoro',
+      th_printer: 'Stampante',
+      th_spool: 'Bobina',
+      th_duration: 'Durata',
+      th_layers: 'Layer',
+      th_used: 'Usato',
+      th_cost: 'Costo',
+      hist_empty: 'Nessuna stampa trovata nella cronologia.',
+      dry_search_ph: 'Cerca per #ID, filamento o origine (AMS / Manuale)...',
+      th_source: 'Origine',
+      th_temp: 'Temperatura',
+      th_spools: 'Bobine',
+      th_actions: 'Azioni',
+      no_active_drying: 'Nessuna sessione di essiccazione attiva.',
+      dry_empty: 'Nessuna sessione di essiccazione registrata.',
+      tap_cover: 'Tocca per anteprima',
+      hms_detected: 'Errore HMS rilevato!',
+      print_err_detected: 'Errore di stampa rilevato!',
+      tap_details: 'Tocca per dettagli',
+      total_lbl: 'totale',
+      nav_connection: 'Connessione e Stato',
+      nav_appearance: 'Aspetto',
+      sec_appearance: 'Schermo e Layout',
+      ams_cols_lbl: 'Slot AMS per riga',
+      ams_cols_1: '1 (impilati)',
+      ams_cols_2: '2 affiancati',
+      ams_cols_4: '4 affiancati',
+      printer_layout_lbl: 'Layout stampanti',
+      printer_layout_grid: 'Affiancate (colonne)',
+      printer_layout_horiz: 'Impilate (stampante a sin., bobine a des.)',
+      printer_cols_lbl: 'Stampanti per riga',
+      printer_scale_lbl: 'Dimensione immagine stampante',
+      printer_photo_vis_lbl: 'Mostra immagine stampante',
+      vis_all: 'Ovunque',
+      vis_desktop: 'Solo desktop',
+      vis_mobile: 'Solo mobile',
+      vis_none: 'Nascondi',
+      sec_presets: 'Preset rapidi',
+      preset_desktop_compact: 'Desktop (Compatto)',
+      preset_desktop_grid4: 'Desktop (4 colonne)',
+      preset_mobile: 'Mobile (Compatto)',
+      preset_applied: 'Preset applicato — clicca Salva.',
+      sec_prn_sensors: 'Sensori (auto / personalizza)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Sensore ore stampa',
+      prn_sns_status: 'Sensore stato',
+      prn_sns_prog: 'Sensore avanzamento',
+      prn_sns_weight: 'Sensore peso',
+      prn_sns_light: 'Luce camera',
+      prn_sns_rem: 'Tempo rimanente',
+      prn_sns_end: 'Ora fine',
+      prn_sns_cl: 'Layer attuale',
+      prn_sns_tl: 'Layer totali',
+      prn_sns_phase: 'Fase attuale',
+      prn_sns_nozt: 'Temp. ugello',
+      prn_sns_noz_tgt: 'Temp. target ugello',
+      prn_sns_bedt: 'Temp. piatto',
+      prn_sns_bed_tgt: 'Temp. target piatto',
+      prn_sns_chambt: 'Temp. camera',
+      prn_sns_chamb_tgt: 'Temp. target camera',
+      prn_sns_hms: 'Errori HMS',
+      prn_sns_perr: 'Errore stampa',
+      prn_sns_door: 'Sensore sportello',
+      prn_sns_nozs: 'Diametro ugello',
+      prn_sns_noztp: 'Tipo ugello',
+      prn_sns_bedtp: 'Tipo piatto',
+      prn_sns_job: 'Nome attività',
+      prn_sns_cover: 'Immagine copertina',
+      hours_short: 'h',
+      nav_notifications: 'Notifiche',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Aiuto',
+      sec_printers_auto: 'Stampanti (Rilevate automaticamente)',
+      sec_live_status: 'Stato Connessione Live',
+      checking: 'Verifica...',
+      bambu_integ: 'Integrazione Bambu Lab',
+      scale_action: 'Azione bilancia',
+      sec_conn_disp: 'Connessione e Schermo',
+      currency_via_ha: 'Valuta via HA',
+      lang_auto: 'Automatico (Home Assistant)',
+      spoolman_url_lbl: 'URL Server Spoolman',
+      scale_host_lbl: 'IP / Host bilancia (opzionale)',
+      scale_host_ph: 'Automatico via telemetria',
+      default_tab_lbl: 'Scheda iniziale',
+      sec_tab_order: 'Schede e Ordine',
+      tab_min_one: 'Almeno una scheda deve rimanere visibile.',
+      default_tab_last: 'Ricorda l’ultima aperta',
+      photo_overlays_lbl: 'Overlay temperatura e stato sulla foto',
+      maint_kg_lbl: 'Soglia manutenzione per stampante (kg, 0 = off)',
+      sec_notif_thresh: 'Notifiche e Soglie',
+      low_on_lbl: 'Avvisa per scorta bobina bassa',
+      low_g_lbl: 'Soglia scorta bassa (grammi)',
+      insuff_on_lbl: 'Avvisa se filamento insufficiente all’avvio',
+      fail_on_lbl: 'Scala filamento su stampa fallita (avanzamento%)',
+      hms_on_lbl: 'Avvisa su errore HMS / stampa',
+      done_on_lbl: 'Avvisa al termine della stampa',
+      dry_done_on_lbl: 'Avvisa al termine dell’essiccazione',
+      flows_enabled_lbl: 'Abilita Flussi Visivi (Flow Builder)',
+      abrasive_on_lbl: 'Avvisa filamento abrasivo su ugello inox',
+      notify_svcs_lbl: 'Servizi di notifica',
+      select_lbl: 'Seleziona...',
+      sec_help_github: 'Aiuto e Supporto GitHub',
+      help_intro: 'Hai un problema o vuoi segnalare un bug? Apri una issue su GitHub.',
+      help_json_req: '<strong>Importante:</strong> Quando apri una issue su GitHub, <strong>includi sempre il JSON diagnostico</strong>.',
+      gh_repo_btn: 'Repository GitHub',
+      gh_issue_btn: 'Apri Issue su GitHub',
+      sec_diag_export: 'Esporta JSON Diagnostico (nessun dato privato)',
+      diag_desc: 'Esporta configurazione, entità rilevate e stato in JSON. IP, seriali e nomi dispositivi vengono anonimizzati.',
+      copy_json_btn: 'Copia JSON',
+      dl_json_btn: 'Scarica JSON',
+      connected: 'Connesso',
+      unknown: 'Sconosciuto',
+      installed: 'Installato',
+      no_printers: 'Nessuna stampante',
+      not_installed: 'Non installato',
+      waiting_mqtt: 'In attesa di messaggi MQTT su',
+      no_ams: 'Nessun AMS',
+      no_ams_ext: 'Nessun AMS (esterno)',
+      active_ams_units: 'Unità AMS attive:',
+      dash_name: 'Nome dashboard',
+      scale_name: 'Nome bilancia',
+      maint_reset: 'Reset manut.',
+      maint_reset_tip: 'Azzera contatore manutenzione al totale attuale',
+      no_printers_detected: 'Nessuna stampante Bambu Lab rilevata in Home Assistant.',
+      no_printers_sel: 'Nessuna stampante selezionata',
+      no_job: 'Nessun lavoro',
+      none_selected: 'Nessuna selezione',
+      spool_lbl: 'Bobina',
+      no_assigned_spools: 'Nessuna bobina assegnata',
+      no_assigned_ams: 'Nessuna bobina assegnata in AMS',
+      no_cover: 'Nessuna anteprima',
+      close_lbl: 'Chiudi',
+      err_prefix: 'Errore',
+      copy_failed: 'Copia fallita',
+      json_copied: 'JSON diagnostico copiato negli appunti!',
+      json_downloaded: 'JSON diagnostico scaricato!',
+      dry_sess: 'Sessione essiccazione',
+      active_dry_sess: 'Sessione essiccazione attiva',
+      del_dry_tip: 'Elimina sessione essiccazione',
+      maint_since: 'Uso dall’ultima manutenzione',
+      maint_chip: 'Manutenzione',
+      active_lbl: 'Attivo',
+      started_lbl: 'Avviato',
+      humidity_lbl: 'Umidità',
+      elapsed_lbl: 'Tempo trascorso',
+      target_rem_lbl: 'Obiettivo / Rimanente',
+      rem_prefix: 'rimanente:',
+      linked_spools: 'Bobine collegate:',
+      click_zoom: 'Clicca per ingrandire',
+      print_img_alt: 'Anteprima stampa',
+      click_open: 'clicca per aprire',
+      scale_online: 'Bilancia Online',
+      scale_offline: 'Bilancia Offline',
+      bambu_found: 'stampante/i Bambu Lab trovata/e',
+      archive_badge: 'Archiviata',
+      reset_saved: 'Azzerato (salva)',
+      tare_sent: 'Comando tara inviato!',
+      select_recipient: 'Seleziona almeno 1 destinatario.',
+      sending_test: 'Invio notifica di test...',
+      test_title: 'Notifica di Test BambuSpool',
+      test_body: 'Le notifiche della dashboard BambuSpool funzionano!',
+      test_sent: 'Notifica di test inviata',
+      color_lbl: 'Colore',
+      door_open: 'Lo sportello della camera è aperto',
+      del_btn: 'Elimina',
+      del_sec_title: 'Eliminate di recente (recupero 48h)',
+      restore_btn: 'Ripristina',
+      rem_48h: 'rimanente',
+      del_step1_title: 'Elimina stampante (Passo 1 di 4)',
+      del_step1_msg: 'Vuoi davvero eliminare questa stampante? Rimarrà recuperabile per 48 ore.',
+      del_step1_btn: 'Continua (1/4)',
+      del_step2_title: 'Conferma nome (Passo 2 di 4)',
+      del_step2_msg: 'Digita il nome esatto della stampante per confermare:',
+      del_step2_btn: 'Conferma nome (2/4)',
+      del_step3_title: 'Codice di sicurezza (Passo 3 di 4)',
+      del_step3_msg: 'Digita il codice di 6 caratteri qui sotto:',
+      del_step3_btn: 'Conferma codice (3/4)',
+      del_step4_title: 'Conferma finale (Passo 4 di 4)',
+      del_step4_msg: 'Controllo finale: la stampante verrà rimossa e sarà recuperabile per 48 ore.',
+      del_step4_btn: 'Elimina stampante (4/4)',
+      cancel_btn: 'Annulla',
+      hide_archived_lbl: 'Nascondi bobine archiviate nella libreria',
+      nozzle_lbl: 'Ugello',
+      left_lbl: 'Sinistra',
+      right_lbl: 'Destra',
+      skipped_lbl: 'saltati',
+    },
+    pl: {
+      tab_printers: 'Drukarki',
+      tab_filaments: 'Filamenty',
+      tab_history: 'Historia',
+      tab_drying: 'Suszenie',
+      tab_viewer: 'Podgląd 3D',
+      tab_flows: 'Przepływy',
+      scale: 'Waga',
+      in_use: 'W UŻYCIU',
+      loaded: 'Załadowano',
+      empty: 'Puste',
+      printing: 'Drukowanie',
+      paused: 'Wstrzymano',
+      finished: 'Zakończono',
+      failed: 'Błąd',
+      offline: 'Offline',
+      idle: 'Bezczynna',
+      progress: 'Postęp',
+      layer: 'Warstwa',
+      settings_title: 'Ustawienia i Live MQTT',
+      settings_sub: 'Powiadomienia BambuSpool, konfiguracja drukarek i komunikaty MQTT',
+      lang_label: 'Język',
+      save_btn: 'Zapisz ustawienia',
+      test_btn: 'Testuj powiadomienie',
+      tare_btn: 'Taruj wagę',
+      saved: 'Zapisano!',
+      loading: 'Ładowanie...',
+      hist_title: 'Historia Wydruków',
+      hist_search_ph: 'Szukaj po nazwie, szpuli lub #ID...',
+      all_printers: 'Wszystkie drukarki',
+      th_photo: 'Zdjęcie',
+      th_date: 'Data',
+      th_job: 'Zadanie',
+      th_printer: 'Drukarka',
+      th_spool: 'Szpula',
+      th_duration: 'Czas',
+      th_layers: 'Warstwy',
+      th_used: 'Zużyto',
+      th_cost: 'Koszt',
+      hist_empty: 'Brak wydruków w historii.',
+      dry_search_ph: 'Szukaj po #ID szpuli, filamencie lub źródle (AMS / Ręcznie)...',
+      th_source: 'Źródło',
+      th_temp: 'Temperatura',
+      th_spools: 'Szpule',
+      th_actions: 'Akcje',
+      no_active_drying: 'Brak aktywnej sesji suszenia.',
+      dry_empty: 'Brak zapisanych sesji suszenia.',
+      tap_cover: 'Kliknij, aby powiększyć podgląd',
+      hms_detected: 'Wykryto błąd HMS!',
+      print_err_detected: 'Wykryto błąd druku!',
+      tap_details: 'Kliknij po szczegóły',
+      total_lbl: 'łącznie',
+      nav_connection: 'Połączenie i Status',
+      nav_appearance: 'Wygląd',
+      sec_appearance: 'Wyświetlanie i Układ',
+      ams_cols_lbl: 'Sloty AMS w rzędzie',
+      ams_cols_1: '1 (pionowo)',
+      ams_cols_2: '2 obok siebie',
+      ams_cols_4: '4 obok siebie',
+      printer_layout_lbl: 'Układ drukarek',
+      printer_layout_grid: 'Obok siebie (kolumny)',
+      printer_layout_horiz: 'Pionowo (drukarka po lewej, szpule po prawej)',
+      printer_cols_lbl: 'Drukarki w rzędzie',
+      printer_scale_lbl: 'Rozmiar obrazu drukarki',
+      printer_photo_vis_lbl: 'Pokaż obraz drukarki',
+      vis_all: 'Wszędzie',
+      vis_desktop: 'Tylko komputer',
+      vis_mobile: 'Tylko telefon',
+      vis_none: 'Ukryj',
+      sec_presets: 'Szybkie presety',
+      preset_desktop_compact: 'Komputer (Kompaktowy)',
+      preset_desktop_grid4: 'Komputer (4 kolumny)',
+      preset_mobile: 'Telefon (Kompaktowy)',
+      preset_applied: 'Preset zastosowany — kliknij Zapisz.',
+      sec_prn_sensors: 'Czujniki (auto / własne)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Czujnik godzin druku',
+      prn_sns_status: 'Czujnik statusu',
+      prn_sns_prog: 'Czujnik postępu',
+      prn_sns_weight: 'Czujnik wagi druku',
+      prn_sns_light: 'Oświetlenie komory',
+      prn_sns_rem: 'Pozostały czas',
+      prn_sns_end: 'Czas zakończenia',
+      prn_sns_cl: 'Bieżąca warstwa',
+      prn_sns_tl: 'Wszystkie warstwy',
+      prn_sns_phase: 'Bieżący etap',
+      prn_sns_nozt: 'Temp. dyszy',
+      prn_sns_noz_tgt: 'Docelowa temp. dyszy',
+      prn_sns_bedt: 'Temp. stołu',
+      prn_sns_bed_tgt: 'Docelowa temp. stołu',
+      prn_sns_chambt: 'Temp. komory',
+      prn_sns_chamb_tgt: 'Docelowa temp. komory',
+      prn_sns_hms: 'Błędy HMS',
+      prn_sns_perr: 'Błąd druku',
+      prn_sns_door: 'Czujnik drzwi',
+      prn_sns_nozs: 'Rozmiar dyszy',
+      prn_sns_noztp: 'Typ dyszy',
+      prn_sns_bedtp: 'Typ stołu',
+      prn_sns_job: 'Nazwa zadania',
+      prn_sns_cover: 'Okładka wydruku',
+      hours_short: 'godz',
+      nav_notifications: 'Powiadomienia',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Pomoc',
+      sec_printers_auto: 'Drukarki (Wykryte automatycznie)',
+      sec_live_status: 'Status Połączenia na Żywo',
+      checking: 'Sprawdzanie...',
+      bambu_integ: 'Integracja Bambu Lab',
+      scale_action: 'Akcja wagi',
+      sec_conn_disp: 'Połączenie i Wyświetlanie',
+      currency_via_ha: 'Waluta z HA',
+      lang_auto: 'Automatyczny (Home Assistant)',
+      spoolman_url_lbl: 'URL serwera Spoolman',
+      scale_host_lbl: 'IP / Host wagi (opcjonalnie)',
+      scale_host_ph: 'Automatycznie przez telemetrię',
+      default_tab_lbl: 'Domyślna zakładka startowa',
+      sec_tab_order: 'Zakładki i Kolejność',
+      tab_min_one: 'Przynajmniej jedna zakładka musi pozostać widoczna.',
+      default_tab_last: 'Zapamiętaj ostatnio otwartą',
+      photo_overlays_lbl: 'Nakładki temperatur i statusu na zdjęciu drukarki',
+      maint_kg_lbl: 'Próg konserwacji na drukarkę (kg, 0 = wył.)',
+      sec_notif_thresh: 'Powiadomienia i Progi',
+      low_on_lbl: 'Powiadamiaj o niskim stanie szpuli',
+      low_g_lbl: 'Próg niskiego stanu (gramy)',
+      insuff_on_lbl: 'Ostrzegaj o za małej ilości filamentu na starcie',
+      fail_on_lbl: 'Odejmij filament przy nieudanym druku (postęp%)',
+      hms_on_lbl: 'Powiadamiaj o błędach HMS / druku',
+      done_on_lbl: 'Powiadamiaj po zakończeniu druku',
+      dry_done_on_lbl: 'Powiadamiaj po zakończeniu suszenia',
+      flows_enabled_lbl: 'Włącz Przepływy Wizualne (Flow Builder)',
+      abrasive_on_lbl: 'Ostrzegaj o ściernym filamencie na stalowej dyszy',
+      notify_svcs_lbl: 'Usługi powiadomień',
+      select_lbl: 'Wybierz...',
+      sec_help_github: 'Pomoc i Wsparcie GitHub',
+      help_intro: 'Masz problem lub chcesz zgłosić błąd/pomysł? Otwórz zgłoszenie na GitHub.',
+      help_json_req: '<strong>Ważne:</strong> Zgłaszając problem na GitHub, <strong>zawsze dołączaj plik JSON diagnostyki</strong>.',
+      gh_repo_btn: 'Repozytorium GitHub',
+      gh_issue_btn: 'Otwórz Issue na GitHub',
+      sec_diag_export: 'Eksportuj JSON Diagnostyczny (bez danych prywatnych)',
+      diag_desc: 'Eksportuje konfigurację, wykryte encje i status do JSON. Adresy IP, numery seryjne i nazwy urządzeń są anonimizowane.',
+      copy_json_btn: 'Kopiuj JSON',
+      dl_json_btn: 'Pobierz JSON',
+      connected: 'Połączono',
+      unknown: 'Nieznany',
+      installed: 'Zainstalowano',
+      no_printers: 'Brak drukarek',
+      not_installed: 'Nie zainstalowano',
+      waiting_mqtt: 'Oczekiwanie na wiadomości MQTT na',
+      no_ams: 'Brak AMS',
+      no_ams_ext: 'Brak AMS (zewnętrzna)',
+      active_ams_units: 'Aktywne jednostki AMS:',
+      dash_name: 'Nazwa w panelu',
+      scale_name: 'Nazwa na wadze',
+      maint_reset: 'Resetuj kons.',
+      maint_reset_tip: 'Resetuj licznik konserwacji do bieżącego zużycia',
+      no_printers_detected: 'Nie wykryto drukarek Bambu Lab w Home Assistant.',
+      no_printers_sel: 'Nie wybrano drukarek',
+      no_job: 'Brak zadania',
+      none_selected: 'Nic nie wybrano',
+      spool_lbl: 'Szpula',
+      no_assigned_spools: 'Brak przypisanych szpul',
+      no_assigned_ams: 'Brak przypisanych szpul w AMS',
+      no_cover: 'Brak podglądu',
+      close_lbl: 'Zamknij',
+      err_prefix: 'Błąd',
+      copy_failed: 'Kopiowanie nie powiodło się',
+      json_copied: 'JSON diagnostyczny skopiowany do schowka!',
+      json_downloaded: 'JSON diagnostyczny pobrany!',
+      dry_sess: 'Sesja suszenia',
+      active_dry_sess: 'Aktywna sesja suszenia',
+      del_dry_tip: 'Usuń sesję suszenia',
+      maint_since: 'Zużycie od ostatniej konserwacji',
+      maint_chip: 'Konserwacja',
+      active_lbl: 'Aktywne',
+      started_lbl: 'Rozpoczęto',
+      humidity_lbl: 'Wilgotność',
+      elapsed_lbl: 'Czas trwania',
+      target_rem_lbl: 'Cel / Pozostało',
+      rem_prefix: 'pozostało:',
+      linked_spools: 'Powiązane szpule:',
+      click_zoom: 'Kliknij, aby powiększyć',
+      print_img_alt: 'Podgląd wydruku',
+      click_open: 'kliknij, aby otworzyć',
+      scale_online: 'Waga Online',
+      scale_offline: 'Waga Offline',
+      bambu_found: 'wykryte drukarki Bambu Lab',
+      archive_badge: 'Archiwum',
+      reset_saved: 'Zresetowano (zapisz)',
+      tare_sent: 'Wysłano polecenie tarowania!',
+      select_recipient: 'Wybierz najpierw co najmniej 1 odbiorcę.',
+      sending_test: 'Wysyłanie testowego powiadomienia...',
+      test_title: 'Powiadomienie testowe BambuSpool',
+      test_body: 'Powiadomienia z panelu BambuSpool działają!',
+      test_sent: 'Wysłano powiadomienie testowe',
+      color_lbl: 'Kolor',
+      door_open: 'Drzwi komory są otwarte',
+      del_btn: 'Usuń',
+      del_sec_title: 'Ostatnio usunięte (odzyskiwanie 48h)',
+      restore_btn: 'Przywróć',
+      rem_48h: 'pozostało',
+      del_step1_title: 'Usuń drukarkę (Krok 1 z 4)',
+      del_step1_msg: 'Czy na pewno chcesz usunąć tę drukarkę? Pozostanie w koszu przez 48 godzin.',
+      del_step1_btn: 'Dalej (1/4)',
+      del_step2_title: 'Potwierdź nazwę (Krok 2 z 4)',
+      del_step2_msg: 'Wpisz dokładną nazwę drukarki, aby potwierdzić:',
+      del_step2_btn: 'Potwierdź nazwę (2/4)',
+      del_step3_title: 'Kod zabezpieczający (Krok 3 z 4)',
+      del_step3_msg: 'Wpisz 6-znakowy kod poniżej:',
+      del_step3_btn: 'Potwierdź kod (3/4)',
+      del_step4_title: 'Ostateczne potwierdzenie (Krok 4 z 4)',
+      del_step4_msg: 'Ostatnie sprawdzenie: drukarka zostanie usunięta i będzie możliwa do odzyskania przez 48 godzin.',
+      del_step4_btn: 'Usuń drukarkę (4/4)',
+      cancel_btn: 'Anuluj',
+      hide_archived_lbl: 'Ukryj zarchiwizowane szpule w bibliotece',
+      nozzle_lbl: 'Dysza',
+      left_lbl: 'Lewo',
+      right_lbl: 'Prawo',
+      skipped_lbl: 'pominięte',
+    },
+    pt: {
+      tab_printers: 'Impressoras',
+      tab_filaments: 'Filamentos',
+      tab_history: 'Histórico',
+      tab_drying: 'Secagem',
+      tab_viewer: 'Visor 3D',
+      tab_flows: 'Fluxos',
+      scale: 'Balança',
+      in_use: 'EM USO',
+      loaded: 'Carregado',
+      empty: 'Vazio',
+      printing: 'Imprimindo',
+      paused: 'Pausado',
+      finished: 'Concluído',
+      failed: 'Falhou',
+      offline: 'Offline',
+      idle: 'Ocioso',
+      progress: 'Progresso',
+      layer: 'Camada',
+      settings_title: 'Configurações e Live MQTT',
+      settings_sub: 'Notificações BambuSpool, impressoras e mensagens ao vivo',
+      lang_label: 'Idioma',
+      save_btn: 'Salvar configurações',
+      test_btn: 'Testar notificação',
+      tare_btn: 'Tarar balança',
+      saved: 'Salvo!',
+      loading: 'Carregando...',
+      hist_title: 'Histórico de Impressão',
+      hist_search_ph: 'Buscar por trabalho, bobina ou #ID...',
+      all_printers: 'Todas as impressoras',
+      th_photo: 'Foto',
+      th_date: 'Data',
+      th_job: 'Trabalho',
+      th_printer: 'Impressora',
+      th_spool: 'Bobina',
+      th_duration: 'Duração',
+      th_layers: 'Camadas',
+      th_used: 'Usado',
+      th_cost: 'Custo',
+      hist_empty: 'Nenhuma impressão no histórico ainda.',
+      dry_search_ph: 'Buscar por #ID, filamento ou origem (AMS / Manual)...',
+      th_source: 'Origem',
+      th_temp: 'Temperatura',
+      th_spools: 'Bobinas',
+      th_actions: 'Ações',
+      no_active_drying: 'Nenhuma sessão de secagem ativa.',
+      dry_empty: 'Nenhuma sessão de secagem registrada.',
+      tap_cover: 'Toque para visualizar',
+      hms_detected: 'Erro HMS detectado!',
+      print_err_detected: 'Erro de impressão detectado!',
+      tap_details: 'Toque para detalhes',
+      total_lbl: 'total',
+      nav_connection: 'Conexão e Status',
+      nav_appearance: 'Aparência',
+      sec_appearance: 'Exibição e Layout',
+      ams_cols_lbl: 'Slots AMS por linha',
+      ams_cols_1: '1 (empilhados)',
+      ams_cols_2: '2 lado a lado',
+      ams_cols_4: '4 lado a lado',
+      printer_layout_lbl: 'Layout de impressoras',
+      printer_layout_grid: 'Lado a lado (colunas)',
+      printer_layout_horiz: 'Empilhadas (impressora esq., bobinas dir.)',
+      printer_cols_lbl: 'Impressoras por linha',
+      printer_scale_lbl: 'Tamanho da imagem',
+      printer_photo_vis_lbl: 'Mostrar imagem da impressora',
+      vis_all: 'Em todo lugar',
+      vis_desktop: 'Somente desktop',
+      vis_mobile: 'Somente celular',
+      vis_none: 'Ocultar',
+      sec_presets: 'Predefinições rápidas',
+      preset_desktop_compact: 'Desktop (Compacto)',
+      preset_desktop_grid4: 'Desktop (4 colunas)',
+      preset_mobile: 'Celular (Compacto)',
+      preset_applied: 'Predefinição aplicada — clique em Salvar.',
+      sec_prn_sensors: 'Sensores (auto / personalizar)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Sensor de horas',
+      prn_sns_status: 'Sensor de status',
+      prn_sns_prog: 'Sensor de progresso',
+      prn_sns_weight: 'Sensor de peso',
+      prn_sns_light: 'Luz da câmara',
+      prn_sns_rem: 'Tempo restante',
+      prn_sns_end: 'Hora de término',
+      prn_sns_cl: 'Camada atual',
+      prn_sns_tl: 'Total de camadas',
+      prn_sns_phase: 'Etapa atual',
+      prn_sns_nozt: 'Temp. do bico',
+      prn_sns_noz_tgt: 'Temp. alvo do bico',
+      prn_sns_bedt: 'Temp. da mesa',
+      prn_sns_bed_tgt: 'Temp. alvo da mesa',
+      prn_sns_chambt: 'Temp. da câmara',
+      prn_sns_chamb_tgt: 'Temp. alvo da câmara',
+      prn_sns_hms: 'Erros HMS',
+      prn_sns_perr: 'Erro de impressão',
+      prn_sns_door: 'Sensor da porta',
+      prn_sns_nozs: 'Tamanho do bico',
+      prn_sns_noztp: 'Tipo do bico',
+      prn_sns_bedtp: 'Tipo de mesa',
+      prn_sns_job: 'Nome da tarefa',
+      prn_sns_cover: 'Imagem de capa',
+      hours_short: 'h',
+      nav_notifications: 'Notificações',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Ajuda',
+      sec_printers_auto: 'Impressoras (Detectadas automaticamente)',
+      sec_live_status: 'Status de Conexão ao Vivo',
+      checking: 'Verificando...',
+      bambu_integ: 'Integração Bambu Lab',
+      scale_action: 'Ação da balança',
+      sec_conn_disp: 'Conexão e Exibição',
+      currency_via_ha: 'Moeda via HA',
+      lang_auto: 'Automático (Home Assistant)',
+      spoolman_url_lbl: 'URL do Servidor Spoolman',
+      scale_host_lbl: 'IP / Host da balança (opcional)',
+      scale_host_ph: 'Automático via telemetria',
+      default_tab_lbl: 'Aba inicial padrão',
+      sec_tab_order: 'Abas e Ordem',
+      tab_min_one: 'Pelo menos uma aba deve permanecer visível.',
+      default_tab_last: 'Lembrar última aberta',
+      photo_overlays_lbl: 'Sobreposições de temperatura e status na foto',
+      maint_kg_lbl: 'Limite de manutenção por impressora (kg, 0 = off)',
+      sec_notif_thresh: 'Notificações e Limites',
+      low_on_lbl: 'Notificar estoque baixo de bobina',
+      low_g_lbl: 'Limite de estoque baixo (gramas)',
+      insuff_on_lbl: 'Avisar se filamento insuficiente ao iniciar',
+      fail_on_lbl: 'Deduzir filamento em falha (progresso%)',
+      hms_on_lbl: 'Notificar em erro HMS / impressão',
+      done_on_lbl: 'Notificar quando a impressão terminar',
+      dry_done_on_lbl: 'Notificar quando a secagem terminar',
+      flows_enabled_lbl: 'Ativar Fluxos Visuais (Flow Builder)',
+      abrasive_on_lbl: 'Avisar filamento abrasivo em bico de aço inox',
+      notify_svcs_lbl: 'Serviço(s) de notificação',
+      select_lbl: 'Selecionar...',
+      sec_help_github: 'Ajuda e Suporte GitHub',
+      help_intro: 'Encontrou algum problema ou quer sugerir algo? Abra uma issue no GitHub.',
+      help_json_req: '<strong>Importante:</strong> Ao abrir uma issue no GitHub, <strong>inclua sempre o JSON de diagnóstico</strong>.',
+      gh_repo_btn: 'Repositório GitHub',
+      gh_issue_btn: 'Abrir Issue no GitHub',
+      sec_diag_export: 'Exportar JSON de Diagnóstico (sem dados privados)',
+      diag_desc: 'Exporta configurações, entidades detectadas e status em JSON. IPs, números de série e dispositivos são anonimizados.',
+      copy_json_btn: 'Copiar JSON',
+      dl_json_btn: 'Baixar JSON',
+      connected: 'Conectado',
+      unknown: 'Desconhecido',
+      installed: 'Instalado',
+      no_printers: 'Sem impressoras',
+      not_installed: 'Não instalado',
+      waiting_mqtt: 'Aguardando mensagens MQTT em',
+      no_ams: 'Sem AMS',
+      no_ams_ext: 'Sem AMS (externo)',
+      active_ams_units: 'Unidades AMS ativas:',
+      dash_name: 'Nome no painel',
+      scale_name: 'Nome na balança',
+      maint_reset: 'Zerar manut.',
+      maint_reset_tip: 'Zerar contador de manutenção para o total atual',
+      no_printers_detected: 'Nenhuma impressora Bambu Lab detectada no Home Assistant.',
+      no_printers_sel: 'Nenhuma impressora selecionada',
+      no_job: 'Sem trabalho',
+      none_selected: 'Nenhum selecionado',
+      spool_lbl: 'Bobina',
+      no_assigned_spools: 'Sem bobinas atribuídas',
+      no_assigned_ams: 'Sem bobinas atribuídas no AMS',
+      no_cover: 'Sem pré-visualização',
+      close_lbl: 'Fechar',
+      err_prefix: 'Erro',
+      copy_failed: 'Falha ao copiar',
+      json_copied: 'JSON de diagnóstico copiado!',
+      json_downloaded: 'JSON de diagnóstico baixado!',
+      dry_sess: 'Sessão de secagem',
+      active_dry_sess: 'Sessão de secagem ativa',
+      del_dry_tip: 'Excluir sessão de secagem',
+      maint_since: 'Uso desde a última manutenção',
+      maint_chip: 'Manutenção',
+      active_lbl: 'Ativo',
+      started_lbl: 'Iniciado',
+      humidity_lbl: 'Umidade',
+      elapsed_lbl: 'Tempo decorrido',
+      target_rem_lbl: 'Alvo / Restante',
+      rem_prefix: 'restante:',
+      linked_spools: 'Bobinas vinculadas:',
+      click_zoom: 'Clique para ampliar',
+      print_img_alt: 'Pré-visualização',
+      click_open: 'clique para abrir',
+      scale_online: 'Balança Online',
+      scale_offline: 'Balança Offline',
+      bambu_found: 'impressora(s) Bambu Lab encontrada(s)',
+      archive_badge: 'Arquivada',
+      reset_saved: 'Zerado (salvar)',
+      tare_sent: 'Comando de tara enviado!',
+      select_recipient: 'Selecione pelo menos 1 destinatário.',
+      sending_test: 'Enviando notificação de teste...',
+      test_title: 'Notificação de Teste BambuSpool',
+      test_body: 'As notificações do painel BambuSpool estão funcionando!',
+      test_sent: 'Notificação de teste enviada',
+      color_lbl: 'Cor',
+      door_open: 'A porta da câmara está aberta',
+      del_btn: 'Excluir',
+      del_sec_title: 'Excluídas recentemente (recuperação 48h)',
+      restore_btn: 'Restaurar',
+      rem_48h: 'restante',
+      del_step1_title: 'Excluir impressora (Passo 1 de 4)',
+      del_step1_msg: 'Tem certeza de que deseja excluir esta impressora? Ela ficará recuperável por 48 horas.',
+      del_step1_btn: 'Continuar (1/4)',
+      del_step2_title: 'Confirmar nome (Passo 2 de 4)',
+      del_step2_msg: 'Digite o nome exato da impressora para confirmar:',
+      del_step2_btn: 'Confirmar nome (2/4)',
+      del_step3_title: 'Código de segurança (Passo 3 de 4)',
+      del_step3_msg: 'Digite o código de 6 caracteres abaixo:',
+      del_step3_btn: 'Confirmar código (3/4)',
+      del_step4_title: 'Confirmação final (Passo 4 de 4)',
+      del_step4_msg: 'Verificação final: a impressora será removida e poderá ser recuperada por 48 horas.',
+      del_step4_btn: 'Excluir impressora (4/4)',
+      cancel_btn: 'Cancelar',
+      hide_archived_lbl: 'Ocultar bobinas arquivadas na biblioteca',
+      nozzle_lbl: 'Bico',
+      left_lbl: 'Esquerda',
+      right_lbl: 'Direita',
+      skipped_lbl: 'ignorados',
+    },
+    cs: {
+      tab_printers: 'Tiskárny',
+      tab_filaments: 'Filamenty',
+      tab_history: 'Historie',
+      tab_drying: 'Sušení',
+      tab_viewer: '3D Prohlížeč',
+      tab_flows: 'Toky',
+      scale: 'Váha',
+      in_use: 'POUŽÍVÁ SE',
+      loaded: 'Načteno',
+      empty: 'Prázdný',
+      printing: 'Tiskne',
+      paused: 'Pozastaveno',
+      finished: 'Dokončeno',
+      failed: 'Selhalo',
+      offline: 'Offline',
+      idle: 'Nečinná',
+      progress: 'Průběh',
+      layer: 'Vrstva',
+      settings_title: 'Nastavení a Live MQTT',
+      settings_sub: 'Oznámení BambuSpool, nastavení tiskáren a živé MQTT zprávy',
+      lang_label: 'Jazyk',
+      save_btn: 'Uložit nastavení',
+      test_btn: 'Test oznámení',
+      tare_btn: 'Tárovat váhu',
+      saved: 'Uloženo!',
+      loading: 'Načítání...',
+      hist_title: 'Historie Tisku',
+      hist_search_ph: 'Hledat podle úlohy, cívky nebo #ID...',
+      all_printers: 'Všechny tiskárny',
+      th_photo: 'Foto',
+      th_date: 'Datum',
+      th_job: 'Úloha',
+      th_printer: 'Tiskárna',
+      th_spool: 'Cívka',
+      th_duration: 'Trvání',
+      th_layers: 'Vrstvy',
+      th_used: 'Spotřeba',
+      th_cost: 'Cena',
+      hist_empty: 'V historii zatím nejsou žádné tisky.',
+      dry_search_ph: 'Hledat podle #ID cívky, filamentu nebo zdroje (AMS / Ručně)...',
+      th_source: 'Zdroj',
+      th_temp: 'Teplota',
+      th_spools: 'Cívky',
+      th_actions: 'Akce',
+      no_active_drying: 'Aktuálně neběží žádná sušicí relace.',
+      dry_empty: 'Zatím nejsou zaznamenány žádné sušicí relace.',
+      tap_cover: 'Klepněte pro náhled',
+      hms_detected: 'Zjištěna chyba HMS!',
+      print_err_detected: 'Zjištěna chyba tisku!',
+      tap_details: 'Klepněte pro detaily',
+      total_lbl: 'celkem',
+      nav_connection: 'Připojení a Stav',
+      nav_appearance: 'Vzhled',
+      sec_appearance: 'Zobrazení a Rozvržení',
+      ams_cols_lbl: 'AMS slotů v řadě',
+      ams_cols_1: '1 (pod sebou)',
+      ams_cols_2: '2 vedle sebe',
+      ams_cols_4: '4 vedle sebe',
+      printer_layout_lbl: 'Rozvržení tiskáren',
+      printer_layout_grid: 'Vedle sebe (sloupce)',
+      printer_layout_horiz: 'Pod sebou (tiskárna vlevo, cívky vpravo)',
+      printer_cols_lbl: 'Tiskáren v řadě',
+      printer_scale_lbl: 'Velikost obrázku tiskárny',
+      printer_photo_vis_lbl: 'Zobrazit obrázek tiskárny',
+      vis_all: 'Všude',
+      vis_desktop: 'Pouze počítač',
+      vis_mobile: 'Pouze mobil',
+      vis_none: 'Skrýt',
+      sec_presets: 'Rychlé předvolby',
+      preset_desktop_compact: 'Počítač (Kompaktní)',
+      preset_desktop_grid4: 'Počítač (4 sloupce)',
+      preset_mobile: 'Mobil (Kompaktní)',
+      preset_applied: 'Předvolba použita — klikněte na Uložit.',
+      sec_prn_sensors: 'Senzory (auto / vlastní)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Senzor hodin tisku',
+      prn_sns_status: 'Senzor stavu',
+      prn_sns_prog: 'Senzor průběhu',
+      prn_sns_weight: 'Senzor hmotnosti',
+      prn_sns_light: 'Osvětlení komory',
+      prn_sns_rem: 'Zbývající čas',
+      prn_sns_end: 'Čas dokončení',
+      prn_sns_cl: 'Aktuální vrstva',
+      prn_sns_tl: 'Celkem vrstev',
+      prn_sns_phase: 'Aktuální fáze',
+      prn_sns_nozt: 'Teplota trysky',
+      prn_sns_noz_tgt: 'Cílová tepl. trysky',
+      prn_sns_bedt: 'Teplota podložky',
+      prn_sns_bed_tgt: 'Cílová tepl. podložky',
+      prn_sns_chambt: 'Teplota komory',
+      prn_sns_chamb_tgt: 'Cílová tepl. komory',
+      prn_sns_hms: 'Chyby HMS',
+      prn_sns_perr: 'Chyba tisku',
+      prn_sns_door: 'Senzor dvířek',
+      prn_sns_nozs: 'Velikost trysky',
+      prn_sns_noztp: 'Typ trysky',
+      prn_sns_bedtp: 'Typ podložky',
+      prn_sns_job: 'Název úlohy',
+      prn_sns_cover: 'Náhled tisku',
+      hours_short: 'h',
+      nav_notifications: 'Oznámení',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Nápověda',
+      sec_printers_auto: 'Tiskárny (Automaticky nalezené)',
+      sec_live_status: 'Živý stav připojení',
+      checking: 'Kontrola...',
+      bambu_integ: 'Integrace Bambu Lab',
+      scale_action: 'Akce váhy',
+      sec_conn_disp: 'Připojení a Zobrazení',
+      currency_via_ha: 'Měna přes HA',
+      lang_auto: 'Automaticky (Home Assistant)',
+      spoolman_url_lbl: 'URL serveru Spoolman',
+      scale_host_lbl: 'IP / Host váhy (volitelné)',
+      scale_host_ph: 'Automaticky přes telemetrii',
+      default_tab_lbl: 'Výchozí karta',
+      sec_tab_order: 'Karty a Pořadí',
+      tab_min_one: 'Alespoň jedna karta musí zůstat viditelná.',
+      default_tab_last: 'Zapamatovat poslední otevřenou',
+      photo_overlays_lbl: 'Zobrazit teploty a stav na fotce tiskárny',
+      maint_kg_lbl: 'Limit údržby na tiskárnu (kg, 0 = vyp.)',
+      sec_notif_thresh: 'Oznámení a Limity',
+      low_on_lbl: 'Upozornit při nízké zásobě cívky',
+      low_g_lbl: 'Limit nízké zásoby (gramy)',
+      insuff_on_lbl: 'Varovat při nedostatku filamentu na začátku',
+      fail_on_lbl: 'Odečíst filament při selhání tisku (průběh%)',
+      hms_on_lbl: 'Upozornit na chybu HMS / tisku',
+      done_on_lbl: 'Upozornit po dokončení tisku',
+      dry_done_on_lbl: 'Upozornit po dokončení sušení',
+      flows_enabled_lbl: 'Povolit Vizuální Toky (Flow Builder)',
+      abrasive_on_lbl: 'Varovat při abrazivním filamentu na ocelové trysce',
+      notify_svcs_lbl: 'Služba oznámení',
+      select_lbl: 'Vybrat...',
+      sec_help_github: 'Nápověda a Podpora GitHub',
+      help_intro: 'Máte problém nebo chcete nahlásit chybu? Otevřete issue na GitHubu.',
+      help_json_req: '<strong>Důležité:</strong> Při vytváření issue na GitHubu <strong>vždy přiložte diagnostický JSON</strong>.',
+      gh_repo_btn: 'GitHub Repozitář',
+      gh_issue_btn: 'Otevřít Issue na GitHubu',
+      sec_diag_export: 'Export diagnostického JSON (bez soukromých dat)',
+      diag_desc: 'Exportuje konfiguraci, entity a stav jako JSON. IP adresy, sériová čísla a názvy zařízení jsou anonymizovány.',
+      copy_json_btn: 'Kopírovat JSON',
+      dl_json_btn: 'Stáhnout JSON',
+      connected: 'Připojeno',
+      unknown: 'Neznámý',
+      installed: 'Nainstalováno',
+      no_printers: 'Žádné tiskárny',
+      not_installed: 'Nenainstalováno',
+      waiting_mqtt: 'Čekání na MQTT zprávy na',
+      no_ams: 'Bez AMS',
+      no_ams_ext: 'Bez AMS (externí)',
+      active_ams_units: 'Aktivní jednotky AMS:',
+      dash_name: 'Název na panelu',
+      scale_name: 'Název na váze',
+      maint_reset: 'Reset údržby',
+      maint_reset_tip: 'Vynulovat počitadlo údržby na aktuální součet',
+      no_printers_detected: 'V Home Assistant nebyly nalezeny žádné tiskárny Bambu Lab.',
+      no_printers_sel: 'Nevybrána žádná tiskárna',
+      no_job: 'Žádná úloha',
+      none_selected: 'Nic nevybráno',
+      spool_lbl: 'Cívka',
+      no_assigned_spools: 'Žádné přiřazené cívky',
+      no_assigned_ams: 'Žádné přiřazené cívky v AMS',
+      no_cover: 'Bez náhledu',
+      close_lbl: 'Zavřít',
+      err_prefix: 'Chyba',
+      copy_failed: 'Kopírování selhalo',
+      json_copied: 'Diagnostický JSON zkopírován!',
+      json_downloaded: 'Diagnostický JSON stažen!',
+      dry_sess: 'Sušicí relace',
+      active_dry_sess: 'Aktivní sušicí relace',
+      del_dry_tip: 'Smazat sušicí relaci',
+      maint_since: 'Spotřeba od poslední údržby',
+      maint_chip: 'Údržba',
+      active_lbl: 'Aktivní',
+      started_lbl: 'Spuštěno',
+      humidity_lbl: 'Vlhkost',
+      elapsed_lbl: 'Uplynulý čas',
+      target_rem_lbl: 'Cíl / Zbývá',
+      rem_prefix: 'zbývá:',
+      linked_spools: 'Propojené cívky:',
+      click_zoom: 'Klikněte pro zvětšení',
+      print_img_alt: 'Náhled tisku',
+      click_open: 'klikněte pro otevření',
+      scale_online: 'Váha Online',
+      scale_offline: 'Váha Offline',
+      bambu_found: 'nalezených tiskáren Bambu Lab',
+      archive_badge: 'Archiv',
+      reset_saved: 'Vynulováno (uložte)',
+      tare_sent: 'Příkaz tárování odeslán!',
+      select_recipient: 'Nejprve vyberte alespoň 1 příjemce.',
+      sending_test: 'Odesílání testovacího oznámení...',
+      test_title: 'Testovací oznámení BambuSpool',
+      test_body: 'Oznámení z panelu BambuSpool fungují!',
+      test_sent: 'Testovací oznámení odesláno',
+      color_lbl: 'Barva',
+      door_open: 'Dvířka komory jsou otevřená',
+      del_btn: 'Smazat',
+      del_sec_title: 'Nedávno smazané (obnova 48h)',
+      restore_btn: 'Obnovit',
+      rem_48h: 'zbývá',
+      del_step1_title: 'Smazat tiskárnu (Krok 1 ze 4)',
+      del_step1_msg: 'Opravdu chcete smazat tuto tiskárnu? Bude možné ji obnovit po dobu 48 hodin.',
+      del_step1_btn: 'Pokračovat (1/4)',
+      del_step2_title: 'Potvrdit název (Krok 2 ze 4)',
+      del_step2_msg: 'Pro potvrzení zadejte přesný název tiskárny:',
+      del_step2_btn: 'Potvrdit název (2/4)',
+      del_step3_title: 'Bezpečnostní kód (Krok 3 ze 4)',
+      del_step3_msg: 'Zadejte níže uvedený 6místný kód:',
+      del_step3_btn: 'Potvrdit kód (3/4)',
+      del_step4_title: 'Závěrečné potvrzení (Krok 4 ze 4)',
+      del_step4_msg: 'Poslední kontrola: tiskárna bude odstraněna a půjde obnovit po dobu 48 hodin.',
+      del_step4_btn: 'Smazat tiskárnu (4/4)',
+      cancel_btn: 'Zrušit',
+      hide_archived_lbl: 'Skrýt archivované cívky v knihovně',
+      nozzle_lbl: 'Tryska',
+      left_lbl: 'Vlevo',
+      right_lbl: 'Vpravo',
+      skipped_lbl: 'přeskočeno',
+    },
+    zh: {
+      tab_printers: '打印机',
+      tab_filaments: '耗材库',
+      tab_history: '打印历史',
+      tab_drying: '烘干记录',
+      tab_viewer: '3D 查看器',
+      tab_flows: '流程编排',
+      scale: '料盘秤',
+      in_use: '使用中',
+      loaded: '已装载',
+      empty: '空',
+      printing: '打印中',
+      paused: '已暂停',
+      finished: '已完成',
+      failed: '失败',
+      offline: '离线',
+      idle: '空闲',
+      progress: '进度',
+      layer: '层数',
+      settings_title: '设置与实时 MQTT',
+      settings_sub: 'BambuSpool 通知、打印机配置及实时 MQTT 消息',
+      lang_label: '语言',
+      save_btn: '保存设置',
+      test_btn: '测试通知',
+      tare_btn: '去皮归零',
+      saved: '已保存！',
+      loading: '加载中...',
+      hist_title: '打印历史',
+      hist_search_ph: '按任务名称、料盘或 #ID 搜索...',
+      all_printers: '所有打印机',
+      th_photo: '预览图',
+      th_date: '日期',
+      th_job: '任务',
+      th_printer: '打印机',
+      th_spool: '料盘',
+      th_duration: '时长',
+      th_layers: '层数',
+      th_used: '消耗',
+      th_cost: '成本',
+      hist_empty: '暂无打印历史记录。',
+      dry_search_ph: '按料盘 #ID、耗材名称或来源 (AMS / 手动) 搜索...',
+      th_source: '来源',
+      th_temp: '温度',
+      th_spools: '料盘',
+      th_actions: '操作',
+      no_active_drying: '当前没有正在进行的烘干任务。',
+      dry_empty: '暂无烘干记录。',
+      tap_cover: '点击查看大图',
+      hms_detected: '检测到 HMS 错误！',
+      print_err_detected: '检测到打印错误！',
+      tap_details: '点击查看详情',
+      total_lbl: '总计',
+      nav_connection: '连接与状态',
+      nav_appearance: '外观与布局',
+      sec_appearance: '显示与排版',
+      ams_cols_lbl: '每行 AMS 槽位数',
+      ams_cols_1: '1（纵向排列）',
+      ams_cols_2: '2 列并排',
+      ams_cols_4: '4 列并排',
+      printer_layout_lbl: '打印机布局',
+      printer_layout_grid: '并排（多列）',
+      printer_layout_horiz: '堆叠（左图右料盘）',
+      printer_cols_lbl: '每行打印机数',
+      printer_scale_lbl: '打印机图片缩放',
+      printer_photo_vis_lbl: '显示打印机图片',
+      vis_all: '全部显示',
+      vis_desktop: '仅桌面端',
+      vis_mobile: '仅移动端',
+      vis_none: '隐藏',
+      sec_presets: '快速预设',
+      preset_desktop_compact: '桌面端（紧凑）',
+      preset_desktop_grid4: '桌面端（4 列）',
+      preset_mobile: '移动端（紧凑）',
+      preset_applied: '已应用预设 — 请点击保存。',
+      sec_prn_sensors: '传感器（自动 / 自定义）',
+      prn_sns_auto: '自动',
+      prn_sns_usage: '打印总时长传感器',
+      prn_sns_status: '打印状态传感器',
+      prn_sns_prog: '打印进度传感器',
+      prn_sns_weight: '打印重量传感器',
+      prn_sns_light: '仓灯实体',
+      prn_sns_rem: '剩余时间',
+      prn_sns_end: '预计完成时间',
+      prn_sns_cl: '当前层数',
+      prn_sns_tl: '总层数',
+      prn_sns_phase: '当前阶段',
+      prn_sns_nozt: '喷嘴温度',
+      prn_sns_noz_tgt: '喷嘴目标温度',
+      prn_sns_bedt: '热床温度',
+      prn_sns_bed_tgt: '热床目标温度',
+      prn_sns_chambt: '腔体温度',
+      prn_sns_chamb_tgt: '腔体目标温度',
+      prn_sns_hms: 'HMS 错误',
+      prn_sns_perr: '打印错误',
+      prn_sns_door: '仓门传感器',
+      prn_sns_nozs: '喷嘴口径',
+      prn_sns_noztp: '喷嘴材质',
+      prn_sns_bedtp: '热床类型',
+      prn_sns_job: '任务名称',
+      prn_sns_cover: '封面图片',
+      hours_short: '小时',
+      nav_notifications: '通知',
+      nav_mqtt: '实时 MQTT',
+      nav_help: '帮助',
+      sec_printers_auto: '打印机（自动发现）',
+      sec_live_status: '实时连接状态',
+      checking: '检查中...',
+      bambu_integ: 'Bambu Lab 集成',
+      scale_action: '料盘秤操作',
+      sec_conn_disp: '连接与显示',
+      currency_via_ha: '货币单位来自 HA',
+      lang_auto: '自动 (Home Assistant)',
+      spoolman_url_lbl: 'Spoolman 服务器地址',
+      scale_host_lbl: '料盘秤 IP / 主机名（可选）',
+      scale_host_ph: '通过遥测自动获取',
+      default_tab_lbl: '默认启动标签页',
+      sec_tab_order: '标签页与顺序',
+      tab_min_one: '至少保留一个可见的标签页。',
+      default_tab_last: '记住上次打开的页面',
+      photo_overlays_lbl: '在打印机图片上显示温度和状态悬浮窗',
+      maint_kg_lbl: '每台打印机保养阈值（kg，0 = 关闭）',
+      sec_notif_thresh: '通知与阈值',
+      low_on_lbl: '耗材余量不足时通知',
+      low_g_lbl: '低余量阈值（克）',
+      insuff_on_lbl: '开始打印时耗材不足警告',
+      fail_on_lbl: '打印失败时按进度比例扣减耗材',
+      hms_on_lbl: 'HMS / 打印错误时通知',
+      done_on_lbl: '打印完成时通知',
+      dry_done_on_lbl: '烘干完成时通知',
+      flows_enabled_lbl: '启用可视化流程 (Flow Builder)',
+      abrasive_on_lbl: '不锈钢喷嘴使用研磨性耗材时警告',
+      notify_svcs_lbl: '通知服务',
+      select_lbl: '选择...',
+      sec_help_github: '帮助与 GitHub 支持',
+      help_intro: '遇到问题或想反馈 Bug / 建议？欢迎在 GitHub 提交 Issue。',
+      help_json_req: '<strong>重要提示：</strong> 提交 GitHub Issue 时请<strong>务必附上诊断 JSON</strong>。',
+      gh_repo_btn: 'GitHub 仓库',
+      gh_issue_btn: '在 GitHub 提交 Issue',
+      sec_diag_export: '导出诊断 JSON（不含隐私数据）',
+      diag_desc: '导出配置、已发现的实体和状态为 JSON。IP 地址、序列号和设备名称会自动脱敏。',
+      copy_json_btn: '复制 JSON',
+      dl_json_btn: '下载 JSON',
+      connected: '已连接',
+      unknown: '未知',
+      installed: '已安装',
+      no_printers: '无打印机',
+      not_installed: '未安装',
+      waiting_mqtt: '正在等待 MQTT 消息：',
+      no_ams: '无 AMS',
+      no_ams_ext: '无 AMS（外挂料盘）',
+      active_ams_units: '启用的 AMS 单元：',
+      dash_name: '面板名称',
+      scale_name: '料盘秤名称',
+      maint_reset: '重置保养',
+      maint_reset_tip: '将保养计数器重置为当前总消耗',
+      no_printers_detected: '未在 Home Assistant 中检测到 Bambu Lab 打印机。',
+      no_printers_sel: '未选择打印机',
+      no_job: '无任务',
+      none_selected: '未选择',
+      spool_lbl: '料盘',
+      no_assigned_spools: '未分配料盘',
+      no_assigned_ams: 'AMS 中未分配料盘',
+      no_cover: '无打印预览',
+      close_lbl: '关闭',
+      err_prefix: '错误',
+      copy_failed: '复制失败',
+      json_copied: '诊断 JSON 已复制到剪贴板！',
+      json_downloaded: '诊断 JSON 已下载！',
+      dry_sess: '烘干记录',
+      active_dry_sess: '正在烘干',
+      del_dry_tip: '删除烘干记录',
+      maint_since: '上次保养后用量',
+      maint_chip: '保养',
+      active_lbl: '进行中',
+      started_lbl: '开始时间',
+      humidity_lbl: '湿度',
+      elapsed_lbl: '已用时间',
+      target_rem_lbl: '目标 / 剩余',
+      rem_prefix: '剩余:',
+      linked_spools: '关联料盘：',
+      click_zoom: '点击放大',
+      print_img_alt: '打印预览',
+      click_open: '点击打开',
+      scale_online: '料盘秤在线',
+      scale_offline: '料盘秤离线',
+      bambu_found: '台 Bambu Lab 打印机已发现',
+      archive_badge: '已归档',
+      reset_saved: '已重置（请保存）',
+      tare_sent: '已发送去皮指令！',
+      select_recipient: '请先选择至少 1 个接收设备。',
+      sending_test: '正在发送测试通知...',
+      test_title: 'BambuSpool 测试通知',
+      test_body: '来自 BambuSpool 面板的通知工作正常！',
+      test_sent: '测试通知已发送',
+      color_lbl: '颜色',
+      door_open: '仓门已打开',
+      del_btn: '删除',
+      del_sec_title: '最近删除（48小时内可恢复）',
+      restore_btn: '恢复',
+      rem_48h: '剩余',
+      del_step1_title: '删除打印机（第 1/4 步）',
+      del_step1_msg: '确定要删除此打印机吗？它将在 48 小时内保留在回收站中。',
+      del_step1_btn: '继续 (1/4)',
+      del_step2_title: '确认名称（第 2/4 步）',
+      del_step2_msg: '请输入准确的打印机名称以确认：',
+      del_step2_btn: '确认名称 (2/4)',
+      del_step3_title: '安全验证码（第 3/4 步）',
+      del_step3_msg: '请输入下方的 6 位验证码：',
+      del_step3_btn: '确认验证码 (3/4)',
+      del_step4_title: '最终确认（第 4/4 步）',
+      del_step4_msg: '最后确认：此打印机将被移除，并可在 48 小时内恢复。',
+      del_step4_btn: '删除打印机 (4/4)',
+      cancel_btn: '取消',
+      hide_archived_lbl: '在耗材库中隐藏已归档料盘',
+      nozzle_lbl: '喷嘴',
+      left_lbl: '左',
+      right_lbl: '右',
+      skipped_lbl: '已跳过',
+    },
+    sv: {
+      tab_printers: 'Skrivare',
+      tab_filaments: 'Filament',
+      tab_history: 'Historik',
+      tab_drying: 'Torkning',
+      tab_viewer: '3D-visare',
+      tab_flows: 'Flöden',
+      scale: 'Våg',
+      in_use: 'ANVÄNDS',
+      loaded: 'Laddad',
+      empty: 'Tom',
+      printing: 'Skriver ut',
+      paused: 'Pausad',
+      finished: 'Klar',
+      failed: 'Misslyckad',
+      offline: 'Offline',
+      idle: 'Inaktiv',
+      progress: 'Framsteg',
+      layer: 'Lager',
+      settings_title: 'Inställningar & Live MQTT',
+      settings_sub: 'BambuSpool-aviseringar, skrivare och live MQTT-meddelanden',
+      lang_label: 'Språk',
+      save_btn: 'Spara inställningar',
+      test_btn: 'Testavisering',
+      tare_btn: 'Tarera våg',
+      saved: 'Sparat!',
+      loading: 'Läser in...',
+      hist_title: 'Utskriftshistorik',
+      hist_search_ph: 'Sök på jobbnamn, spole eller #ID...',
+      all_printers: 'Alla skrivare',
+      th_photo: 'Bild',
+      th_date: 'Datum',
+      th_job: 'Jobb',
+      th_printer: 'Skrivare',
+      th_spool: 'Spole',
+      th_duration: 'Tid',
+      th_layers: 'Lager',
+      th_used: 'Använt',
+      th_cost: 'Kostnad',
+      hist_empty: 'Inga utskrifter i historiken ännu.',
+      dry_search_ph: 'Sök på #ID, filament eller källa (AMS / Manuell)...',
+      th_source: 'Källa',
+      th_temp: 'Temperatur',
+      th_spools: 'Spolar',
+      th_actions: 'Åtgärder',
+      no_active_drying: 'Ingen torkningssession är aktiv just nu.',
+      dry_empty: 'Inga torkningssessioner registrerade ännu.',
+      tap_cover: 'Tryck för förhandsvisning',
+      hms_detected: 'HMS-fel upptäckt!',
+      print_err_detected: 'Utskriftsfel upptäckt!',
+      tap_details: 'Tryck för detaljer',
+      total_lbl: 'totalt',
+      nav_connection: 'Anslutning & Status',
+      nav_appearance: 'Utseende',
+      sec_appearance: 'Visning & Layout',
+      ams_cols_lbl: 'AMS-platser per rad',
+      ams_cols_1: '1 (staplad)',
+      ams_cols_2: '2 bredvid varandra',
+      ams_cols_4: '4 bredvid varandra',
+      printer_layout_lbl: 'Skrivarnas layout',
+      printer_layout_grid: 'Bredvid varandra (kolumner)',
+      printer_layout_horiz: 'Staplade (skrivare t.v., spolar t.h.)',
+      printer_cols_lbl: 'Skrivare per rad',
+      printer_scale_lbl: 'Storlek på skrivarbild',
+      printer_photo_vis_lbl: 'Visa skrivarbild',
+      vis_all: 'Överallt',
+      vis_desktop: 'Endast dator',
+      vis_mobile: 'Endast mobil',
+      vis_none: 'Dölj',
+      sec_presets: 'Snabbval',
+      preset_desktop_compact: 'Dator (Kompakt)',
+      preset_desktop_grid4: 'Dator (4 kolumner)',
+      preset_mobile: 'Mobil (Kompakt)',
+      preset_applied: 'Snabbval använt — klicka på Spara.',
+      sec_prn_sensors: 'Sensorer (auto / anpassa)',
+      prn_sns_auto: 'Auto',
+      prn_sns_usage: 'Utskriftstimmar-sensor',
+      prn_sns_status: 'Status-sensor',
+      prn_sns_prog: 'Framstegs-sensor',
+      prn_sns_weight: 'Viktsensor',
+      prn_sns_light: 'Kammarljus',
+      prn_sns_rem: 'Återstående tid',
+      prn_sns_end: 'Sluttid',
+      prn_sns_cl: 'Aktuellt lager',
+      prn_sns_tl: 'Totalt lager',
+      prn_sns_phase: 'Aktuellt steg',
+      prn_sns_nozt: 'Munstyckstemp',
+      prn_sns_noz_tgt: 'Måltemp munstycke',
+      prn_sns_bedt: 'Bäddtemp',
+      prn_sns_bed_tgt: 'Måltemp bädd',
+      prn_sns_chambt: 'Kammartemp',
+      prn_sns_chamb_tgt: 'Måltemp kammare',
+      prn_sns_hms: 'HMS-fel',
+      prn_sns_perr: 'Utskriftsfel',
+      prn_sns_door: 'Dörrsensor',
+      prn_sns_nozs: 'Munstycksstorlek',
+      prn_sns_noztp: 'Munstyckstyp',
+      prn_sns_bedtp: 'Bäddtyp',
+      prn_sns_job: 'Uppgiftsnamn',
+      prn_sns_cover: 'Omslagsbild',
+      hours_short: 'tim',
+      nav_notifications: 'Aviseringar',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Hjälp',
+      sec_printers_auto: 'Skrivare (Automatiskt upptäckta)',
+      sec_live_status: 'Live-anslutningsstatus',
+      checking: 'Kontrollerar...',
+      bambu_integ: 'Bambu Lab-integration',
+      scale_action: 'Vågåtgärd',
+      sec_conn_disp: 'Anslutning & Visning',
+      currency_via_ha: 'Valuta via HA',
+      lang_auto: 'Automatisk (Home Assistant)',
+      spoolman_url_lbl: 'Spoolman Server URL',
+      scale_host_lbl: 'Våg IP / Värdnamn (valfri)',
+      scale_host_ph: 'Automatisk via telemetri',
+      default_tab_lbl: 'Standardflik vid start',
+      sec_tab_order: 'Flikar & Ordning',
+      tab_min_one: 'Minst en flik måste vara synlig.',
+      default_tab_last: 'Kom ihåg senast öppnade',
+      photo_overlays_lbl: 'Temperatur- & statusöverlägg på skrivarbild',
+      maint_kg_lbl: 'Underhållsgräns per skrivare (kg, 0 = av)',
+      sec_notif_thresh: 'Aviseringar & Gränsvärden',
+      low_on_lbl: 'Meddela vid lågt lagersaldo',
+      low_g_lbl: 'Gräns för lågt saldo (gram)',
+      insuff_on_lbl: 'Varna vid för lite filament vid start',
+      fail_on_lbl: 'Dra av filament vid misslyckad utskrift (procent%)',
+      hms_on_lbl: 'Meddela vid HMS- / utskriftsfel',
+      done_on_lbl: 'Meddela när utskriften är klar',
+      dry_done_on_lbl: 'Meddela när torkningen är klar',
+      flows_enabled_lbl: 'Aktivera Visuella Flöden (Flow Builder)',
+      abrasive_on_lbl: 'Varna för slipande filament på rostfritt munstycke',
+      notify_svcs_lbl: 'Aviseringstjänst(er)',
+      select_lbl: 'Välj...',
+      sec_help_github: 'Hjälp & GitHub-support',
+      help_intro: 'Har du problem eller vill rapportera en bugg? Öppna ett ärende på GitHub.',
+      help_json_req: '<strong>Viktigt:</strong> Bifoga <strong>alltid diagnostik-JSON</strong> när du öppnar ett GitHub-ärende.',
+      gh_repo_btn: 'GitHub-arkiv',
+      gh_issue_btn: 'Öppna Issue på GitHub',
+      sec_diag_export: 'Exportera diagnostik-JSON (inga privata data)',
+      diag_desc: 'Exporterar konfiguration, entiteter och status som JSON. IP-adresser, serienummer och enhetsnamn anonymiseras.',
+      copy_json_btn: 'Kopiera JSON',
+      dl_json_btn: 'Ladda ner JSON',
+      connected: 'Ansluten',
+      unknown: 'Okänd',
+      installed: 'Installerad',
+      no_printers: 'Inga skrivare',
+      not_installed: 'Ej installerad',
+      waiting_mqtt: 'Väntar på MQTT-meddelanden på',
+      no_ams: 'Ingen AMS',
+      no_ams_ext: 'Ingen AMS (extern)',
+      active_ams_units: 'Aktiva AMS-enheter:',
+      dash_name: 'Namn på panel',
+      scale_name: 'Namn på våg',
+      maint_reset: 'Nollställ',
+      maint_reset_tip: 'Nollställ underhållsräknaren till nuvarande total',
+      no_printers_detected: 'Inga Bambu Lab-skrivare hittades i Home Assistant.',
+      no_printers_sel: 'Inga skrivare valda',
+      no_job: 'Inget jobb',
+      none_selected: 'Ingen vald',
+      spool_lbl: 'Spole',
+      no_assigned_spools: 'Inga tilldelade spolar',
+      no_assigned_ams: 'Inga tilldelade spolar i AMS',
+      no_cover: 'Ingen förhandsvisning',
+      close_lbl: 'Stäng',
+      err_prefix: 'Fel',
+      copy_failed: 'Kopiering misslyckades',
+      json_copied: 'Diagnostik-JSON kopierad!',
+      json_downloaded: 'Diagnostik-JSON nedladdad!',
+      dry_sess: 'Torksession',
+      active_dry_sess: 'Aktiv torksession',
+      del_dry_tip: 'Ta bort torksession',
+      maint_since: 'Förbrukning sedan senaste underhåll',
+      maint_chip: 'Underhåll',
+      active_lbl: 'Aktiv',
+      started_lbl: 'Startad',
+      humidity_lbl: 'Luftfuktighet',
+      elapsed_lbl: 'Förfluten tid',
+      target_rem_lbl: 'Mål / Återstår',
+      rem_prefix: 'kvar:',
+      linked_spools: 'Kopplade spolar:',
+      click_zoom: 'Klicka för att förstora',
+      print_img_alt: 'Förhandsvisning',
+      click_open: 'klicka för att öppna',
+      scale_online: 'Våg Online',
+      scale_offline: 'Våg Offline',
+      bambu_found: 'Bambu Lab-skrivare hittad(e)',
+      archive_badge: 'Arkiverad',
+      reset_saved: 'Nollställd (spara)',
+      tare_sent: 'Tareringskommando skickat!',
+      select_recipient: 'Välj minst 1 mottagare först.',
+      sending_test: 'Skickar testavisering...',
+      test_title: 'BambuSpool Testavisering',
+      test_body: 'Aviseringar från BambuSpool fungerar!',
+      test_sent: 'Testavisering skickad',
+      color_lbl: 'Färg',
+      door_open: 'Kammardörren är öppen',
+      del_btn: 'Ta bort',
+      del_sec_title: 'Nyligen borttagna (48h återställning)',
+      restore_btn: 'Återställ',
+      rem_48h: 'kvar',
+      del_step1_title: 'Ta bort skrivare (Steg 1 av 4)',
+      del_step1_msg: 'Vill du verkligen ta bort denna skrivare? Den kan återställas i 48 timmar.',
+      del_step1_btn: 'Fortsätt (1/4)',
+      del_step2_title: 'Bekräfta namn (Steg 2 av 4)',
+      del_step2_msg: 'Skriv det exakta skrivarnamnet för att bekräfta:',
+      del_step2_btn: 'Bekräfta namn (2/4)',
+      del_step3_title: 'Säkerhetskod (Steg 3 av 4)',
+      del_step3_msg: 'Skriv den 6-teckenskoden nedan:',
+      del_step3_btn: 'Bekräfta kod (3/4)',
+      del_step4_title: 'Slutlig bekräftelse (Steg 4 av 4)',
+      del_step4_msg: 'Sista kontrollen: skrivaren tas bort och kan återställas i 48 timmar.',
+      del_step4_btn: 'Ta bort skrivare (4/4)',
+      cancel_btn: 'Avbryt',
+      hide_archived_lbl: 'Dölj arkiverade spolar i biblioteket',
+      nozzle_lbl: 'Munstycke',
+      left_lbl: 'Vänster',
+      right_lbl: 'Höger',
+      skipped_lbl: 'hoppades över',
+    },
+    tr: {
+      tab_printers: 'Yazıcılar',
+      tab_filaments: 'Filamentler',
+      tab_history: 'Geçmiş',
+      tab_drying: 'Kurutma',
+      tab_viewer: '3D Görüntüleyici',
+      tab_flows: 'Akışlar',
+      scale: 'Terazi',
+      in_use: 'KULLANIMDA',
+      loaded: 'Yüklü',
+      empty: 'Boş',
+      printing: 'Yazdırılıyor',
+      paused: 'Duraklatıldı',
+      finished: 'Tamamlandı',
+      failed: 'Başarısız',
+      offline: 'Çevrimdışı',
+      idle: 'Boşta',
+      progress: 'İlerleme',
+      layer: 'Katman',
+      settings_title: 'Ayarlar ve Canlı MQTT',
+      settings_sub: 'BambuSpool bildirimleri, yazıcı ayarları ve canlı broker mesajları',
+      lang_label: 'Dil',
+      save_btn: 'Ayarları kaydet',
+      test_btn: 'Test bildirimi',
+      tare_btn: 'Teraziyi sıfırla',
+      saved: 'Kaydedildi!',
+      loading: 'Yükleniyor...',
+      hist_title: 'Baskı Geçmişi',
+      hist_search_ph: 'İş adı, makara veya #ID ile ara...',
+      all_printers: 'Tüm yazıcılar',
+      th_photo: 'Fotoğraf',
+      th_date: 'Tarih',
+      th_job: 'İş',
+      th_printer: 'Yazıcı',
+      th_spool: 'Makara',
+      th_duration: 'Süre',
+      th_layers: 'Katman',
+      th_used: 'Kullanılan',
+      th_cost: 'Maliyet',
+      hist_empty: 'Geçmişte henüz baskı yok.',
+      dry_search_ph: 'Makara #ID, filament veya kaynak (AMS / Manuel) ara...',
+      th_source: 'Kaynak',
+      th_temp: 'Sıcaklık',
+      th_spools: 'Makaralar',
+      th_actions: 'İşlemler',
+      no_active_drying: 'Şu anda aktif kurutma oturumu yok.',
+      dry_empty: 'Henüz kurutma oturumu kaydedilmedi.',
+      tap_cover: 'Önizleme için dokunun',
+      hms_detected: 'HMS hatası algılandı!',
+      print_err_detected: 'Baskı hatası algılandı!',
+      tap_details: 'Detaylar için dokunun',
+      total_lbl: 'toplam',
+      nav_connection: 'Bağlantı ve Durum',
+      nav_appearance: 'Görünüm',
+      sec_appearance: 'Ekran ve Düzen',
+      ams_cols_lbl: 'Satır başına AMS yuvası',
+      ams_cols_1: '1 (alt alta)',
+      ams_cols_2: '2 yan yana',
+      ams_cols_4: '4 yan yana',
+      printer_layout_lbl: 'Yazıcı düzeni',
+      printer_layout_grid: 'Yan yana (sütunlar)',
+      printer_layout_horiz: 'Alt alta (yazıcı solda, makaralar sağda)',
+      printer_cols_lbl: 'Satır başına yazıcı',
+      printer_scale_lbl: 'Yazıcı görseli boyutu',
+      printer_photo_vis_lbl: 'Yazıcı görselini göster',
+      vis_all: 'Her yerde',
+      vis_desktop: 'Sadece masaüstü',
+      vis_mobile: 'Sadece mobil',
+      vis_none: 'Gizle',
+      sec_presets: 'Hızlı önayarlar',
+      preset_desktop_compact: 'Masaüstü (Kompakt)',
+      preset_desktop_grid4: 'Masaüstü (4 sütun)',
+      preset_mobile: 'Mobil (Kompakt)',
+      preset_applied: 'Önayar uygulandı — kaydetmek için Kaydet’e tıklayın.',
+      sec_prn_sensors: 'Sensörler (otomatik / özelleştir)',
+      prn_sns_auto: 'Otomatik',
+      prn_sns_usage: 'Baskı saati sensörü',
+      prn_sns_status: 'Baskı durumu sensörü',
+      prn_sns_prog: 'İlerleme sensörü',
+      prn_sns_weight: 'Baskı ağırlığı sensörü',
+      prn_sns_light: 'Kabin ışığı',
+      prn_sns_rem: 'Kalan süre',
+      prn_sns_end: 'Bitiş zamanı',
+      prn_sns_cl: 'Mevcut katman',
+      prn_sns_tl: 'Toplam katman',
+      prn_sns_phase: 'Mevcut aşama',
+      prn_sns_nozt: 'Nozül sıcaklığı',
+      prn_sns_noz_tgt: 'Hedef nozül sıcaklığı',
+      prn_sns_bedt: 'Tabla sıcaklığı',
+      prn_sns_bed_tgt: 'Hedef tabla sıcaklığı',
+      prn_sns_chambt: 'Kabin sıcaklığı',
+      prn_sns_chamb_tgt: 'Hedef kabin sıcaklığı',
+      prn_sns_hms: 'HMS hataları',
+      prn_sns_perr: 'Baskı hatası',
+      prn_sns_door: 'Kapak sensörü',
+      prn_sns_nozs: 'Nozül boyutu',
+      prn_sns_noztp: 'Nozül tipi',
+      prn_sns_bedtp: 'Tabla tipi',
+      prn_sns_job: 'Görev adı',
+      prn_sns_cover: 'Kapak görseli',
+      hours_short: 'sa',
+      nav_notifications: 'Bildirimler',
+      nav_mqtt: 'Canlı MQTT',
+      nav_help: 'Yardım',
+      sec_printers_auto: 'Yazıcılar (Otomatik algılandı)',
+      sec_live_status: 'Canlı Bağlantı Durumu',
+      checking: 'Kontrol ediliyor...',
+      bambu_integ: 'Bambu Lab Entegrasyonu',
+      scale_action: 'Terazi işlemi',
+      sec_conn_disp: 'Bağlantı ve Görünüm',
+      currency_via_ha: 'HA üzerinden para birimi',
+      lang_auto: 'Otomatik (Home Assistant)',
+      spoolman_url_lbl: 'Spoolman Sunucu URL’si',
+      scale_host_lbl: 'Terazi IP / Host (isteğe bağlı)',
+      scale_host_ph: 'Telemetri ile otomatik',
+      default_tab_lbl: 'Varsayılan başlangıç sekmesi',
+      sec_tab_order: 'Sekmeler ve Sıra',
+      tab_min_one: 'En az bir sekme görünür kalmalıdır.',
+      default_tab_last: 'Son açılanı hatırla',
+      photo_overlays_lbl: 'Yazıcı fotoğrafında sıcaklık ve durum katmanları',
+      maint_kg_lbl: 'Yazıcı başına bakım eşiği (kg, 0 = kapalı)',
+      sec_notif_thresh: 'Bildirimler ve Eşikler',
+      low_on_lbl: 'Düşük makara stoğunda bildir',
+      low_g_lbl: 'Düşük stok eşiği (gram)',
+      insuff_on_lbl: 'Başlangıçta yetersiz filament uyarısı',
+      fail_on_lbl: 'Başarısız baskıda filamenti düş (ilerleme%)',
+      hms_on_lbl: 'HMS / baskı hatasında bildir',
+      done_on_lbl: 'Baskı bittiğinde bildir',
+      dry_done_on_lbl: 'Kurutma bittiğinde bildir',
+      flows_enabled_lbl: 'Görsel Akışları Etkinleştir (Flow Builder)',
+      abrasive_on_lbl: 'Paslanmaz nozülde aşındırıcı filament uyarısı',
+      notify_svcs_lbl: 'Bildirim servisi/servisleri',
+      select_lbl: 'Seç...',
+      sec_help_github: 'Yardım ve GitHub Desteği',
+      help_intro: 'Bir sorunla mı karşılaştınız? GitHub üzerinde bir issue açın.',
+      help_json_req: '<strong>Önemli:</strong> GitHub’da issue açarken <strong>her zaman tanılama JSON’unu ekleyin</strong>.',
+      gh_repo_btn: 'GitHub Deposu',
+      gh_issue_btn: 'GitHub’da Issue Aç',
+      sec_diag_export: 'Tanılama JSON Dışa Aktar (özel veri yok)',
+      diag_desc: 'Yapılandırmayı, algılanan varlıkları ve durumu JSON olarak dışa aktarır. IP, seri no ve cihaz adları gizlenir.',
+      copy_json_btn: 'JSON Kopyala',
+      dl_json_btn: 'JSON İndir',
+      connected: 'Bağlı',
+      unknown: 'Bilinmiyor',
+      installed: 'Yüklü',
+      no_printers: 'Yazıcı yok',
+      not_installed: 'Yüklü değil',
+      waiting_mqtt: 'MQTT mesajları bekleniyor:',
+      no_ams: 'AMS yok',
+      no_ams_ext: 'AMS yok (harici)',
+      active_ams_units: 'Etkin AMS üniteleri:',
+      dash_name: 'Pano adı',
+      scale_name: 'Terazi adı',
+      maint_reset: 'Bakımı sıfırla',
+      maint_reset_tip: 'Bakım sayacını mevcut toplama sıfırla',
+      no_printers_detected: 'Home Assistant’ta Bambu Lab yazıcı algılanmadı.',
+      no_printers_sel: 'Yazıcı seçilmedi',
+      no_job: 'Görev yok',
+      none_selected: 'Seçim yok',
+      spool_lbl: 'Makara',
+      no_assigned_spools: 'Atanmış makara yok',
+      no_assigned_ams: 'AMS’de atanmış makara yok',
+      no_cover: 'Baskı önizlemesi yok',
+      close_lbl: 'Kapat',
+      err_prefix: 'Hata',
+      copy_failed: 'Kopyalama başarısız',
+      json_copied: 'Tanılama JSON panoya kopyalandı!',
+      json_downloaded: 'Tanılama JSON indirildi!',
+      dry_sess: 'Kurutma oturumu',
+      active_dry_sess: 'Aktif kurutma oturumu',
+      del_dry_tip: 'Kurutma oturumunu sil',
+      maint_since: 'Son bakımdan beri kullanım',
+      maint_chip: 'Bakım',
+      active_lbl: 'Aktif',
+      started_lbl: 'Başladı',
+      humidity_lbl: 'Nem',
+      elapsed_lbl: 'Geçen süre',
+      target_rem_lbl: 'Hedef / Kalan',
+      rem_prefix: 'kalan:',
+      linked_spools: 'Bağlı makaralar:',
+      click_zoom: 'Büyütmek için tıklayın',
+      print_img_alt: 'Baskı önizleme',
+      click_open: 'açmak için tıklayın',
+      scale_online: 'Terazi Çevrimiçi',
+      scale_offline: 'Terazi Çevrimdışı',
+      bambu_found: 'Bambu Lab yazıcı bulundu',
+      archive_badge: 'Arşiv',
+      reset_saved: 'Sıfırlandı (kaydet)',
+      tare_sent: 'Dara komutu gönderildi!',
+      select_recipient: 'Önce en az 1 alıcı seçin.',
+      sending_test: 'Test bildirimi gönderiliyor...',
+      test_title: 'BambuSpool Test Bildirimi',
+      test_body: 'BambuSpool panosu bildirimleri çalışıyor!',
+      test_sent: 'Test bildirimi gönderildi',
+      color_lbl: 'Renk',
+      door_open: 'Kabin kapağı açık',
+      del_btn: 'Sil',
+      del_sec_title: 'Son silinenler (48 saat kurtarma)',
+      restore_btn: 'Geri yükle',
+      rem_48h: 'kaldı',
+      del_step1_title: 'Yazıcıyı sil (Adım 1/4)',
+      del_step1_msg: 'Bu yazıcıyı silmek istediğinizden emin misiniz? 48 saat boyunca kurtarılabilir.',
+      del_step1_btn: 'Devam (1/4)',
+      del_step2_title: 'Adı onayla (Adım 2/4)',
+      del_step2_msg: 'Onaylamak için yazıcının tam adını yazın:',
+      del_step2_btn: 'Adı onayla (2/4)',
+      del_step3_title: 'Güvenlik kodu (Adım 3/4)',
+      del_step3_msg: 'Aşağıdaki 6 karakterli kodu yazın:',
+      del_step3_btn: 'Kodu onayla (3/4)',
+      del_step4_title: 'Son onay (Adım 4/4)',
+      del_step4_msg: 'Son kontrol: yazıcı kaldırılacak ve 48 saat boyunca geri yüklenebilecek.',
+      del_step4_btn: 'Yazıcıyı sil (4/4)',
+      cancel_btn: 'İptal',
+      hide_archived_lbl: 'Kütüphanede arşivlenmiş makaraları gizle',
+      nozzle_lbl: 'Nozül',
+      left_lbl: 'Sol',
+      right_lbl: 'Sağ',
+      skipped_lbl: 'atlandı',
+    },
   };
 
   const STORAGE_KEY = 'spoolman_parcels_active_tab';
@@ -681,6 +2641,32 @@
   };
 
   const DEFAULT_PRINTER_COLORS = ['#2563EB', '#0D7377', '#7C3AED', '#EA580C', '#DB2777', '#059669'];
+  const PRINTER_SENSOR_DEFS = [
+    { key: 'usageEntity', dom: ['sensor'], auto: ['totaalgebruik', 'total_usage', 'totaal_gebruik'], lbl: 'prn_sns_usage' },
+    { key: 'statusEntity', dom: ['sensor'], auto: ['printstatus', 'print_status'], lbl: 'prn_sns_status' },
+    { key: 'progressEntity', dom: ['sensor'], auto: ['printvoortgang', 'print_progress'], lbl: 'prn_sns_prog' },
+    { key: 'remainingEntity', dom: ['sensor'], auto: ['resterende_tijd', 'remaining_time'], lbl: 'prn_sns_rem' },
+    { key: 'endTimeEntity', dom: ['sensor'], auto: ['eindtijd', 'end_time'], lbl: 'prn_sns_end' },
+    { key: 'currentLayerEntity', dom: ['sensor'], auto: ['huidige_laag', 'current_layer'], lbl: 'prn_sns_cl' },
+    { key: 'totalLayersEntity', dom: ['sensor'], auto: ['hoeveelheid_lagen', 'total_layers'], lbl: 'prn_sns_tl' },
+    { key: 'phaseEntity', dom: ['sensor'], auto: ['huidige_fase', 'current_stage'], lbl: 'prn_sns_phase' },
+    { key: 'nozzleTempEntity', dom: ['sensor'], auto: ['nozzle_temperatuur', 'nozzle_temperature'], lbl: 'prn_sns_nozt' },
+    { key: 'nozzleTargetEntity', dom: ['sensor'], auto: ['doeltemperatuur_nozzle', 'target_nozzle_temperature'], lbl: 'prn_sns_noz_tgt' },
+    { key: 'bedTempEntity', dom: ['sensor'], auto: ['bedtemperatuur', 'bed_temperature'], lbl: 'prn_sns_bedt' },
+    { key: 'bedTargetEntity', dom: ['sensor'], auto: ['doeltemperatuur_bed', 'target_bed_temperature'], lbl: 'prn_sns_bed_tgt' },
+    { key: 'chamberTempEntity', dom: ['sensor'], auto: ['kamertemperatuur', 'chamber_temperature'], lbl: 'prn_sns_chambt' },
+    { key: 'chamberTargetEntity', dom: ['sensor'], auto: ['doeltemperatuur_kamer', 'target_chamber_temperature'], lbl: 'prn_sns_chamb_tgt' },
+    { key: 'weightEntity', dom: ['sensor'], auto: ['gewicht_van_print', 'print_weight'], lbl: 'prn_sns_weight' },
+    { key: 'lightEntity', dom: ['light'], auto: ['kamerlicht', 'chamber_light'], lbl: 'prn_sns_light' },
+    { key: 'hmsEntity', dom: ['binary_sensor'], auto: ['hms_fouten', 'hms_errors'], lbl: 'prn_sns_hms' },
+    { key: 'printErrEntity', dom: ['binary_sensor'], auto: ['printfout', 'print_error'], lbl: 'prn_sns_perr' },
+    { key: 'doorEntity', dom: ['binary_sensor'], auto: ['enclosure_deur', 'door_open'], lbl: 'prn_sns_door' },
+    { key: 'nozzleSizeEntity', dom: ['sensor'], auto: ['nozzle_grootte', 'nozzle_size'], lbl: 'prn_sns_nozs' },
+    { key: 'nozzleTypeEntity', dom: ['sensor'], auto: ['nozzle_type'], lbl: 'prn_sns_noztp' },
+    { key: 'bedTypeEntity', dom: ['sensor'], auto: ['printbed_type', 'bed_type'], lbl: 'prn_sns_bedtp' },
+    { key: 'jobEntity', dom: ['sensor'], auto: ['taaknaam', 'task_name'], lbl: 'prn_sns_job' },
+    { key: 'coverEntity', dom: ['image', 'camera'], auto: ['cover_afbeelding', 'cover_image'], lbl: 'prn_sns_cover' },
+  ];
 
   const printerPillStyle = (hex) => {
     const clean = normalizeHex(hex);
@@ -771,6 +2757,23 @@
       this._config = config || {};
       this._built = false;
       this._childCards = [];
+    }
+
+    static getConfigElement() {
+      return document.createElement('spoolman-tabs-card-editor');
+    }
+
+    static getStubConfig() {
+      return { default_tab: 'last' };
+    }
+
+    getGridOptions() {
+      return {
+        columns: 'full',
+        min_columns: 6,
+        rows: 8,
+        min_rows: 5,
+      };
     }
 
     getCardSize() {
@@ -1204,7 +3207,7 @@
           }
           .printers-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(var(--prn-cols, 2), minmax(0, 1fr));
             gap: 18px;
             align-items: start;
           }
@@ -1212,6 +3215,10 @@
             grid-template-columns: minmax(0, 1fr);
             max-width: 720px;
             margin: 0 auto;
+          }
+          .printers-grid.horiz {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
           }
           @media (max-width: 820px) {
             .printers-grid {
@@ -1225,6 +3232,37 @@
             gap: 10px;
             min-width: 0;
           }
+          .printer-col.horiz-card {
+            background: rgba(148, 163, 184, 0.06);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 22px;
+            padding: 14px;
+          }
+          .printer-horiz-body {
+            display: grid;
+            grid-template-columns: minmax(200px, calc(42% * var(--prn-scale-num, 1))) minmax(0, 1fr);
+            gap: 16px;
+            align-items: start;
+          }
+          .printer-horiz-side {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+          }
+          @media (max-width: 820px) {
+            .printer-horiz-body {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .printer-col.hide-photo-mobile .printer-photo-card { display: none; }
+            .printer-col.hide-photo-mobile .printer-horiz-body { grid-template-columns: minmax(0, 1fr); }
+          }
+          @media (min-width: 821px) {
+            .printer-col.hide-photo-desktop .printer-photo-card { display: none; }
+            .printer-col.hide-photo-desktop .printer-horiz-body { grid-template-columns: minmax(0, 1fr); }
+          }
+          .printer-col.hide-photo-all .printer-photo-card { display: none; }
+          .printer-col.hide-photo-all .printer-horiz-body { grid-template-columns: minmax(0, 1fr); }
           .printer-hdr {
             display: flex;
             justify-content: space-between;
@@ -1282,6 +3320,8 @@
             background: #0f172a;
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
             border: 1px solid rgba(148, 163, 184, 0.18);
+            width: var(--prn-scale, 100%);
+            margin: 0 auto;
           }
           .printer-photo-card img {
             width: 100%;
@@ -1418,6 +3458,21 @@
             padding: 6px 4px 2px 4px;
           }
           .ams-heading ha-icon { --mdc-icon-size: 18px; }
+          .ams-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(var(--ams-cols, 1), minmax(0, 1fr));
+            gap: 10px;
+          }
+          @media (max-width: 720px) {
+            .ams-slots-grid {
+              grid-template-columns: repeat(min(var(--ams-cols, 1), 2), minmax(0, 1fr));
+            }
+          }
+          @media (max-width: 480px) {
+            .ams-slots-grid {
+              grid-template-columns: 1fr;
+            }
+          }
           .ams-slot-card {
             display: flex;
             align-items: center;
@@ -1490,11 +3545,13 @@
             background: rgba(13, 148, 136, 0.15);
             color: #0d9488;
           }
+          .ams-slot-body { min-width: 0; flex: 1; }
           .ams-slot-sub {
             font-size: 12px;
             color: var(--secondary-text-color);
             margin-top: 2px;
             line-height: 1.35;
+            overflow-wrap: anywhere;
           }
         </style>
         <div class="tab-bar" role="tablist">
@@ -1511,12 +3568,16 @@
             <span id="lbl-tab-history">${this._t('tab_history')}</span>
           </button>
           <button class="tab-btn" data-tab="drying" type="button">
-            <ha-icon icon="mdi:hair-dryer"></ha-icon>
+            <ha-icon icon="mdi:air-humidifier"></ha-icon>
             <span id="lbl-tab-drying">${this._t('tab_drying')}</span>
           </button>
           <button class="tab-btn" data-tab="viewer" type="button">
             <ha-icon icon="mdi:cube-scan"></ha-icon>
             <span id="lbl-tab-viewer">${this._t('tab_viewer')}</span>
+          </button>
+          <button class="tab-btn" data-tab="flows" type="button">
+            <ha-icon icon="mdi:sitemap-outline"></ha-icon>
+            <span id="lbl-tab-flows">${this._t('tab_flows')}</span>
           </button>
           <div class="status-group">
             <button class="cog-btn" id="btn-settings" type="button" title="${this._t('settings_title')}">
@@ -1566,7 +3627,7 @@
           <ha-card class="hist-card">
             <div class="hist-header">
               <div class="hist-title-wrap">
-                <ha-icon icon="mdi:hair-dryer"></ha-icon>
+                <ha-icon icon="mdi:air-humidifier"></ha-icon>
                 <span class="hist-title" id="lbl-dry-title">${this._t('tab_drying')}</span>
               </div>
               <div class="hist-summary" id="dry-summary">${this._t('loading')}</div>
@@ -1594,6 +3655,9 @@
         <div class="pane" id="pane-viewer">
           <spoolman-stl-viewer id="stl-viewer-el"></spoolman-stl-viewer>
         </div>
+        <div class="pane" id="pane-flows">
+          <bambu-flow-builder id="flow-builder-el"></bambu-flow-builder>
+        </div>
       `;
 
       const sr = this.shadowRoot;
@@ -1614,7 +3678,11 @@
       });
 
       const gCfg = this._getGlobalSettings();
-      const initTab = gCfg.defaultTab && gCfg.defaultTab !== 'last' ? gCfg.defaultTab : this._activeTab;
+      const cfgTab = this._config?.default_tab;
+      const initTab = cfgTab && cfgTab !== 'last'
+        ? cfgTab
+        : (gCfg.defaultTab && gCfg.defaultTab !== 'last' ? gCfg.defaultTab : this._activeTab);
+      this._applyTabLayout();
       this._switchTab(initTab);
       this._renderStatusPills();
 
@@ -1801,6 +3869,8 @@
             amsUnits: Array.isArray(cfg?.amsUnits) ? cfg.amsUnits : d.detectedAmsUnits,
             detectedAmsUnits: d.detectedAmsUnits,
             lastMaintenanceG: Number(cfg?.lastMaintenanceG || 0),
+            amsTrayEntities: cfg?.amsTrayEntities && typeof cfg.amsTrayEntities === 'object' ? cfg.amsTrayEntities : {},
+            ...Object.fromEntries(PRINTER_SENSOR_DEFS.map((sd) => [sd.key, cfg?.[sd.key] || ''])),
           };
         });
     }
@@ -1843,16 +3913,29 @@
       const intUrl = states['sensor.bambuspool_integration_config']?.attributes?.spoolman_url;
       const host = window.location.hostname || 'localhost';
       const autoSpoolman = intUrl || `http://${host}:7912`;
+      const allTabs = ['printers', 'filaments', 'history', 'drying', 'viewer', 'flows'];
+      const rawOrder = Array.isArray(saved?.tabOrder) ? saved.tabOrder.filter((t) => allTabs.includes(t)) : [];
+      const tabOrder = [...new Set([...rawOrder, ...allTabs])];
+      let hiddenTabs = Array.isArray(saved?.hiddenTabs) ? saved.hiddenTabs.filter((t) => allTabs.includes(t)) : [];
+      if (hiddenTabs.length >= tabOrder.length) hiddenTabs = hiddenTabs.slice(0, tabOrder.length - 1);
       return {
         language: saved?.language || 'auto',
         spoolmanUrl: saved?.spoolmanUrl || autoSpoolman,
         scaleHost: saved?.scaleHost || '',
         defaultTab: saved?.defaultTab || 'last',
+        amsColumns: [1, 2, 4].includes(Number(saved?.amsColumns)) ? Number(saved.amsColumns) : 1,
+        printerLayout: saved?.printerLayout === 'horizontal' ? 'horizontal' : 'grid',
+        printerColumns: [1, 2, 3, 4].includes(Number(saved?.printerColumns)) ? Number(saved.printerColumns) : 2,
+        printerScale: Number.isFinite(Number(saved?.printerScale)) ? Math.max(40, Math.min(100, Number(saved.printerScale))) : 100,
+        printerPhotoMode: ['all', 'desktop', 'mobile', 'none'].includes(saved?.printerPhotoMode) ? saved.printerPhotoMode : 'all',
+        tabOrder,
+        hiddenTabs,
         showPhotoOverlays: saved?.showPhotoOverlays !== false,
         hideArchived: saved?.hideArchived === true,
         notifyHmsError: saved?.notifyHmsError !== false,
         notifyPrintDone: saved?.notifyPrintDone === true,
         notifyDryDone: saved?.notifyDryDone === true,
+        flowsEnabled: saved?.flowsEnabled !== false,
         abrasiveCheck: saved?.abrasiveCheck !== false,
         lowStockG: Number.isFinite(Number(saved?.lowStockG)) ? Number(saved.lowStockG) : 100,
         notifyLowStock: saved?.notifyLowStock !== false,
@@ -1886,6 +3969,7 @@
         'lbl-tab-history': 'tab_history',
         'lbl-tab-drying': 'tab_drying',
         'lbl-tab-viewer': 'tab_viewer',
+        'lbl-tab-flows': 'tab_flows',
         'lbl-pill-scale': 'scale',
         'lbl-hist-title': 'hist_title',
         'lbl-dry-title': 'tab_drying',
@@ -2026,6 +4110,22 @@
       const models = this._printersDb?.models || {};
       const svgFallback = '/bambuspool_static/models/enclosed.svg';
 
+      const logAttrs = (states['sensor.bambuspool_print_log'] || states['sensor.spoolmanscale_print_log'])?.attributes || {};
+      const logMap = logAttrs.logs || {};
+      const seenPrintKeys = new Set();
+      const minsByPrinter = new Map();
+      for (const arr of Object.values(logMap)) {
+        if (!Array.isArray(arr)) continue;
+        for (const item of arr) {
+          const pr = String(item?.printer || '').trim().toLowerCase();
+          if (!pr) continue;
+          const k = `${pr}|${item?.ts || ''}|${item?.job || ''}`;
+          if (seenPrintKeys.has(k)) continue;
+          seenPrintKeys.add(k);
+          minsByPrinter.set(pr, (minsByPrinter.get(pr) || 0) + (Number(item?.duration_min) || 0));
+        }
+      }
+
       const cardsHtml = activePrinters
         .map((p) => {
           const px = p.prefix;
@@ -2040,34 +4140,39 @@
             return `${domain}.${px}_${suffixes[0]}`;
           };
 
-          const stEid = pick('sensor', ['printstatus', 'print_status']);
-          const progEid = pick('sensor', ['printvoortgang', 'print_progress']);
-          const remEid = pick('sensor', ['resterende_tijd', 'remaining_time']);
-          const endEid = pick('sensor', ['eindtijd', 'end_time']);
-          const clEid = pick('sensor', ['huidige_laag', 'current_layer']);
-          const tlEid = pick('sensor', ['hoeveelheid_lagen', 'total_layers']);
-          const phaseEid = pick('sensor', ['huidige_fase', 'current_stage']);
-          const nozTempEid = pick('sensor', ['nozzle_temperatuur', 'nozzle_temperature']);
-          const nozTgtEid = pick('sensor', ['doeltemperatuur_nozzle', 'target_nozzle_temperature']);
-          const bedTempEid = pick('sensor', ['bedtemperatuur', 'bed_temperature']);
-          const bedTgtEid = pick('sensor', ['doeltemperatuur_bed', 'target_bed_temperature']);
-          const chambTempEid = pick('sensor', ['kamertemperatuur', 'chamber_temperature']);
-          const chambTgtEid = pick('sensor', ['doeltemperatuur_kamer', 'target_chamber_temperature']);
-          const weightEid = pick('sensor', ['gewicht_van_print', 'print_weight']);
-          const lightEid = pick('light', ['kamerlicht', 'chamber_light']);
-          const hmsEid = pick('binary_sensor', ['hms_fouten', 'hms_errors']);
-          const printErrEid = pick('binary_sensor', ['printfout', 'print_error']);
-          const doorEid = pick('binary_sensor', ['enclosure_deur', 'door_open']);
-          const nozSizeEid = pick('sensor', ['nozzle_grootte', 'nozzle_size']);
-          const nozTypeEid = pick('sensor', ['nozzle_type']);
-          const bedTypeEid = pick('sensor', ['printbed_type', 'bed_type']);
+          const resolveSns = (key, domain, suffixes) => {
+            if (p[key] && states[p[key]]) return p[key];
+            return pick(domain, suffixes);
+          };
+
+          const stEid = resolveSns('statusEntity', 'sensor', ['printstatus', 'print_status']);
+          const progEid = resolveSns('progressEntity', 'sensor', ['printvoortgang', 'print_progress']);
+          const remEid = resolveSns('remainingEntity', 'sensor', ['resterende_tijd', 'remaining_time']);
+          const endEid = resolveSns('endTimeEntity', 'sensor', ['eindtijd', 'end_time']);
+          const clEid = resolveSns('currentLayerEntity', 'sensor', ['huidige_laag', 'current_layer']);
+          const tlEid = resolveSns('totalLayersEntity', 'sensor', ['hoeveelheid_lagen', 'total_layers']);
+          const phaseEid = resolveSns('phaseEntity', 'sensor', ['huidige_fase', 'current_stage']);
+          const nozTempEid = resolveSns('nozzleTempEntity', 'sensor', ['nozzle_temperatuur', 'nozzle_temperature']);
+          const nozTgtEid = resolveSns('nozzleTargetEntity', 'sensor', ['doeltemperatuur_nozzle', 'target_nozzle_temperature']);
+          const bedTempEid = resolveSns('bedTempEntity', 'sensor', ['bedtemperatuur', 'bed_temperature']);
+          const bedTgtEid = resolveSns('bedTargetEntity', 'sensor', ['doeltemperatuur_bed', 'target_bed_temperature']);
+          const chambTempEid = resolveSns('chamberTempEntity', 'sensor', ['kamertemperatuur', 'chamber_temperature']);
+          const chambTgtEid = resolveSns('chamberTargetEntity', 'sensor', ['doeltemperatuur_kamer', 'target_chamber_temperature']);
+          const weightEid = resolveSns('weightEntity', 'sensor', ['gewicht_van_print', 'print_weight']);
+          const lightEid = resolveSns('lightEntity', 'light', ['kamerlicht', 'chamber_light']);
+          const hmsEid = resolveSns('hmsEntity', 'binary_sensor', ['hms_fouten', 'hms_errors']);
+          const printErrEid = resolveSns('printErrEntity', 'binary_sensor', ['printfout', 'print_error']);
+          const doorEid = resolveSns('doorEntity', 'binary_sensor', ['enclosure_deur', 'door_open']);
+          const nozSizeEid = resolveSns('nozzleSizeEntity', 'sensor', ['nozzle_grootte', 'nozzle_size']);
+          const nozTypeEid = resolveSns('nozzleTypeEntity', 'sensor', ['nozzle_type']);
+          const bedTypeEid = resolveSns('bedTypeEntity', 'sensor', ['printbed_type', 'bed_type']);
           const actNozEid = pick('sensor', ['actief_mondstuk', 'active_nozzle']);
           const airDuctEid = pick('sensor', ['luchtkanaalmodus', 'air_duct_mode']);
-          const totalUsedEid = pick('sensor', ['totaalgebruik', 'total_usage']);
+          const totalUsedEid = resolveSns('usageEntity', 'sensor', ['totaalgebruik', 'total_usage']);
           const skippedEid = pick('sensor', ['objecten_overgeslagen', 'skipped_objects']);
           const printableEid = pick('sensor', ['printbare_objecten', 'printable_objects']);
-          const jobEid = pick('sensor', ['taaknaam', 'task_name']);
-          const coverEid = pick('image', ['cover_afbeelding', 'cover_image']);
+          const jobEid = resolveSns('jobEntity', 'sensor', ['taaknaam', 'task_name']);
+          const coverEid = resolveSns('coverEntity', 'image', ['cover_afbeelding', 'cover_image']);
 
           const st = states[stEid]?.state || 'unknown';
           const isPrinting = ['running', 'pause', 'prepare', 'slicing'].includes(st);
@@ -2204,7 +4309,8 @@
                         : amsNum === 1 && states[`sensor.${px}_ams_slot_${slot}_spool`]
                           ? `sensor.${px}_ams_slot_${slot}_spool`
                           : `input_number.ams_${px}_ams_${amsNum}_slot_${slot}_spool_id`;
-                  const trayEid = `sensor.${px}_ams_${amsNum}_tray_${slot}`;
+                  const customTray = p.amsTrayEntities?.[`${amsNum}_${slot}`];
+                  const trayEid = (customTray && states[customTray]) ? customTray : `sensor.${px}_ams_${amsNum}_tray_${slot}`;
                   const sid = Number(states[slotEid]?.state || 0);
                   const sp = sid > 0 ? lookupCachedSpool(states, sid) : null;
                   const hxRaw = sp?.attributes?.filament_color_hex;
@@ -2271,12 +4377,13 @@
                 })
                 .join('');
 
+              const amsCols = this._getGlobalSettings().amsColumns || 1;
               return `
                 <div class="ams-heading">
                   <ha-icon icon="mdi:tray-full"></ha-icon>
                   <span>${escapeHtml(p.shortName)} ${escapeHtml(amsCfg.label)}${activeAmsUnits.length > 1 ? ` ${amsNum}` : ''} Slots</span>
                 </div>
-                ${unitSlotsHtml}`;
+                <div class="ams-slots-grid" style="--ams-cols:${amsCols};">${unitSlotsHtml}</div>`;
             })
             .join('');
 
@@ -2306,25 +4413,24 @@
               `
             : '';
 
-          return `
-            <div class="printer-col">
-              <div class="printer-hdr">
-                <span class="printer-hdr-left">
-                  <ha-icon icon="mdi:printer-3d"></ha-icon>
-                  <span>${escapeHtml(p.name)}</span>
-                </span>
-                <span class="printer-hdr-right">
-                  <ha-icon icon="${escapeHtml(hdrIcon)}"></ha-icon>
-                  <span>${escapeHtml(hdrTxt)}</span>
-                </span>
-              </div>
-              ${alertsHtml}
-              <div class="printer-photo-card">
+          const gSet = this._getGlobalSettings();
+          const isHoriz = gSet.printerLayout === 'horizontal';
+          const pMode = gSet.printerPhotoMode || 'all';
+          const photoVisCls = pMode === 'none'
+            ? 'hide-photo-all'
+            : pMode === 'desktop'
+              ? 'hide-photo-mobile'
+              : pMode === 'mobile'
+                ? 'hide-photo-desktop'
+                : '';
+          const photoHtml = `
+              <div class="printer-photo-card" style="--prn-scale:${isHoriz ? '100%' : `${gSet.printerScale}%`};">
                 <img src="${escapeHtml(model.image || svgFallback)}"
                      alt="${escapeHtml(p.name)}"
                      onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${escapeHtml(model.fallback_image || svgFallback)}';}else{this.src='${svgFallback}';}" />
                 ${overlaysHtml}
-              </div>
+              </div>`;
+          const detailsHtml = `
               ${chips.length ? `<div class="hw-strip">${chips.join('')}</div>` : ''}
               <div class="cover-card" data-more-info="${escapeHtml(coverEid)}">
                 ${
@@ -2337,12 +4443,51 @@
                   <div class="cover-sub">${this._t('tap_cover')}</div>
                 </div>
               </div>
-              ${amsSectionsHtml}
+              ${amsSectionsHtml}`;
+
+          const pMins =
+            minsByPrinter.get(String(p.scaleName || '').toLowerCase()) ||
+            minsByPrinter.get(String(p.shortName || '').toLowerCase()) ||
+            minsByPrinter.get(String(p.name || '').toLowerCase()) ||
+            0;
+          const usageSt =
+            (p.usageEntity && states[p.usageEntity]) ||
+            states[`sensor.${p.prefix}_total_usage`] ||
+            states[`sensor.${p.prefix}_totaalgebruik`] ||
+            states[`sensor.${p.prefix}_totaal_gebruik`];
+          const usageH = usageSt && Number.isFinite(Number(usageSt.state)) ? Number(usageSt.state) : null;
+          const totalHrs = usageH !== null && usageH > 0 ? usageH : pMins / 60;
+          const hrsTxt = `${totalHrs.toFixed(1)} ${this._t('hours_short')}`;
+
+          return `
+            <div class="printer-col ${isHoriz ? 'horiz-card' : ''} ${photoVisCls}">
+              <div class="printer-hdr">
+                <span class="printer-hdr-left">
+                  <ha-icon icon="mdi:printer-3d"></ha-icon>
+                  <span>${escapeHtml(p.name)}</span>
+                  <span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(148,163,184,0.16);color:var(--secondary-text-color);white-space:nowrap;">${escapeHtml(hrsTxt)}</span>
+                </span>
+                <span class="printer-hdr-right">
+                  <ha-icon icon="${escapeHtml(hdrIcon)}"></ha-icon>
+                  <span>${escapeHtml(hdrTxt)}</span>
+                </span>
+              </div>
+              ${alertsHtml}
+              ${
+                isHoriz
+                  ? `<div class="printer-horiz-body" style="--prn-scale-num:${(gSet.printerScale / 100).toFixed(2)};">${photoHtml}<div class="printer-horiz-side">${detailsHtml}</div></div>`
+                  : `${photoHtml}${detailsHtml}`
+              }
             </div>`;
         })
         .join('');
 
-      pane.innerHTML = `<div class="printers-grid ${activePrinters.length === 1 ? 'single' : ''}">${cardsHtml}</div>`;
+      const gGrid = this._getGlobalSettings();
+      const gridCols = gGrid.printerLayout === 'horizontal' ? 1 : (gGrid.printerColumns || 2);
+      const gridClass = gGrid.printerLayout === 'horizontal'
+        ? 'horiz'
+        : (activePrinters.length === 1 && gridCols <= 2 ? 'single' : '');
+      pane.innerHTML = `<div class="printers-grid ${gridClass}" style="--prn-cols:${gridCols};">${cardsHtml}</div>`;
 
       pane.querySelectorAll('[data-more-info]').forEach((el) => {
         el.addEventListener('click', (ev) => {
@@ -2598,6 +4743,13 @@
           .map(([val, lbl]) => `<option value="${val}" ${val === selectedAms ? 'selected' : ''}>${lbl}</option>`)
           .join('');
       };
+      const printerSensorOpts = (prefix, domains, autoCandidates, curVal) => {
+        const allKeys = Object.keys(s).filter((k) => domains.some((d) => k.startsWith(`${d}.${prefix}_`))).sort();
+        const autoMatch = autoCandidates.map((c) => allKeys.find((k) => k.endsWith(`_${c}`))).find(Boolean) || '';
+        const autoLbl = autoMatch ? `${this._t('prn_sns_auto')} (${autoMatch.replace(/^[^.]+\./, '')})` : this._t('prn_sns_auto');
+        return `<option value="" ${!curVal ? 'selected' : ''}>${escapeHtml(autoLbl)}</option>` +
+          allKeys.map((k) => `<option value="${escapeHtml(k)}" ${curVal === k ? 'selected' : ''}>${escapeHtml(k)}</option>`).join('');
+      };
       const printersSettingsHtml = configuredPrinters.length
         ? configuredPrinters
             .map(
@@ -2650,6 +4802,29 @@
                     <button type="button" class="prn-del-btn" data-del-prefix="${escapeHtml(p.prefix)}" data-del-name="${escapeHtml(p.name)}" style="height:28px;padding:0 10px;border-radius:8px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.1);color:#ef4444;font:inherit;font-size:12px;font-weight:700;cursor:pointer;">${this._t('del_btn')}</button>
                   </div>
                 </div>
+                <details style="margin-top:8px;">
+                  <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--secondary-text-color);">${escapeHtml(this._t('sec_prn_sensors'))} (${PRINTER_SENSOR_DEFS.length + ((p.detectedAmsUnits || [1]).length * (p.amsType === 'ams_ht' ? 1 : 4))})</summary>
+                  <div class="printer-cfg-fields" style="margin-top:8px;">
+                    ${PRINTER_SENSOR_DEFS.map((sd) => `
+                      <div class="printer-cfg-field">
+                        <span class="printer-cfg-lbl">${escapeHtml(this._t(sd.lbl))}</span>
+                        <select class="input-txt inp-prn-sns" data-skey="${sd.key}">${printerSensorOpts(p.prefix, sd.dom, sd.auto, p[sd.key])}</select>
+                      </div>
+                    `).join('')}
+                    ${(p.detectedAmsUnits || [1]).flatMap((u) => {
+                      const cnt = p.amsType === 'ams_ht' ? 1 : 4;
+                      return Array.from({ length: cnt }, (_, i) => i + 1).map((sl) => {
+                        const tKey = `${u}_${sl}`;
+                        const curT = p.amsTrayEntities?.[tKey] || '';
+                        return `
+                          <div class="printer-cfg-field">
+                            <span class="printer-cfg-lbl">AMS ${u} · Slot ${sl}</span>
+                            <select class="input-txt inp-prn-ams-tray" data-tkey="${tKey}">${printerSensorOpts(p.prefix, ['sensor'], [`ams_${u}_tray_${sl}`], curT)}</select>
+                          </div>`;
+                      });
+                    }).join('')}
+                  </div>
+                </details>
               </div>`
             )
             .join('')
@@ -3018,6 +5193,10 @@
                   <ha-icon icon="mdi:connection"></ha-icon>
                   <span>${this._t('nav_connection')}</span>
                 </button>
+                <button class="snav-btn" data-stab="appearance" type="button">
+                  <ha-icon icon="mdi:palette-outline"></ha-icon>
+                  <span>${this._t('nav_appearance')}</span>
+                </button>
                 <button class="snav-btn" data-stab="printers" type="button">
                   <ha-icon icon="mdi:printer-3d"></ha-icon>
                   <span>${this._t('tab_printers')}</span>
@@ -3083,6 +5262,14 @@
                           <option value="en" ${gSettings.language === 'en' ? 'selected' : ''}>English</option>
                           <option value="de" ${gSettings.language === 'de' ? 'selected' : ''}>Deutsch</option>
                           <option value="fr" ${gSettings.language === 'fr' ? 'selected' : ''}>Français</option>
+                          <option value="es" ${gSettings.language === 'es' ? 'selected' : ''}>Español</option>
+                          <option value="it" ${gSettings.language === 'it' ? 'selected' : ''}>Italiano</option>
+                          <option value="pl" ${gSettings.language === 'pl' ? 'selected' : ''}>Polski</option>
+                          <option value="pt" ${gSettings.language === 'pt' ? 'selected' : ''}>Português</option>
+                          <option value="cs" ${gSettings.language === 'cs' ? 'selected' : ''}>Čeština</option>
+                          <option value="zh" ${gSettings.language === 'zh' ? 'selected' : ''}>简体中文</option>
+                          <option value="sv" ${gSettings.language === 'sv' ? 'selected' : ''}>Svenska</option>
+                          <option value="tr" ${gSettings.language === 'tr' ? 'selected' : ''}>Türkçe</option>
                         </select>
                       </div>
                       <div class="row">
@@ -3094,6 +5281,61 @@
                         <input class="input-txt" id="inp-scale-host" type="text" value="${escapeHtml(gSettings.scaleHost)}" placeholder="${this._t('scale_host_ph')}" style="width:min(260px,100%);box-sizing:border-box;" />
                       </div>
                       <div class="row">
+                        <label for="inp-maint-kg">${this._t('maint_kg_lbl')}</label>
+                        <input class="input-num" id="inp-maint-kg" type="number" min="0" max="100" step="1" value="${gSettings.maintenanceKg}" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stab-pane" data-spane="appearance">
+                    <div class="section-title">${this._t('sec_presets')}</div>
+                    <div class="setting-card" style="display:flex;flex-direction:column;gap:8px;">
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="test-btn btn-app-preset" data-preset="desktop_compact"><ha-icon icon="mdi:monitor-dashboard" style="--mdc-icon-size:15px;vertical-align:middle;margin-right:4px;"></ha-icon>${this._t('preset_desktop_compact')}</button>
+                        <button type="button" class="test-btn btn-app-preset" data-preset="desktop_grid4"><ha-icon icon="mdi:view-grid-outline" style="--mdc-icon-size:15px;vertical-align:middle;margin-right:4px;"></ha-icon>${this._t('preset_desktop_grid4')}</button>
+                        <button type="button" class="test-btn btn-app-preset" data-preset="mobile"><ha-icon icon="mdi:cellphone" style="--mdc-icon-size:15px;vertical-align:middle;margin-right:4px;"></ha-icon>${this._t('preset_mobile')}</button>
+                      </div>
+                      <div id="preset-msg" style="font-size:11.5px;color:#0d7377;font-weight:600;min-height:14px;"></div>
+                    </div>
+                    <div class="section-title" style="margin-top:14px;">${this._t('sec_appearance')}</div>
+                    <div class="setting-card">
+                      <div class="row">
+                        <label for="inp-prn-layout">${this._t('printer_layout_lbl')}</label>
+                        <select class="input-txt" id="inp-prn-layout" style="width:min(260px,100%);box-sizing:border-box;">
+                          <option value="grid" ${gSettings.printerLayout === 'grid' ? 'selected' : ''}>${this._t('printer_layout_grid')}</option>
+                          <option value="horizontal" ${gSettings.printerLayout === 'horizontal' ? 'selected' : ''}>${this._t('printer_layout_horiz')}</option>
+                        </select>
+                      </div>
+                      <div class="row">
+                        <label for="inp-prn-cols">${this._t('printer_cols_lbl')}</label>
+                        <select class="input-txt" id="inp-prn-cols" style="width:min(260px,100%);box-sizing:border-box;">
+                          <option value="1" ${gSettings.printerColumns === 1 ? 'selected' : ''}>1</option>
+                          <option value="2" ${gSettings.printerColumns === 2 ? 'selected' : ''}>2</option>
+                          <option value="3" ${gSettings.printerColumns === 3 ? 'selected' : ''}>3</option>
+                          <option value="4" ${gSettings.printerColumns === 4 ? 'selected' : ''}>4</option>
+                        </select>
+                      </div>
+                      <div class="row">
+                        <label for="inp-prn-scale">${this._t('printer_scale_lbl')} (<span id="lbl-prn-scale-val">${gSettings.printerScale}%</span>)</label>
+                        <input id="inp-prn-scale" type="range" min="40" max="100" step="5" value="${gSettings.printerScale}" style="width:min(200px,100%);" />
+                      </div>
+                      <div class="row">
+                        <label for="inp-prn-photo-mode">${this._t('printer_photo_vis_lbl')}</label>
+                        <select class="input-txt" id="inp-prn-photo-mode" style="width:min(260px,100%);box-sizing:border-box;">
+                          <option value="all" ${gSettings.printerPhotoMode === 'all' ? 'selected' : ''}>${this._t('vis_all')}</option>
+                          <option value="desktop" ${gSettings.printerPhotoMode === 'desktop' ? 'selected' : ''}>${this._t('vis_desktop')}</option>
+                          <option value="mobile" ${gSettings.printerPhotoMode === 'mobile' ? 'selected' : ''}>${this._t('vis_mobile')}</option>
+                          <option value="none" ${gSettings.printerPhotoMode === 'none' ? 'selected' : ''}>${this._t('vis_none')}</option>
+                        </select>
+                      </div>
+                      <div class="row">
+                        <label for="inp-ams-cols">${this._t('ams_cols_lbl')}</label>
+                        <select class="input-txt" id="inp-ams-cols" style="width:min(260px,100%);box-sizing:border-box;">
+                          <option value="1" ${gSettings.amsColumns === 1 ? 'selected' : ''}>${this._t('ams_cols_1')}</option>
+                          <option value="2" ${gSettings.amsColumns === 2 ? 'selected' : ''}>${this._t('ams_cols_2')}</option>
+                          <option value="4" ${gSettings.amsColumns === 4 ? 'selected' : ''}>${this._t('ams_cols_4')}</option>
+                        </select>
+                      </div>
+                      <div class="row">
                         <label for="inp-default-tab">${this._t('default_tab_lbl')}</label>
                         <select class="input-txt" id="inp-default-tab" style="width:min(260px,100%);box-sizing:border-box;">
                           <option value="last" ${gSettings.defaultTab === 'last' ? 'selected' : ''}>${this._t('default_tab_last')}</option>
@@ -3102,6 +5344,7 @@
                           <option value="history" ${gSettings.defaultTab === 'history' ? 'selected' : ''}>${this._t('tab_history')}</option>
                           <option value="drying" ${gSettings.defaultTab === 'drying' ? 'selected' : ''}>${this._t('tab_drying')}</option>
                           <option value="viewer" ${gSettings.defaultTab === 'viewer' ? 'selected' : ''}>${this._t('tab_viewer')}</option>
+                          <option value="flows" ${gSettings.defaultTab === 'flows' ? 'selected' : ''}>${this._t('tab_flows')}</option>
                         </select>
                       </div>
                       <div class="row">
@@ -3112,10 +5355,23 @@
                         <label for="inp-hide-archived">${this._t('hide_archived_lbl')}</label>
                         <input id="inp-hide-archived" type="checkbox" ${gSettings.hideArchived ? 'checked' : ''} />
                       </div>
-                      <div class="row">
-                        <label for="inp-maint-kg">${this._t('maint_kg_lbl')}</label>
-                        <input class="input-num" id="inp-maint-kg" type="number" min="0" max="100" step="1" value="${gSettings.maintenanceKg}" />
-                      </div>
+                    </div>
+                    <div class="section-title" style="margin-top:14px;">${this._t('sec_tab_order')}</div>
+                    <div class="setting-card" id="tab-order-list">
+                      ${gSettings.tabOrder.map((tid) => {
+                        const vis = !gSettings.hiddenTabs.includes(tid);
+                        return `
+                          <div class="row tab-order-row" data-tid="${tid}">
+                            <span style="font-weight:600;flex:1;">${escapeHtml(this._t(`tab_${tid}`))}</span>
+                            <div style="display:flex;gap:4px;align-items:center;">
+                              <button type="button" class="test-btn btn-tab-up" style="padding:4px 9px;font-size:11px;" aria-label="Up">&#9650;</button>
+                              <button type="button" class="test-btn btn-tab-down" style="padding:4px 9px;font-size:11px;" aria-label="Down">&#9660;</button>
+                              <button type="button" class="test-btn btn-tab-eye" data-vis="${vis ? '1' : '0'}" style="padding:4px 8px;display:inline-flex;align-items:center;${vis ? '' : 'opacity:0.45;'}" aria-label="Toggle visibility">
+                                <ha-icon icon="${vis ? 'mdi:eye' : 'mdi:eye-off'}" style="--mdc-icon-size:16px;"></ha-icon>
+                              </button>
+                            </div>
+                          </div>`;
+                      }).join('')}
                     </div>
                   </div>
                   <div class="stab-pane" data-spane="notifications">
@@ -3148,6 +5404,10 @@
                       <div class="row">
                         <label for="inp-dry-done-on">${this._t('dry_done_on_lbl')}</label>
                         <input id="inp-dry-done-on" type="checkbox" ${gSettings.notifyDryDone ? 'checked' : ''} />
+                      </div>
+                      <div class="row">
+                        <label for="inp-flows-enabled">${this._t('flows_enabled_lbl')}</label>
+                        <input id="inp-flows-enabled" type="checkbox" ${gSettings.flowsEnabled ? 'checked' : ''} />
                       </div>
                       <div class="row">
                         <label for="inp-abrasive-on">${this._t('abrasive_on_lbl')}</label>
@@ -3646,19 +5906,41 @@
               amsType: row.querySelector('.inp-prn-ams-type')?.value || 'ams',
               amsUnits,
               lastMaintenanceG: lastMaintG,
+              amsTrayEntities: Object.fromEntries(
+                [...row.querySelectorAll('.inp-prn-ams-tray')].map((sel) => [sel.getAttribute('data-tkey'), sel.value || ''])
+              ),
+              ...Object.fromEntries(
+                [...row.querySelectorAll('.inp-prn-sns')].map((sel) => [sel.getAttribute('data-skey'), sel.value || ''])
+              ),
             });
+          });
+          const tabOrder = [];
+          const hiddenTabs = [];
+          shadow.querySelectorAll('#tab-order-list .tab-order-row').forEach((row) => {
+            const tid = row.getAttribute('data-tid');
+            if (!tid) return;
+            tabOrder.push(tid);
+            if (row.querySelector('.btn-tab-eye')?.getAttribute('data-vis') === '0') hiddenTabs.push(tid);
           });
           const settingsObj = {
             language: shadow.getElementById('inp-lang')?.value || 'auto',
             spoolmanUrl: shadow.getElementById('inp-spoolman-url')?.value?.trim() || gSettings.spoolmanUrl,
             scaleHost: shadow.getElementById('inp-scale-host')?.value?.trim() || '',
             defaultTab: shadow.getElementById('inp-default-tab')?.value || 'last',
+            amsColumns: Number(shadow.getElementById('inp-ams-cols')?.value || 1),
+            printerLayout: shadow.getElementById('inp-prn-layout')?.value || 'grid',
+            printerColumns: Number(shadow.getElementById('inp-prn-cols')?.value || 2),
+            printerScale: Number(shadow.getElementById('inp-prn-scale')?.value || 100),
+            printerPhotoMode: shadow.getElementById('inp-prn-photo-mode')?.value || 'all',
+            tabOrder,
+            hiddenTabs,
             showPhotoOverlays: shadow.getElementById('inp-photo-overlays')?.checked !== false,
             hideArchived: shadow.getElementById('inp-hide-archived')?.checked === true,
             maintenanceKg: Math.max(0, Number(shadow.getElementById('inp-maint-kg')?.value ?? 10)),
             notifyHmsError: shadow.getElementById('inp-hms-on')?.checked !== false,
             notifyPrintDone: shadow.getElementById('inp-done-on')?.checked === true,
             notifyDryDone: shadow.getElementById('inp-dry-done-on')?.checked === true,
+            flowsEnabled: shadow.getElementById('inp-flows-enabled')?.checked !== false,
             abrasiveCheck: shadow.getElementById('inp-abrasive-on')?.checked !== false,
             lowStockG: threshold,
             notifyLowStock: lowChecked,
@@ -3690,6 +5972,7 @@
           }
           this._lastPrintersSig = '';
           this._refreshTabLabels();
+          this._applyTabLayout();
           this._renderPrinters();
           this._renderHistory();
           this._renderDrySessions();
@@ -3737,23 +6020,131 @@
         }
       });
 
+      const scaleInp = shadow.getElementById('inp-prn-scale');
+      const scaleVal = shadow.getElementById('lbl-prn-scale-val');
+      if (scaleInp && scaleVal) {
+        scaleInp.addEventListener('input', () => { scaleVal.textContent = `${scaleInp.value}%`; });
+      }
+      shadow.querySelectorAll('.btn-app-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.getAttribute('data-preset');
+          const presets = {
+            desktop_compact: { layout: 'horizontal', cols: 2, scale: 70, photo: 'all', amsCols: 2 },
+            desktop_grid4: { layout: 'grid', cols: 4, scale: 80, photo: 'all', amsCols: 1 },
+            mobile: { layout: 'grid', cols: 1, scale: 75, photo: 'desktop', amsCols: 1 },
+          };
+          const cfg = presets[p];
+          if (!cfg) return;
+          const setVal = (id, v) => { const el = shadow.getElementById(id); if (el) el.value = String(v); };
+          setVal('inp-prn-layout', cfg.layout);
+          setVal('inp-prn-cols', cfg.cols);
+          setVal('inp-prn-scale', cfg.scale);
+          if (scaleVal) scaleVal.textContent = `${cfg.scale}%`;
+          setVal('inp-prn-photo-mode', cfg.photo);
+          setVal('inp-ams-cols', cfg.amsCols);
+          const pm = shadow.getElementById('preset-msg');
+          if (pm) pm.textContent = this._t('preset_applied');
+        });
+      });
+
+      const tabList = shadow.getElementById('tab-order-list');
+      if (tabList) {
+        const updateArrowState = () => {
+          const rows = [...tabList.querySelectorAll('.tab-order-row')];
+          rows.forEach((r, idx) => {
+            const up = r.querySelector('.btn-tab-up');
+            const dn = r.querySelector('.btn-tab-down');
+            if (up) { up.disabled = idx === 0; up.style.opacity = idx === 0 ? '0.35' : '1'; }
+            if (dn) { dn.disabled = idx === rows.length - 1; dn.style.opacity = idx === rows.length - 1 ? '0.35' : '1'; }
+          });
+        };
+        updateArrowState();
+        tabList.querySelectorAll('.btn-tab-up').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const row = btn.closest('.tab-order-row');
+            if (row?.previousElementSibling) {
+              tabList.insertBefore(row, row.previousElementSibling);
+              updateArrowState();
+            }
+          });
+        });
+        tabList.querySelectorAll('.btn-tab-down').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const row = btn.closest('.tab-order-row');
+            if (row?.nextElementSibling) {
+              tabList.insertBefore(row.nextElementSibling, row);
+              updateArrowState();
+            }
+          });
+        });
+        tabList.querySelectorAll('.btn-tab-eye').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const isVis = btn.getAttribute('data-vis') !== '0';
+            if (isVis) {
+              const visCount = tabList.querySelectorAll('.btn-tab-eye[data-vis="1"]').length;
+              if (visCount <= 1) {
+                const msgEl = shadow.getElementById('save-msg');
+                if (msgEl) {
+                  msgEl.style.color = '#ef4444';
+                  msgEl.textContent = this._t('tab_min_one');
+                  setTimeout(() => { if (msgEl) msgEl.textContent = ''; }, 2500);
+                }
+                return;
+              }
+            }
+            const next = !isVis;
+            btn.setAttribute('data-vis', next ? '1' : '0');
+            btn.style.opacity = next ? '1' : '0.45';
+            const ico = btn.querySelector('ha-icon');
+            if (ico) ico.setAttribute('icon', next ? 'mdi:eye' : 'mdi:eye-off');
+          });
+        });
+      }
+
       this._refreshSettingsMqttFeed();
       document.body.appendChild(host);
     }
 
+    _applyTabLayout() {
+      const sr = this.shadowRoot;
+      const bar = sr?.querySelector('.tab-bar');
+      const statusGrp = sr?.querySelector('.status-group');
+      if (!bar || !statusGrp) return;
+      const g = this._getGlobalSettings();
+      const hidden = new Set(g.hiddenTabs || []);
+      for (const tid of g.tabOrder) {
+        const btn = bar.querySelector(`.tab-btn[data-tab="${tid}"]`);
+        if (!btn) continue;
+        bar.insertBefore(btn, statusGrp);
+        btn.style.display = hidden.has(tid) ? 'none' : '';
+      }
+      if (hidden.has(this._activeTab)) {
+        const firstVis = g.tabOrder.find((t) => !hidden.has(t)) || 'printers';
+        this._switchTab(firstVis);
+      }
+    }
+
     _switchTab(tab) {
-      const valid = ['printers', 'filaments', 'history', 'drying', 'viewer'].includes(tab) ? tab : 'printers';
+      const g = this._getGlobalSettings();
+      const hidden = new Set(g.hiddenTabs || []);
+      const validTabs = ['printers', 'filaments', 'history', 'drying', 'viewer', 'flows'];
+      let valid = validTabs.includes(tab) ? tab : 'printers';
+      if (hidden.has(valid)) {
+        valid = g.tabOrder.find((t) => !hidden.has(t)) || 'printers';
+      }
       this._activeTab = valid;
       sessionStorage.setItem(STORAGE_KEY, valid);
       const sr = this.shadowRoot;
       sr.querySelectorAll('.tab-btn').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-tab') === valid);
       });
-      ['printers', 'filaments', 'history', 'drying', 'viewer'].forEach((p) => {
+      validTabs.forEach((p) => {
         sr.getElementById(`pane-${p}`)?.classList.toggle('active', p === valid);
       });
       const viewerEl = sr.getElementById('stl-viewer-el');
       if (viewerEl && this._hass) viewerEl.hass = this._hass;
+      const flowEl = sr.getElementById('flow-builder-el');
+      if (flowEl && this._hass) flowEl.hass = this._hass;
     }
 
     _renderDrySessions() {
@@ -3848,7 +6239,7 @@
         if (!activeList.length) {
           activeWrap.innerHTML = `
             <div class="dry-empty-banner">
-              <ha-icon icon="mdi:hair-dryer" style="--mdc-icon-size:18px;opacity:0.7;"></ha-icon>
+              <ha-icon icon="mdi:air-humidifier" style="--mdc-icon-size:18px;opacity:0.7;"></ha-icon>
               <span>${this._t('no_active_drying')}</span>
             </div>`;
         } else {
@@ -4303,5 +6694,101 @@
 
   if (!customElements.get('spoolman-tabs-card')) {
     customElements.define('spoolman-tabs-card', SpoolmanTabsCard);
+  }
+
+  class SpoolmanTabsCardEditor extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' });
+      this._config = {};
+      this._hass = null;
+      this._built = false;
+    }
+
+    setConfig(config) {
+      this._config = { ...(config || {}) };
+      if (!this._built) this._build();
+      this._sync();
+    }
+
+    set hass(hass) {
+      this._hass = hass;
+      if (this._built) this._syncLabels();
+    }
+
+    _t(k) {
+      const states = this._hass?.states || {};
+      const pref =
+        states['sensor.bambuspool_printers_config']?.attributes?.settings?.language ||
+        states['sensor.spoolmanscale_printers_config']?.attributes?.settings?.language ||
+        'auto';
+      const lang = pref !== 'auto' ? pref : String(this._hass?.language || navigator.language || 'en').slice(0, 2).toLowerCase();
+      return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+    }
+
+    _build() {
+      this._built = true;
+      this.shadowRoot.innerHTML = `
+        <style>
+          .ed { display: flex; flex-direction: column; gap: 12px; padding: 6px 0; font-family: var(--ha-font-family, system-ui, sans-serif); }
+          .row { display: flex; flex-direction: column; gap: 4px; }
+          label { font-size: 12px; font-weight: 600; color: var(--secondary-text-color, #64748b); }
+          select { width: 100%; box-sizing: border-box; height: 38px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35); padding: 0 10px; background: var(--card-background-color, #fff); color: var(--primary-text-color, #0f172a); font: inherit; }
+          .note { font-size: 12px; color: var(--secondary-text-color, #64748b); line-height: 1.4; }
+        </style>
+        <div class="ed">
+          <div class="row">
+            <label for="ed-tab" id="lbl-tab"></label>
+            <select id="ed-tab">
+              <option value="last" id="opt-last"></option>
+              <option value="printers" id="opt-printers"></option>
+              <option value="filaments" id="opt-filaments"></option>
+              <option value="history" id="opt-history"></option>
+              <option value="drying" id="opt-drying"></option>
+              <option value="viewer" id="opt-viewer"></option>
+              <option value="flows" id="opt-flows"></option>
+            </select>
+          </div>
+          <div class="note" id="lbl-note"></div>
+        </div>`;
+      this.shadowRoot.getElementById('ed-tab').onchange = (e) => {
+        this._config = { ...this._config, default_tab: e.target.value };
+        this.dispatchEvent(new CustomEvent('config-changed', { detail: { config: this._config }, bubbles: true, composed: true }));
+      };
+      this._syncLabels();
+    }
+
+    _syncLabels() {
+      const sr = this.shadowRoot;
+      const set = (id, k) => { const el = sr.getElementById(id); if (el) el.textContent = this._t(k); };
+      set('lbl-tab', 'default_tab_lbl');
+      set('opt-last', 'default_tab_last');
+      set('opt-printers', 'tab_printers');
+      set('opt-filaments', 'tab_filaments');
+      set('opt-history', 'tab_history');
+      set('opt-drying', 'tab_drying');
+      set('opt-viewer', 'tab_viewer');
+      set('opt-flows', 'tab_flows');
+      set('lbl-note', 'settings_sub');
+    }
+
+    _sync() {
+      const sel = this.shadowRoot?.getElementById('ed-tab');
+      if (sel) sel.value = this._config.default_tab || 'last';
+    }
+  }
+
+  if (!customElements.get('spoolman-tabs-card-editor')) {
+    customElements.define('spoolman-tabs-card-editor', SpoolmanTabsCardEditor);
+  }
+
+  window.customCards = window.customCards || [];
+  if (!window.customCards.some((c) => c.type === 'spoolman-tabs-card')) {
+    window.customCards.push({
+      type: 'spoolman-tabs-card',
+      name: 'BambuSpool Hub (Tabs)',
+      description: 'Complete BambuSpool hub with Printers, Filaments, History, Drying & 3D Viewer',
+      preview: true,
+    });
   }
 })();

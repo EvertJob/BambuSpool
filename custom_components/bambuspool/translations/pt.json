@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configuração do BambuSpool",
+        "description": "Conecte seu servidor Spoolman, impressoras Bambu Lab e balança ESP32 opcional.",
+        "data": {
+          "spoolman_url": "URL do servidor Spoolman",
+          "printers": "Impressoras Bambu Lab",
+          "show_sidebar": "Adicionar BambuSpool à barra lateral do Home Assistant",
+          "sidebar_title": "Título da barra lateral",
+          "sidebar_icon": "Ícone da barra lateral",
+          "low_stock_g": "Limite de estoque baixo (gramas)",
+          "deduct_on_fail": "Deduzir filamento proporcionalmente em impressões falhadas",
+          "mqtt_prefix": "Tópico base MQTT (balança ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível conectar à API do Spoolman. Verifique o URL e a porta (padrão 7912).",
+      "invalid_url": "Insira um URL válido http:// ou https://."
+    },
+    "abort": {
+      "single_instance_allowed": "O BambuSpool já está configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do BambuSpool",
+        "description": "Atualize a conexão com o Spoolman, impressoras ativas, barra lateral e limites.",
+        "data": {
+          "spoolman_url": "URL do servidor Spoolman",
+          "printers": "Impressoras Bambu Lab",
+          "show_sidebar": "Mostrar BambuSpool na barra lateral do Home Assistant",
+          "sidebar_title": "Título da barra lateral",
+          "sidebar_icon": "Ícone da barra lateral",
+          "low_stock_g": "Limite de estoque baixo (gramas)",
+          "deduct_on_fail": "Deduzir filamento proporcionalmente em impressões falhadas",
+          "mqtt_prefix": "Tópico base MQTT (balança ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível conectar à API do Spoolman. Verifique o URL e a porta (padrão 7912).",
+      "invalid_url": "Insira um URL válido http:// ou https://."
+    }
+  }
+}

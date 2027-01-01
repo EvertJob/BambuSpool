@@ -28,6 +28,7 @@ from .const import (
     VERSION,
 )
 from .manager import BambuSpoolManager
+from .flow_engine import BambuFlowEngine
 
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -35,6 +36,7 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 FRONTEND_MODULES = (
     "drying-chart.js",
     "stl-viewer.js",
+    "bambu-flow-builder.js",
     "spool-detail-popup.js",
     "spoolman-library-card.js",
     "spoolman-tabs-card.js",
@@ -115,6 +117,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await manager.async_start()
     hass.data[DOMAIN][entry.entry_id] = manager
 
+    if "flow_engine" not in hass.data[DOMAIN]:
+        flow_engine = BambuFlowEngine(hass)
+        await flow_engine.async_start()
+        hass.data[DOMAIN]["flow_engine"] = flow_engine
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     if not hass.services.has_service(DOMAIN, "archive_spool"):
@@ -137,6 +144,44 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             ),
         )
 
+    if not hass.services.has_service(DOMAIN, "save_flows"):
+        async def _handle_save_flows(call: ServiceCall) -> None:
+            fe: BambuFlowEngine | None = hass.data.get(DOMAIN, {}).get("flow_engine")
+            if fe:
+                await fe.async_save_flows(list(call.data.get("nodes") or []), list(call.data.get("edges") or []))
+
+        hass.services.async_register(
+            DOMAIN,
+            "save_flows",
+            _handle_save_flows,
+            schema=vol.Schema(
+                {
+                    vol.Required("nodes"): list,
+                    vol.Required("edges"): list,
+                }
+            ),
+        )
+
+    if not hass.services.has_service(DOMAIN, "simulate_flow"):
+        async def _handle_simulate_flow(call: ServiceCall) -> None:
+            fe: BambuFlowEngine | None = hass.data.get(DOMAIN, {}).get("flow_engine")
+            if fe:
+                await fe.async_simulate(dict(call.data))
+
+        hass.services.async_register(
+            DOMAIN,
+            "simulate_flow",
+            _handle_simulate_flow,
+            schema=vol.Schema(
+                {
+                    vol.Required("entity_id"): cv.string,
+                    vol.Required("state"): cv.string,
+                    vol.Optional("old_state", default=""): cv.string,
+                    vol.Optional("attributes", default=dict): dict,
+                }
+            ),
+        )
+
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     return True
 
@@ -153,6 +198,10 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         manager: BambuSpoolManager | None = hass.data[DOMAIN].pop(entry.entry_id, None)
         if manager:
             await manager.async_stop()
+        if not any(isinstance(v, BambuSpoolManager) for v in hass.data.get(DOMAIN, {}).values()):
+            fe: BambuFlowEngine | None = hass.data[DOMAIN].pop("flow_engine", None)
+            if fe:
+                await fe.async_stop()
         if PANEL_URL_PATH in hass.data.get("frontend_panels", {}):
             frontend.async_remove_panel(hass, PANEL_URL_PATH)
     return unload_ok

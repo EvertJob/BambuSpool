@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nastavení BambuSpool",
+        "description": "Připojte svůj server Spoolman, tiskárny Bambu Lab a volitelnou váhu ESP32.",
+        "data": {
+          "spoolman_url": "URL serveru Spoolman",
+          "printers": "Tiskárny Bambu Lab",
+          "show_sidebar": "Přidat BambuSpool do postranního panelu Home Assistant",
+          "sidebar_title": "Název v postranním panelu",
+          "sidebar_icon": "Ikona v postranním panelu",
+          "low_stock_g": "Limit nízké zásoby (gramy)",
+          "deduct_on_fail": "Odečíst filament poměrně při neúspěšném tisku",
+          "mqtt_prefix": "Základní téma MQTT (váha ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nelze se připojit k API Spoolman. Zkontrolujte URL a port (výchozí 7912).",
+      "invalid_url": "Zadejte prosím platnou adresu URL http:// nebo https://."
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool je již nakonfigurován."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti BambuSpool",
+        "description": "Aktualizujte připojení ke Spoolman, aktivní tiskárny, postranní panel a limity.",
+        "data": {
+          "spoolman_url": "URL serveru Spoolman",
+          "printers": "Tiskárny Bambu Lab",
+          "show_sidebar": "Zobrazit BambuSpool v postranním panelu Home Assistant",
+          "sidebar_title": "Název v postranním panelu",
+          "sidebar_icon": "Ikona v postranním panelu",
+          "low_stock_g": "Limit nízké zásoby (gramy)",
+          "deduct_on_fail": "Odečíst filament poměrně při neúspěšném tisku",
+          "mqtt_prefix": "Základní téma MQTT (váha ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nelze se připojit k API Spoolman. Zkontrolujte URL a port (výchozí 7912).",
+      "invalid_url": "Zadejte prosím platnou adresu URL http:// nebo https://."
+    }
+  }
+}

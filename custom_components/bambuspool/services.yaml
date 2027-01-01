@@ -18,3 +18,49 @@ archive_spool:
       default: true
       selector:
         boolean:
+
+save_flows:
+  name: Save visual flows
+  description: Persists and activates the BambuSpool visual flow builder nodes and edges.
+  fields:
+    nodes:
+      name: Nodes
+      description: List of flow node objects.
+      required: true
+      selector:
+        object:
+    edges:
+      name: Edges
+      description: List of flow edge objects.
+      required: true
+      selector:
+        object:
+
+simulate_flow:
+  name: Simulate Bambu Lab flow event
+  description: Injects a simulated Bambu Lab state_changed event into the flow engine for testing.
+  fields:
+    entity_id:
+      name: Entity ID
+      description: Simulated Home Assistant entity ID.
+      required: true
+      selector:
+        text:
+    state:
+      name: New state
+      description: Simulated new state value.
+      required: true
+      selector:
+        text:
+    old_state:
+      name: Old state
+      description: Simulated previous state value.
+      required: false
+      selector:
+        text:
+    attributes:
+      name: Attributes
+      description: Additional state attributes.
+      required: false
+      selector:
+        object:

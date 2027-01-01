@@ -29,6 +29,8 @@
       open_tip: 'Open spoel in Spoolman',
       of: 'van',
       spools: 'spoelen',
+      ed_title: 'Kaarttitel (optioneel)',
+      ed_hide_arch: 'Gearchiveerde spoelen verbergen',
     },
     en: {
       title: 'Spoolman Library',
@@ -59,6 +61,8 @@
       open_tip: 'Open spool in Spoolman',
       of: 'of',
       spools: 'spools',
+      ed_title: 'Card title (optional)',
+      ed_hide_arch: 'Hide archived spools',
     },
     de: {
       title: 'Spoolman Bibliothek',
@@ -89,6 +93,8 @@
       open_tip: 'Spule in Spoolman öffnen',
       of: 'von',
       spools: 'Spulen',
+      ed_title: 'Kartentitel (optional)',
+      ed_hide_arch: 'Archivierte Spulen ausblenden',
     },
     fr: {
       title: 'Bibliothèque Spoolman',
@@ -119,6 +125,264 @@
       open_tip: 'Ouvrir dans Spoolman',
       of: 'sur',
       spools: 'bobines',
+      ed_title: 'Titre de la carte (optionnel)',
+      ed_hide_arch: 'Masquer les bobines archivées',
+    },
+    es: {
+      title: 'Biblioteca Spoolman',
+      loading: 'Cargando...',
+      refresh_tip: 'Actualizar Spoolman (obtiene cambios, temperaturas y bobinas nuevas)',
+      search_ph: 'Buscar #ID, marca, filamento, material o etiqueta...',
+      all_mat: 'Todos los materiales',
+      st_all: 'Todas las bobinas',
+      st_ams: 'Cargadas en AMS',
+      st_nonempty: 'En stock (> 0 g)',
+      st_low: 'Stock bajo (< 100 g)',
+      st_empty: 'Vacío (0 g)',
+      st_nonfc: 'Sin etiqueta NFC',
+      st_arch: 'Archivadas',
+      sort_id_asc: 'ID (ascendente)',
+      sort_id_desc: 'ID (descendente)',
+      sort_w_asc: 'Restante (menor → mayor)',
+      sort_w_desc: 'Restante (mayor → menor)',
+      sort_name: 'Marca / Filamento (A → Z)',
+      th_color: 'Color',
+      th_vendor: 'Marca',
+      th_mat: 'Material',
+      th_rem: 'Restante',
+      unknown: 'Desconocido',
+      spool: 'Bobina',
+      archive_badge: 'Archivo',
+      empty_msg: 'No hay bobinas que coincidan con la búsqueda o filtros.',
+      open_tip: 'Abrir bobina en Spoolman',
+      of: 'de',
+      spools: 'bobinas',
+      ed_title: 'Título de la tarjeta (opcional)',
+      ed_hide_arch: 'Ocultar bobinas archivadas',
+    },
+    it: {
+      title: 'Libreria Spoolman',
+      loading: 'Caricamento...',
+      refresh_tip: 'Aggiorna Spoolman (recupera modifiche, temperature e nuove bobine)',
+      search_ph: 'Cerca #ID, marca, filamento, materiale o tag...',
+      all_mat: 'Tutti i materiali',
+      st_all: 'Tutte le bobine',
+      st_ams: 'Caricate in AMS',
+      st_nonempty: 'Disponibili (> 0 g)',
+      st_low: 'Scorta bassa (< 100 g)',
+      st_empty: 'Vuote (0 g)',
+      st_nonfc: 'Senza tag NFC',
+      st_arch: 'Archiviate',
+      sort_id_asc: 'ID (crescente)',
+      sort_id_desc: 'ID (decrescente)',
+      sort_w_asc: 'Residuo (basso → alto)',
+      sort_w_desc: 'Residuo (alto → basso)',
+      sort_name: 'Marca / Filamento (A → Z)',
+      th_color: 'Colore',
+      th_vendor: 'Marca',
+      th_mat: 'Materiale',
+      th_rem: 'Residuo',
+      unknown: 'Sconosciuto',
+      spool: 'Bobina',
+      archive_badge: 'Archivio',
+      empty_msg: 'Nessuna bobina corrisponde ai filtri attuali.',
+      open_tip: 'Apri bobina in Spoolman',
+      of: 'di',
+      spools: 'bobine',
+      ed_title: 'Titolo scheda (opzionale)',
+      ed_hide_arch: 'Nascondi bobine archiviate',
+    },
+    pl: {
+      title: 'Biblioteka Spoolman',
+      loading: 'Ładowanie...',
+      refresh_tip: 'Odśwież Spoolman (pobiera zmiany, temperatury i nowe szpule)',
+      search_ph: 'Szukaj #ID, marki, filamentu, materiału lub tagu...',
+      all_mat: 'Wszystkie materiały',
+      st_all: 'Wszystkie szpule',
+      st_ams: 'Załadowane w AMS',
+      st_nonempty: 'Na stanie (> 0 g)',
+      st_low: 'Niski stan (< 100 g)',
+      st_empty: 'Puste (0 g)',
+      st_nonfc: 'Bez tagu NFC',
+      st_arch: 'Zarchiwizowane',
+      sort_id_asc: 'ID (rosnąco)',
+      sort_id_desc: 'ID (malejąco)',
+      sort_w_asc: 'Pozostało (rosnąco)',
+      sort_w_desc: 'Pozostało (malejąco)',
+      sort_name: 'Marka / Filament (A → Z)',
+      th_color: 'Kolor',
+      th_vendor: 'Marka',
+      th_mat: 'Materiał',
+      th_rem: 'Pozostało',
+      unknown: 'Nieznany',
+      spool: 'Szpula',
+      archive_badge: 'Archiwum',
+      empty_msg: 'Brak szpul pasujących do wybranych filtrów.',
+      open_tip: 'Otwórz szpulę w Spoolman',
+      of: 'z',
+      spools: 'szpul',
+      ed_title: 'Tytuł karty (opcjonalnie)',
+      ed_hide_arch: 'Ukryj zarchiwizowane szpule',
+    },
+    pt: {
+      title: 'Biblioteca Spoolman',
+      loading: 'Carregando...',
+      refresh_tip: 'Atualizar Spoolman (busca alterações, temperaturas e novas bobinas)',
+      search_ph: 'Buscar #ID, marca, filamento, material ou tag...',
+      all_mat: 'Todos os materiais',
+      st_all: 'Todas as bobinas',
+      st_ams: 'Carregadas no AMS',
+      st_nonempty: 'Em estoque (> 0 g)',
+      st_low: 'Estoque baixo (< 100 g)',
+      st_empty: 'Vazia (0 g)',
+      st_nonfc: 'Sem tag NFC',
+      st_arch: 'Arquivadas',
+      sort_id_asc: 'ID (crescente)',
+      sort_id_desc: 'ID (decrescente)',
+      sort_w_asc: 'Restante (menor → maior)',
+      sort_w_desc: 'Restante (maior → menor)',
+      sort_name: 'Marca / Filamento (A → Z)',
+      th_color: 'Cor',
+      th_vendor: 'Marca',
+      th_mat: 'Material',
+      th_rem: 'Restante',
+      unknown: 'Desconhecido',
+      spool: 'Bobina',
+      archive_badge: 'Arquivo',
+      empty_msg: 'Nenhuma bobina corresponde aos filtros atuais.',
+      open_tip: 'Abrir bobina no Spoolman',
+      of: 'de',
+      spools: 'bobinas',
+      ed_title: 'Título do cartão (opcional)',
+      ed_hide_arch: 'Ocultar bobinas arquivadas',
+    },
+    cs: {
+      title: 'Knihovna Spoolman',
+      loading: 'Načítání...',
+      refresh_tip: 'Obnovit Spoolman (načte změny, teploty a nové cívky)',
+      search_ph: 'Hledat #ID, značku, filament, materiál nebo štítek...',
+      all_mat: 'Všechny materiály',
+      st_all: 'Všechny cívky',
+      st_ams: 'Vloženo v AMS',
+      st_nonempty: 'Skladem (> 0 g)',
+      st_low: 'Málo zásob (< 100 g)',
+      st_empty: 'Prázdné (0 g)',
+      st_nonfc: 'Bez NFC štítku',
+      st_arch: 'Archivováno',
+      sort_id_asc: 'ID (vzestupně)',
+      sort_id_desc: 'ID (sestupně)',
+      sort_w_asc: 'Zbývá (nejméně → nejvíce)',
+      sort_w_desc: 'Zbývá (nejvíce → nejméně)',
+      sort_name: 'Značka / Filament (A → Z)',
+      th_color: 'Barva',
+      th_vendor: 'Značka',
+      th_mat: 'Materiál',
+      th_rem: 'Zbývá',
+      unknown: 'Neznámý',
+      spool: 'Cívka',
+      archive_badge: 'Archiv',
+      empty_msg: 'Aktuálnímu hledání nebo filtru neodpovídají žádné cívky.',
+      open_tip: 'Otevřít cívku ve Spoolman',
+      of: 'z',
+      spools: 'cívek',
+      ed_title: 'Název karty (volitelné)',
+      ed_hide_arch: 'Skrýt archivované cívky',
+    },
+    zh: {
+      title: 'Spoolman 耗材库',
+      loading: '加载中...',
+      refresh_tip: '刷新 Spoolman（获取变更、温度和新料盘）',
+      search_ph: '搜索 #ID、品牌、耗材、材料或标签...',
+      all_mat: '所有材料',
+      st_all: '全部料盘',
+      st_ams: '已装入 AMS',
+      st_nonempty: '有库存 (> 0 g)',
+      st_low: '低余量 (< 100 g)',
+      st_empty: '已空 (0 g)',
+      st_nonfc: '无 NFC 标签',
+      st_arch: '已归档',
+      sort_id_asc: 'ID（升序）',
+      sort_id_desc: 'ID（降序）',
+      sort_w_asc: '剩余量（低 → 高）',
+      sort_w_desc: '剩余量（高 → 低）',
+      sort_name: '品牌 / 耗材 (A → Z)',
+      th_color: '颜色',
+      th_vendor: '品牌',
+      th_mat: '材料',
+      th_rem: '剩余',
+      unknown: '未知',
+      spool: '料盘',
+      archive_badge: '已归档',
+      empty_msg: '没有符合当前搜索或筛选条件的料盘。',
+      open_tip: '在 Spoolman 中打开料盘',
+      of: '/',
+      spools: '个料盘',
+      ed_title: '卡片标题（可选）',
+      ed_hide_arch: '隐藏已归档料盘',
+    },
+    sv: {
+      title: 'Spoolman-bibliotek',
+      loading: 'Läser in...',
+      refresh_tip: 'Uppdatera Spoolman (hämtar ändringar, temperaturer och nya spolar)',
+      search_ph: 'Sök #ID, märke, filament, material eller tagg...',
+      all_mat: 'Alla material',
+      st_all: 'Alla spolar',
+      st_ams: 'Laddad i AMS',
+      st_nonempty: 'I lager (> 0 g)',
+      st_low: 'Lågt lager (< 100 g)',
+      st_empty: 'Tom (0 g)',
+      st_nonfc: 'Utan NFC-tagg',
+      st_arch: 'Arkiverade',
+      sort_id_asc: 'ID (stigande)',
+      sort_id_desc: 'ID (fallande)',
+      sort_w_asc: 'Återstående (låg → hög)',
+      sort_w_desc: 'Återstående (hög → låg)',
+      sort_name: 'Märke / Filament (A → Z)',
+      th_color: 'Färg',
+      th_vendor: 'Märke',
+      th_mat: 'Material',
+      th_rem: 'Kvar',
+      unknown: 'Okänd',
+      spool: 'Spole',
+      archive_badge: 'Arkiv',
+      empty_msg: 'Inga spolar matchar nuvarande sökning eller filter.',
+      open_tip: 'Öppna spole i Spoolman',
+      of: 'av',
+      spools: 'spolar',
+      ed_title: 'Korttitel (valfri)',
+      ed_hide_arch: 'Dölj arkiverade spolar',
+    },
+    tr: {
+      title: 'Spoolman Kütüphanesi',
+      loading: 'Yükleniyor...',
+      refresh_tip: 'Spoolman’ı yenile (değişiklikleri, sıcaklıkları ve yeni makaraları alır)',
+      search_ph: '#ID, marka, filament, malzeme veya etiket ara...',
+      all_mat: 'Tüm malzemeler',
+      st_all: 'Tüm makaralar',
+      st_ams: 'AMS’de yüklü',
+      st_nonempty: 'Stokta (> 0 g)',
+      st_low: 'Düşük stok (< 100 g)',
+      st_empty: 'Boş (0 g)',
+      st_nonfc: 'NFC etiketi yok',
+      st_arch: 'Arşivlendi',
+      sort_id_asc: 'ID (artan)',
+      sort_id_desc: 'ID (azalan)',
+      sort_w_asc: 'Kalan (az → çok)',
+      sort_w_desc: 'Kalan (çok → az)',
+      sort_name: 'Marka / Filament (A → Z)',
+      th_color: 'Renk',
+      th_vendor: 'Marka',
+      th_mat: 'Malzeme',
+      th_rem: 'Kalan',
+      unknown: 'Bilinmiyor',
+      spool: 'Makara',
+      archive_badge: 'Arşiv',
+      empty_msg: 'Mevcut arama veya filtrelere uyan makara bulunamadı.',
+      open_tip: 'Makarayı Spoolman’da aç',
+      of: '/',
+      spools: 'makara',
+      ed_title: 'Kart başlığı (isteğe bağlı)',
+      ed_hide_arch: 'Arşivlenmiş makaraları gizle',
     },
   };
 
@@ -200,6 +464,29 @@
 
     setConfig(config) {
       this._config = config || {};
+      this._lastSig = '';
+      if (this._renderedOnce) {
+        const titleEl = this.shadowRoot?.querySelector('.title');
+        if (titleEl) titleEl.textContent = this._config.title || this._t('title');
+        this._updateTable();
+      }
+    }
+
+    static getConfigElement() {
+      return document.createElement('spoolman-library-card-editor');
+    }
+
+    static getStubConfig() {
+      return { title: '', hide_archived: false };
+    }
+
+    getGridOptions() {
+      return {
+        columns: 'full',
+        min_columns: 6,
+        rows: 6,
+        min_rows: 4,
+      };
     }
 
     getCardSize() {
@@ -235,6 +522,7 @@
     }
 
     _isHideArchived() {
+      if (typeof this._config?.hide_archived === 'boolean') return this._config.hide_archived;
       const states = this._hass?.states || {};
       const val =
         states['sensor.bambuspool_printers_config']?.attributes?.settings?.hideArchived ??
@@ -846,5 +1134,101 @@
 
   if (!customElements.get('spoolman-library-card')) {
     customElements.define('spoolman-library-card', SpoolmanLibraryCard);
+  }
+
+  class SpoolmanLibraryCardEditor extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' });
+      this._config = {};
+      this._hass = null;
+      this._built = false;
+    }
+
+    setConfig(config) {
+      this._config = { ...(config || {}) };
+      if (!this._built) this._build();
+      this._sync();
+    }
+
+    set hass(hass) {
+      this._hass = hass;
+      if (this._built) this._syncLabels();
+    }
+
+    _t(k) {
+      const states = this._hass?.states || {};
+      const pref =
+        states['sensor.bambuspool_printers_config']?.attributes?.settings?.language ||
+        states['sensor.spoolmanscale_printers_config']?.attributes?.settings?.language ||
+        'auto';
+      const lang = pref !== 'auto' ? pref : String(this._hass?.language || navigator.language || 'en').slice(0, 2).toLowerCase();
+      return (LIB_I18N[lang] && LIB_I18N[lang][k]) || LIB_I18N.en[k] || k;
+    }
+
+    _build() {
+      this._built = true;
+      this.shadowRoot.innerHTML = `
+        <style>
+          .ed { display: flex; flex-direction: column; gap: 12px; padding: 6px 0; font-family: var(--ha-font-family, system-ui, sans-serif); }
+          .row { display: flex; flex-direction: column; gap: 4px; }
+          .chk { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; }
+          label { font-size: 12px; font-weight: 600; color: var(--secondary-text-color, #64748b); }
+          input[type="text"] { width: 100%; box-sizing: border-box; height: 38px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35); padding: 0 10px; background: var(--card-background-color, #fff); color: var(--primary-text-color, #0f172a); font: inherit; }
+        </style>
+        <div class="ed">
+          <div class="row">
+            <label for="ed-title" id="lbl-title"></label>
+            <input id="ed-title" type="text" />
+          </div>
+          <div class="chk">
+            <label for="ed-arch" id="lbl-arch"></label>
+            <input id="ed-arch" type="checkbox" />
+          </div>
+        </div>`;
+      const emit = () => {
+        this.dispatchEvent(new CustomEvent('config-changed', { detail: { config: this._config }, bubbles: true, composed: true }));
+      };
+      this.shadowRoot.getElementById('ed-title').oninput = (e) => {
+        this._config = { ...this._config, title: e.target.value };
+        emit();
+      };
+      this.shadowRoot.getElementById('ed-arch').onchange = (e) => {
+        this._config = { ...this._config, hide_archived: e.target.checked };
+        emit();
+      };
+      this._syncLabels();
+    }
+
+    _syncLabels() {
+      const sr = this.shadowRoot;
+      const t = sr.getElementById('lbl-title');
+      const a = sr.getElementById('lbl-arch');
+      if (t) t.textContent = this._t('ed_title');
+      if (a) a.textContent = this._t('ed_hide_arch');
+    }
+
+    _sync() {
+      const sr = this.shadowRoot;
+      if (!sr) return;
+      const t = sr.getElementById('ed-title');
+      const a = sr.getElementById('ed-arch');
+      if (t) t.value = this._config.title || '';
+      if (a) a.checked = this._config.hide_archived === true;
+    }
+  }
+
+  if (!customElements.get('spoolman-library-card-editor')) {
+    customElements.define('spoolman-library-card-editor', SpoolmanLibraryCardEditor);
+  }
+
+  window.customCards = window.customCards || [];
+  if (!window.customCards.some((c) => c.type === 'spoolman-library-card')) {
+    window.customCards.push({
+      type: 'spoolman-library-card',
+      name: 'BambuSpool Filament Library',
+      description: 'Searchable & filterable Spoolman filament inventory table',
+      preview: true,
+    });
   }
 })();

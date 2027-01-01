@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configuración de BambuSpool",
+        "description": "Conecta tu servidor Spoolman, tus impresoras Bambu Lab y la báscula ESP32 opcional.",
+        "data": {
+          "spoolman_url": "URL del servidor Spoolman",
+          "printers": "Impresoras Bambu Lab",
+          "show_sidebar": "Añadir BambuSpool a la barra lateral de Home Assistant",
+          "sidebar_title": "Título en la barra lateral",
+          "sidebar_icon": "Icono de la barra lateral",
+          "low_stock_g": "Umbral de stock bajo (gramos)",
+          "deduct_on_fail": "Descontar filamento proporcional en impresiones fallidas",
+          "mqtt_prefix": "Tema base MQTT (báscula ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se puede conectar con la API de Spoolman. Verifica la URL y el puerto (por defecto 7912).",
+      "invalid_url": "Introduce una URL válida que empiece por http:// o https://."
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool ya está configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de BambuSpool",
+        "description": "Actualiza la conexión de Spoolman, impresoras activas, barra lateral y umbrales.",
+        "data": {
+          "spoolman_url": "URL del servidor Spoolman",
+          "printers": "Impresoras Bambu Lab",
+          "show_sidebar": "Mostrar BambuSpool en la barra lateral de Home Assistant",
+          "sidebar_title": "Título en la barra lateral",
+          "sidebar_icon": "Icono de la barra lateral",
+          "low_stock_g": "Umbral de stock bajo (gramos)",
+          "deduct_on_fail": "Descontar filamento proporcional en impresiones fallidas",
+          "mqtt_prefix": "Tema base MQTT (báscula ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se puede conectar con la API de Spoolman. Verifica la URL y el puerto (por defecto 7912).",
+      "invalid_url": "Introduce una URL válida que empiece por http:// o https://."
+    }
+  }
+}

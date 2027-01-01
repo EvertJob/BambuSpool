@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfiguration av BambuSpool",
+        "description": "Anslut din Spoolman-server, Bambu Lab-skrivare och valfri ESP32-våg.",
+        "data": {
+          "spoolman_url": "Spoolman-serverns URL",
+          "printers": "Bambu Lab-skrivare",
+          "show_sidebar": "Lägg till BambuSpool i Home Assistants sidopanel",
+          "sidebar_title": "Sidopanelens titel",
+          "sidebar_icon": "Sidopanelens ikon",
+          "low_stock_g": "Gräns för låg lagernivå (gram)",
+          "deduct_on_fail": "Dra av filament proportionellt vid misslyckad utskrift",
+          "mqtt_prefix": "MQTT-basämne (ESP32-våg)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan inte ansluta till Spoolman API. Kontrollera URL och port (standard 7912).",
+      "invalid_url": "Ange en giltig http://- eller https://-URL."
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool är redan konfigurerat."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BambuSpool-alternativ",
+        "description": "Uppdatera Spoolman-anslutning, aktiva skrivare, sidopanel och gränsvärden.",
+        "data": {
+          "spoolman_url": "Spoolman-serverns URL",
+          "printers": "Bambu Lab-skrivare",
+          "show_sidebar": "Visa BambuSpool i Home Assistants sidopanel",
+          "sidebar_title": "Sidopanelens titel",
+          "sidebar_icon": "Sidopanelens ikon",
+          "low_stock_g": "Gräns för låg lagernivå (gram)",
+          "deduct_on_fail": "Dra av filament proportionellt vid misslyckad utskrift",
+          "mqtt_prefix": "MQTT-basämne (ESP32-våg)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan inte ansluta till Spoolman API. Kontrollera URL och port (standard 7912).",
+      "invalid_url": "Ange en giltig http://- eller https://-URL."
+    }
+  }
+}

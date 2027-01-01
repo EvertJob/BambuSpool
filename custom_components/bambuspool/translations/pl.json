@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfiguracja BambuSpool",
+        "description": "Połącz serwer Spoolman, drukarki Bambu Lab i opcjonalną wagę ESP32.",
+        "data": {
+          "spoolman_url": "Adres URL serwera Spoolman",
+          "printers": "Drukarki Bambu Lab",
+          "show_sidebar": "Dodaj BambuSpool do paska bocznego Home Assistant",
+          "sidebar_title": "Tytuł w pasku bocznym",
+          "sidebar_icon": "Ikona w pasku bocznym",
+          "low_stock_g": "Próg niskiego stanu (gramy)",
+          "deduct_on_fail": "Odejmij filament proporcjonalnie przy nieudanym wydruku",
+          "mqtt_prefix": "Bazowy temat MQTT (waga ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie można połączyć z API Spoolman. Sprawdź adres URL i port (domyślnie 7912).",
+      "invalid_url": "Wprowadź poprawny adres URL http:// lub https://."
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje BambuSpool",
+        "description": "Zaktualizuj połączenie ze Spoolman, aktywne drukarki, pasek boczny i progi.",
+        "data": {
+          "spoolman_url": "Adres URL serwera Spoolman",
+          "printers": "Drukarki Bambu Lab",
+          "show_sidebar": "Pokaż BambuSpool na pasku bocznym Home Assistant",
+          "sidebar_title": "Tytuł w pasku bocznym",
+          "sidebar_icon": "Ikona w pasku bocznym",
+          "low_stock_g": "Próg niskiego stanu (gramy)",
+          "deduct_on_fail": "Odejmij filament proporcjonalnie przy nieudanym wydruku",
+          "mqtt_prefix": "Bazowy temat MQTT (waga ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie można połączyć z API Spoolman. Sprawdź adres URL i port (domyślnie 7912).",
+      "invalid_url": "Wprowadź poprawny adres URL http:// lub https://."
+    }
+  }
+}

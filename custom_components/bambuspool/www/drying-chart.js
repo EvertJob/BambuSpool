@@ -14,6 +14,9 @@
       samples: 'metingen',
       hum_short: 'Vochtigheid',
       locale: 'nl-NL',
+      ed_session: 'Droogsessie',
+      ed_latest: 'Nieuwste / actieve sessie',
+      ed_prev: 'Eerdere sessie #{n}',
     },
     en: {
       temp: 'Temperature (°C)',
@@ -25,6 +28,9 @@
       samples: 'samples',
       hum_short: 'Humidity',
       locale: 'en-GB',
+      ed_session: 'Drying session',
+      ed_latest: 'Latest / active session',
+      ed_prev: 'Previous session #{n}',
     },
     de: {
       temp: 'Temperatur (°C)',
@@ -36,6 +42,9 @@
       samples: 'Messungen',
       hum_short: 'Feuchtigkeit',
       locale: 'de-DE',
+      ed_session: 'Trocknungssitzung',
+      ed_latest: 'Neueste / aktive Sitzung',
+      ed_prev: 'Vorherige Sitzung #{n}',
     },
     fr: {
       temp: 'Température (°C)',
@@ -47,6 +56,121 @@
       samples: 'mesures',
       hum_short: 'Humidité',
       locale: 'fr-FR',
+      ed_session: 'Session de séchage',
+      ed_latest: 'Dernière / session active',
+      ed_prev: 'Session précédente #{n}',
+    },
+    es: {
+      temp: 'Temperatura (°C)',
+      hum: 'Humedad (%RH)',
+      loading: 'Cargando datos del gráfico...',
+      manual_empty: 'Sin mediciones de sensor para entrada manual.',
+      err_load: 'No se pudieron cargar los datos históricos.',
+      no_data: 'Aún no hay mediciones de temperatura o humedad.',
+      samples: 'muestras',
+      hum_short: 'Humedad',
+      locale: 'es-ES',
+      ed_session: 'Sesión de secado',
+      ed_latest: 'Última / sesión activa',
+      ed_prev: 'Sesión anterior #{n}',
+    },
+    it: {
+      temp: 'Temperatura (°C)',
+      hum: 'Umidità (%RH)',
+      loading: 'Caricamento dati grafico...',
+      manual_empty: 'Nessuna misurazione sensore per inserimento manuale.',
+      err_load: 'Impossibile caricare i dati storici.',
+      no_data: 'Nessuna misurazione di temperatura o umidità disponibile.',
+      samples: 'campioni',
+      hum_short: 'Umidità',
+      locale: 'it-IT',
+      ed_session: 'Sessione di essiccazione',
+      ed_latest: 'Ultima / sessione attiva',
+      ed_prev: 'Sessione precedente #{n}',
+    },
+    pl: {
+      temp: 'Temperatura (°C)',
+      hum: 'Wilgotność (%RH)',
+      loading: 'Ładowanie danych wykresu...',
+      manual_empty: 'Brak odczytów czujników dla wpisu ręcznego.',
+      err_load: 'Nie udało się wczytać danych historycznych.',
+      no_data: 'Brak pomiarów temperatury lub wilgotności.',
+      samples: 'próbek',
+      hum_short: 'Wilgotność',
+      locale: 'pl-PL',
+      ed_session: 'Sesja suszenia',
+      ed_latest: 'Najnowsza / aktywna sesja',
+      ed_prev: 'Poprzednia sesja #{n}',
+    },
+    pt: {
+      temp: 'Temperatura (°C)',
+      hum: 'Umidade (%RH)',
+      loading: 'Carregando dados do gráfico...',
+      manual_empty: 'Sem medições de sensor para entrada manual.',
+      err_load: 'Não foi possível carregar os dados históricos.',
+      no_data: 'Nenhuma medição de temperatura ou umidade disponível.',
+      samples: 'amostras',
+      hum_short: 'Umidade',
+      locale: 'pt-PT',
+      ed_session: 'Sessão de secagem',
+      ed_latest: 'Última / sessão ativa',
+      ed_prev: 'Sessão anterior #{n}',
+    },
+    cs: {
+      temp: 'Teplota (°C)',
+      hum: 'Vlhkost (%RH)',
+      loading: 'Načítání dat grafu...',
+      manual_empty: 'Žádná měření ze senzoru pro ruční záznam.',
+      err_load: 'Historická data se nepodařilo načíst.',
+      no_data: 'Zatím nejsou k dispozici žádná měření teploty ani vlhkosti.',
+      samples: 'vzorků',
+      hum_short: 'Vlhkost',
+      locale: 'cs-CZ',
+      ed_session: 'Sušicí relace',
+      ed_latest: 'Nejnovější / aktivní relace',
+      ed_prev: 'Předchozí relace #{n}',
+    },
+    zh: {
+      temp: '温度 (°C)',
+      hum: '湿度 (%RH)',
+      loading: '正在加载图表数据...',
+      manual_empty: '手动记录没有传感器测量数据。',
+      err_load: '无法加载历史图表数据。',
+      no_data: '暂无温度或湿度测量数据。',
+      samples: '条样本',
+      hum_short: '湿度',
+      locale: 'zh-CN',
+      ed_session: '烘干记录',
+      ed_latest: '最新 / 当前进行中',
+      ed_prev: '历史记录 #{n}',
+    },
+    sv: {
+      temp: 'Temperatur (°C)',
+      hum: 'Luftfuktighet (%RH)',
+      loading: 'Läser in diagramdata...',
+      manual_empty: 'Inga sensormätningar för manuell inmatning.',
+      err_load: 'Kunde inte läsa in historisk diagramdata.',
+      no_data: 'Inga temperatur- eller fuktmätningar tillgängliga ännu.',
+      samples: 'mätningar',
+      hum_short: 'Fuktighet',
+      locale: 'sv-SE',
+      ed_session: 'Torkningssession',
+      ed_latest: 'Senaste / aktiv session',
+      ed_prev: 'Tidigare session #{n}',
+    },
+    tr: {
+      temp: 'Sıcaklık (°C)',
+      hum: 'Nem (%RH)',
+      loading: 'Grafik verileri yükleniyor...',
+      manual_empty: 'Manuel giriş için sensör ölçümü yok.',
+      err_load: 'Geçmiş grafik verileri yüklenemedi.',
+      no_data: 'Henüz sıcaklık veya nem ölçümü yok.',
+      samples: 'örnek',
+      hum_short: 'Nem',
+      locale: 'tr-TR',
+      ed_session: 'Kurutma oturumu',
+      ed_latest: 'En son / aktif oturum',
+      ed_prev: 'Önceki oturum #{n}',
     },
   };
 
@@ -111,10 +235,48 @@
       this._hoverIdx = null;
       this._renderedShell = false;
       this._resizeObs = null;
+      this._config = null;
+    }
+
+    setConfig(config) {
+      this._config = config || {};
+      this._applyConfiguredSession();
+    }
+
+    static getConfigElement() {
+      return document.createElement('spoolman-drying-chart-editor');
+    }
+
+    static getStubConfig() {
+      return { session_index: 0 };
+    }
+
+    getCardSize() {
+      return 4;
+    }
+
+    getGridOptions() {
+      return {
+        columns: 12,
+        min_columns: 6,
+        rows: 4,
+        min_rows: 3,
+      };
+    }
+
+    _applyConfiguredSession() {
+      if (!this._config || !this._hass) return;
+      const states = this._hass.states || {};
+      const dryAttrs = (states['sensor.bambuspool_dry_log'] || states['sensor.spoolmanscale_dry_log'])?.attributes || {};
+      const sessions = Array.isArray(dryAttrs.sessions) ? dryAttrs.sessions : [];
+      const idx = Math.max(0, Number(this._config.session_index || 0));
+      const picked = sessions[idx] || sessions[0] || null;
+      if (picked) this.session = picked;
     }
 
     set hass(val) {
       this._hass = val;
+      if (this._config) this._applyConfiguredSession();
       this._maybeRefreshData();
     }
 
@@ -643,5 +805,90 @@
 
   if (!customElements.get('spoolman-drying-chart')) {
     customElements.define('spoolman-drying-chart', SpoolmanDryingChart);
+  }
+
+  class SpoolmanDryingChartEditor extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' });
+      this._config = {};
+      this._hass = null;
+      this._built = false;
+    }
+
+    setConfig(config) {
+      this._config = { ...(config || {}) };
+      if (!this._built) this._build();
+      this._sync();
+    }
+
+    set hass(hass) {
+      this._hass = hass;
+      if (this._built) this._syncLabels();
+    }
+
+    _t(k) {
+      const states = this._hass?.states || {};
+      const pref =
+        states['sensor.bambuspool_printers_config']?.attributes?.settings?.language ||
+        states['sensor.spoolmanscale_printers_config']?.attributes?.settings?.language ||
+        'auto';
+      const lang = pref !== 'auto' ? pref : String(this._hass?.language || navigator.language || 'en').slice(0, 2).toLowerCase();
+      return (CHART_I18N[lang] && CHART_I18N[lang][k]) || CHART_I18N.en[k] || k;
+    }
+
+    _build() {
+      this._built = true;
+      this.shadowRoot.innerHTML = `
+        <style>
+          .ed { display: flex; flex-direction: column; gap: 10px; padding: 6px 0; font-family: var(--ha-font-family, system-ui, sans-serif); }
+          .row { display: flex; flex-direction: column; gap: 4px; }
+          label { font-size: 12px; font-weight: 600; color: var(--secondary-text-color, #64748b); }
+          select { width: 100%; box-sizing: border-box; height: 38px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35); padding: 0 10px; background: var(--card-background-color, #fff); color: var(--primary-text-color, #0f172a); font: inherit; }
+        </style>
+        <div class="ed">
+          <div class="row">
+            <label for="ed-sess" id="lbl-sess"></label>
+            <select id="ed-sess"></select>
+          </div>
+        </div>`;
+      this.shadowRoot.getElementById('ed-sess').onchange = (e) => {
+        this._config = { ...this._config, session_index: Number(e.target.value) };
+        this.dispatchEvent(new CustomEvent('config-changed', { detail: { config: this._config }, bubbles: true, composed: true }));
+      };
+      this._syncLabels();
+    }
+
+    _syncLabels() {
+      const sr = this.shadowRoot;
+      const lbl = sr.getElementById('lbl-sess');
+      if (lbl) lbl.textContent = this._t('ed_session');
+      const sel = sr.getElementById('ed-sess');
+      if (sel) {
+        const cur = String(this._config.session_index ?? 0);
+        sel.innerHTML = `<option value="0">${this._t('ed_latest')}</option>` +
+          [1, 2, 3, 4, 5].map((n) => `<option value="${n}">${this._t('ed_prev').replace('{n}', String(n))}</option>`).join('');
+        sel.value = cur;
+      }
+    }
+
+    _sync() {
+      const sel = this.shadowRoot?.getElementById('ed-sess');
+      if (sel) sel.value = String(this._config.session_index ?? 0);
+    }
+  }
+
+  if (!customElements.get('spoolman-drying-chart-editor')) {
+    customElements.define('spoolman-drying-chart-editor', SpoolmanDryingChartEditor);
+  }
+
+  window.customCards = window.customCards || [];
+  if (!window.customCards.some((c) => c.type === 'spoolman-drying-chart')) {
+    window.customCards.push({
+      type: 'spoolman-drying-chart',
+      name: 'BambuSpool Drying Chart',
+      description: 'Live and historical AMS drying temperature & humidity chart',
+      preview: true,
+    });
   }
 })();

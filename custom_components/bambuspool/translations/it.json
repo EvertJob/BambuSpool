@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurazione BambuSpool",
+        "description": "Collega il tuo server Spoolman, le stampanti Bambu Lab e la bilancia ESP32 opzionale.",
+        "data": {
+          "spoolman_url": "URL del server Spoolman",
+          "printers": "Stampanti Bambu Lab",
+          "show_sidebar": "Aggiungi BambuSpool alla barra laterale di Home Assistant",
+          "sidebar_title": "Titolo barra laterale",
+          "sidebar_icon": "Icona barra laterale",
+          "low_stock_g": "Soglia scorta bassa (grammi)",
+          "deduct_on_fail": "Scala il filamento in proporzione su stampe fallite",
+          "mqtt_prefix": "Topic base MQTT (bilancia ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi all'API di Spoolman. Verifica URL e porta (predefinita 7912).",
+      "invalid_url": "Inserisci un URL valido http:// o https://."
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni BambuSpool",
+        "description": "Aggiorna la connessione a Spoolman, le stampanti attive, la barra laterale e le soglie.",
+        "data": {
+          "spoolman_url": "URL del server Spoolman",
+          "printers": "Stampanti Bambu Lab",
+          "show_sidebar": "Mostra BambuSpool nella barra laterale di Home Assistant",
+          "sidebar_title": "Titolo barra laterale",
+          "sidebar_icon": "Icona barra laterale",
+          "low_stock_g": "Soglia scorta bassa (grammi)",
+          "deduct_on_fail": "Scala il filamento in proporzione su stampe fallite",
+          "mqtt_prefix": "Topic base MQTT (bilancia ESP32)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi all'API di Spoolman. Verifica URL e porta (predefinita 7912).",
+      "invalid_url": "Inserisci un URL valido http:// o https://."
+    }
+  }
+}

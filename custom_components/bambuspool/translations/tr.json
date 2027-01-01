@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BambuSpool Kurulumu",
+        "description": "Spoolman sunucunuzu, Bambu Lab yazıcılarınızı ve isteğe bağlı ESP32 terazisini bağlayın.",
+        "data": {
+          "spoolman_url": "Spoolman Sunucu URL'si",
+          "printers": "Bambu Lab Yazıcılar",
+          "show_sidebar": "BambuSpool'u Home Assistant kenar çubuğuna ekle",
+          "sidebar_title": "Kenar çubuğu başlığı",
+          "sidebar_icon": "Kenar çubuğu simgesi",
+          "low_stock_g": "Düşük stok eşiği (gram)",
+          "deduct_on_fail": "Başarısız baskılarda filamenti orantılı olarak düş",
+          "mqtt_prefix": "MQTT temel konusu (ESP32 Terazi)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Spoolman API'sine bağlanılamıyor. URL ve portu (varsayılan 7912) kontrol edin.",
+      "invalid_url": "Lütfen geçerli bir http:// veya https:// URL'si girin."
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool zaten yapılandırılmış."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BambuSpool Seçenekleri",
+        "description": "Spoolman bağlantısını, etkin yazıcıları, kenar çubuğu ayarlarını ve eşikleri güncelleyin.",
+        "data": {
+          "spoolman_url": "Spoolman Sunucu URL'si",
+          "printers": "Bambu Lab Yazıcılar",
+          "show_sidebar": "BambuSpool'u Home Assistant kenar çubuğunda göster",
+          "sidebar_title": "Kenar çubuğu başlığı",
+          "sidebar_icon": "Kenar çubuğu simgesi",
+          "low_stock_g": "Düşük stok eşiği (gram)",
+          "deduct_on_fail": "Başarısız baskılarda filamenti orantılı olarak düş",
+          "mqtt_prefix": "MQTT temel konusu (ESP32 Terazi)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Spoolman API'sine bağlanılamıyor. URL ve portu (varsayılan 7912) kontrol edin.",
+      "invalid_url": "Lütfen geçerli bir http:// veya https:// URL'si girin."
+    }
+  }
+}

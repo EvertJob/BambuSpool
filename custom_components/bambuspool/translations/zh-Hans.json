@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BambuSpool 设置",
+        "description": "连接您的 Spoolman 服务器、Bambu Lab 打印机和可选的 ESP32 料盘秤。",
+        "data": {
+          "spoolman_url": "Spoolman 服务器 URL",
+          "printers": "Bambu Lab 打印机",
+          "show_sidebar": "将 BambuSpool 添加到 Home Assistant 侧边栏",
+          "sidebar_title": "侧边栏标题",
+          "sidebar_icon": "侧边栏图标",
+          "low_stock_g": "低余量阈值（克）",
+          "deduct_on_fail": "打印失败时按比例扣减耗材",
+          "mqtt_prefix": "MQTT 基础主题（ESP32 料盘秤）"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到 Spoolman API。请检查 URL 和端口（默认 7912）。",
+      "invalid_url": "请输入有效的 http:// 或 https:// URL。"
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool 已配置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BambuSpool 选项",
+        "description": "更新 Spoolman 连接、已启用的打印机、侧边栏设置和阈值。",
+        "data": {
+          "spoolman_url": "Spoolman 服务器 URL",
+          "printers": "Bambu Lab 打印机",
+          "show_sidebar": "在 Home Assistant 侧边栏显示 BambuSpool",
+          "sidebar_title": "侧边栏标题",
+          "sidebar_icon": "侧边栏图标",
+          "low_stock_g": "低余量阈值（克）",
+          "deduct_on_fail": "打印失败时按比例扣减耗材",
+          "mqtt_prefix": "MQTT 基础主题（ESP32 料盘秤）"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到 Spoolman API。请检查 URL 和端口（默认 7912）。",
+      "invalid_url": "请输入有效的 http:// 或 https:// URL。"
+    }
+  }
+}
