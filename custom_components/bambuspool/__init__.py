@@ -45,6 +45,18 @@ async def _async_register_frontend(hass: HomeAssistant, entry: ConfigEntry) -> N
     hass.data.setdefault(DOMAIN, {})
     www_dir = Path(__file__).parent / "www"
 
+    def _get_mtimes() -> dict[str, int]:
+        mtimes: dict[str, int] = {}
+        for name in (*FRONTEND_MODULES, "bambuspool-panel.js"):
+            fpath = www_dir / name
+            try:
+                mtimes[name] = int(fpath.stat().st_mtime)
+            except OSError:
+                mtimes[name] = 0
+        return mtimes
+
+    mtimes = await hass.async_add_executor_job(_get_mtimes)
+
     if not hass.data[DOMAIN].get("static_registered"):
         await hass.http.async_register_static_paths(
             [
@@ -56,7 +68,8 @@ async def _async_register_frontend(hass: HomeAssistant, entry: ConfigEntry) -> N
             ]
         )
         for mod in FRONTEND_MODULES:
-            add_extra_js_url(hass, f"{STATIC_URL_BASE}/{mod}?v={VERSION}")
+            ver = f"{VERSION}-{mtimes.get(mod, 0)}"
+            add_extra_js_url(hass, f"{STATIC_URL_BASE}/{mod}?v={ver}")
         hass.data[DOMAIN]["static_registered"] = True
 
     cfg: dict[str, Any] = {**entry.data, **entry.options}
@@ -68,6 +81,8 @@ async def _async_register_frontend(hass: HomeAssistant, entry: ConfigEntry) -> N
         frontend.async_remove_panel(hass, PANEL_URL_PATH)
 
     if show_sidebar:
+        max_mtime = max(mtimes.values(), default=0)
+        panel_ver = f"{VERSION}-{max_mtime}"
         frontend.async_register_built_in_panel(
             hass,
             component_name="custom",
@@ -77,7 +92,7 @@ async def _async_register_frontend(hass: HomeAssistant, entry: ConfigEntry) -> N
             config={
                 "_panel_custom": {
                     "name": PANEL_COMPONENT_NAME,
-                    "module_url": f"{STATIC_URL_BASE}/bambuspool-panel.js?v={VERSION}",
+                    "module_url": f"{STATIC_URL_BASE}/bambuspool-panel.js?v={panel_ver}",
                 }
             },
             require_admin=False,

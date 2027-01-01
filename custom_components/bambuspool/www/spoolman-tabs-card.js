@@ -24,6 +24,71 @@
       test_btn: 'Test notificatie',
       tare_btn: 'Tarra weegschaal',
       saved: 'Opgeslagen!',
+      loading: 'Laden...',
+      hist_title: 'Printgeschiedenis',
+      hist_search_ph: 'Zoek op taaknaam, spoel of #ID...',
+      all_printers: 'Alle printers',
+      th_photo: 'Foto',
+      th_date: 'Datum',
+      th_job: 'Taaknaam',
+      th_printer: 'Printer',
+      th_spool: 'Spoel',
+      th_duration: 'Duur',
+      th_layers: 'Lagen',
+      th_used: 'Verbruikt',
+      th_cost: 'Kosten',
+      hist_empty: 'Nog geen prints gevonden in de geschiedenis.',
+      dry_search_ph: 'Zoek op spoel #ID, filamentnaam of bron (AMS / Handmatig)...',
+      th_source: 'Bron',
+      th_temp: 'Temperatuur',
+      th_spools: 'Spoelen',
+      th_actions: 'Acties',
+      no_active_drying: 'Er loopt momenteel geen actieve droogsessie.',
+      dry_empty: 'Nog geen droogsessies geregistreerd.',
+      tap_cover: 'Tik om printafbeelding te bekijken',
+      hms_detected: 'HMS-fout gedetecteerd!',
+      print_err_detected: 'Printfout gedetecteerd!',
+      tap_details: 'Tik voor details',
+      total_lbl: 'totaal',
+      nav_connection: 'Verbinding & Status',
+      nav_notifications: 'Notificaties',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Help',
+      sec_printers_auto: 'Printers (Automatisch gedetecteerd)',
+      sec_live_status: 'Live Verbindingsstatus',
+      checking: 'Controleren...',
+      bambu_integ: 'Bambu Lab Integratie',
+      scale_action: 'Weegschaal actie',
+      sec_conn_disp: 'Verbinding & Weergave',
+      currency_via_ha: 'Valuta via HA',
+      lang_auto: 'Automatisch (Home Assistant)',
+      spoolman_url_lbl: 'Spoolman Server URL',
+      scale_host_lbl: 'Weegschaal IP / Host (optioneel)',
+      scale_host_ph: 'Automatisch via telemetry',
+      default_tab_lbl: 'Standaard starttabblad',
+      default_tab_last: 'Laatst geopende onthouden',
+      photo_overlays_lbl: 'Temperatuur- & statusoverlays op printerfoto',
+      maint_kg_lbl: 'Onderhoudsdrempel per printer (kg, 0 = uit)',
+      sec_notif_thresh: 'Notificaties & Drempelwaarden',
+      low_on_lbl: 'Melding bij bijna lege spoel',
+      low_g_lbl: 'Low-stock drempel (gram)',
+      insuff_on_lbl: 'Waarschuwing te weinig filament bij start',
+      fail_on_lbl: 'Verbruik afboeken bij mislukte print (voortgang%)',
+      hms_on_lbl: 'Melding bij HMS-fout / printfout',
+      done_on_lbl: 'Melding bij print klaar',
+      dry_done_on_lbl: 'Melding bij droogsessie klaar',
+      abrasive_on_lbl: 'Waarschuwing abrasief filament op RVS nozzle',
+      notify_svcs_lbl: 'Notificatie-service(s)',
+      select_lbl: 'Selecteer...',
+      sec_help_github: 'Help & GitHub Support',
+      help_intro: 'Loop je tegen een probleem aan of wil je een bug/verbetering melden? Open dan een issue op GitHub.',
+      help_json_req: '<strong>Belangrijk:</strong> Stuur bij een GitHub-issue <strong>altijd de diagnose-JSON mee</strong> (plakken in het issue of het gedownloade bestand bijvoegen). Zonder deze JSON kunnen we niet zien welke printers, entiteiten en instellingen actief zijn.',
+      gh_repo_btn: 'GitHub Repository',
+      gh_issue_btn: 'Issue openen op GitHub',
+      sec_diag_export: 'Diagnose-JSON exporteren (geen privédata)',
+      diag_desc: 'Exporteert de configuratie, gedetecteerde printer-entiteiten, DB-versie en statuschecks als JSON voor support op GitHub. IP-adressen, serienummers en apparaatnamen worden automatisch geanonimiseerd.',
+      copy_json_btn: 'Kopieer JSON',
+      dl_json_btn: 'Download JSON',
     },
     en: {
       tab_printers: 'Printers',
@@ -49,6 +114,71 @@
       test_btn: 'Test notification',
       tare_btn: 'Tare scale',
       saved: 'Saved!',
+      loading: 'Loading...',
+      hist_title: 'Print History',
+      hist_search_ph: 'Search by job name, spool or #ID...',
+      all_printers: 'All printers',
+      th_photo: 'Photo',
+      th_date: 'Date',
+      th_job: 'Job',
+      th_printer: 'Printer',
+      th_spool: 'Spool',
+      th_duration: 'Duration',
+      th_layers: 'Layers',
+      th_used: 'Used',
+      th_cost: 'Cost',
+      hist_empty: 'No prints found in history yet.',
+      dry_search_ph: 'Search by spool #ID, filament name or source (AMS / Manual)...',
+      th_source: 'Source',
+      th_temp: 'Temperature',
+      th_spools: 'Spools',
+      th_actions: 'Actions',
+      no_active_drying: 'No drying session is currently active.',
+      dry_empty: 'No drying sessions recorded yet.',
+      tap_cover: 'Tap to view print preview',
+      hms_detected: 'HMS error detected!',
+      print_err_detected: 'Print error detected!',
+      tap_details: 'Tap for details',
+      total_lbl: 'total',
+      nav_connection: 'Connection & Status',
+      nav_notifications: 'Notifications',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Help',
+      sec_printers_auto: 'Printers (Auto-detected)',
+      sec_live_status: 'Live Connection Status',
+      checking: 'Checking...',
+      bambu_integ: 'Bambu Lab Integration',
+      scale_action: 'Scale action',
+      sec_conn_disp: 'Connection & Display',
+      currency_via_ha: 'Currency via HA',
+      lang_auto: 'Automatic (Home Assistant)',
+      spoolman_url_lbl: 'Spoolman Server URL',
+      scale_host_lbl: 'Scale IP / Host (optional)',
+      scale_host_ph: 'Automatic via telemetry',
+      default_tab_lbl: 'Default start tab',
+      default_tab_last: 'Remember last opened',
+      photo_overlays_lbl: 'Temperature & status overlays on printer photo',
+      maint_kg_lbl: 'Maintenance threshold per printer (kg, 0 = off)',
+      sec_notif_thresh: 'Notifications & Thresholds',
+      low_on_lbl: 'Notify on low spool stock',
+      low_g_lbl: 'Low-stock threshold (grams)',
+      insuff_on_lbl: 'Warn when insufficient filament at start',
+      fail_on_lbl: 'Deduct filament on failed print (progress%)',
+      hms_on_lbl: 'Notify on HMS / print error',
+      done_on_lbl: 'Notify when print finishes',
+      dry_done_on_lbl: 'Notify when drying finishes',
+      abrasive_on_lbl: 'Warn on abrasive filament with stainless nozzle',
+      notify_svcs_lbl: 'Notification service(s)',
+      select_lbl: 'Select...',
+      sec_help_github: 'Help & GitHub Support',
+      help_intro: 'Running into an issue or want to report a bug/feature? Open an issue on GitHub.',
+      help_json_req: '<strong>Important:</strong> When opening a GitHub issue, <strong>always include the diagnostic JSON</strong> (paste it or attach the downloaded file). Without it we cannot see your active printers, entities, and settings.',
+      gh_repo_btn: 'GitHub Repository',
+      gh_issue_btn: 'Open Issue on GitHub',
+      sec_diag_export: 'Export Diagnostic JSON (no private data)',
+      diag_desc: 'Exports configuration, detected printer entities, DB version, and status checks as JSON for GitHub support. IP addresses, serial numbers, and device names are automatically anonymized.',
+      copy_json_btn: 'Copy JSON',
+      dl_json_btn: 'Download JSON',
     },
     de: {
       tab_printers: 'Drucker',
@@ -74,6 +204,71 @@
       test_btn: 'Testbenachrichtigung',
       tare_btn: 'Waage tarieren',
       saved: 'Gespeichert!',
+      loading: 'Laden...',
+      hist_title: 'Druckverlauf',
+      hist_search_ph: 'Nach Auftragsname, Spule oder #ID suchen...',
+      all_printers: 'Alle Drucker',
+      th_photo: 'Foto',
+      th_date: 'Datum',
+      th_job: 'Auftrag',
+      th_printer: 'Drucker',
+      th_spool: 'Spule',
+      th_duration: 'Dauer',
+      th_layers: 'Schichten',
+      th_used: 'Verbraucht',
+      th_cost: 'Kosten',
+      hist_empty: 'Noch keine Drucke im Verlauf gefunden.',
+      dry_search_ph: 'Nach Spule #ID, Filamentname oder Quelle suchen...',
+      th_source: 'Quelle',
+      th_temp: 'Temperatur',
+      th_spools: 'Spulen',
+      th_actions: 'Aktionen',
+      no_active_drying: 'Derzeit läuft kein Trocknungsvorgang.',
+      dry_empty: 'Noch keine Trocknungsvorgänge erfasst.',
+      tap_cover: 'Tippen für Druckvorschau',
+      hms_detected: 'HMS-Fehler erkannt!',
+      print_err_detected: 'Druckfehler erkannt!',
+      tap_details: 'Für Details tippen',
+      total_lbl: 'gesamt',
+      nav_connection: 'Verbindung & Status',
+      nav_notifications: 'Benachrichtigungen',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Hilfe',
+      sec_printers_auto: 'Drucker (Automatisch erkannt)',
+      sec_live_status: 'Live-Verbindungsstatus',
+      checking: 'Prüfen...',
+      bambu_integ: 'Bambu Lab Integration',
+      scale_action: 'Waagen-Aktion',
+      sec_conn_disp: 'Verbindung & Anzeige',
+      currency_via_ha: 'Währung via HA',
+      lang_auto: 'Automatisch (Home Assistant)',
+      spoolman_url_lbl: 'Spoolman Server-URL',
+      scale_host_lbl: 'Waage IP / Host (optional)',
+      scale_host_ph: 'Automatisch via Telemetrie',
+      default_tab_lbl: 'Standard-Starttab',
+      default_tab_last: 'Zuletzt geöffneten merken',
+      photo_overlays_lbl: 'Temperatur- & Status-Overlays auf Druckerfoto',
+      maint_kg_lbl: 'Wartungsschwelle pro Drucker (kg, 0 = aus)',
+      sec_notif_thresh: 'Benachrichtigungen & Schwellenwerte',
+      low_on_lbl: 'Bei fast leerer Spule benachrichtigen',
+      low_g_lbl: 'Low-Stock-Schwelle (Gramm)',
+      insuff_on_lbl: 'Warnung bei zu wenig Filament beim Start',
+      fail_on_lbl: 'Verbrauch bei fehlgeschlagenem Druck abziehen (%)',
+      hms_on_lbl: 'Bei HMS- / Druckfehler benachrichtigen',
+      done_on_lbl: 'Bei Druckende benachrichtigen',
+      dry_done_on_lbl: 'Bei Trocknungsende benachrichtigen',
+      abrasive_on_lbl: 'Warnung bei abrasivem Filament auf Edelstahldüse',
+      notify_svcs_lbl: 'Benachrichtigungsdienst(e)',
+      select_lbl: 'Auswählen...',
+      sec_help_github: 'Hilfe & GitHub Support',
+      help_intro: 'Problem gefunden oder Verbesserungsvorschlag? Öffne ein Issue auf GitHub.',
+      help_json_req: '<strong>Wichtig:</strong> Bitte bei einem GitHub-Issue <strong>immer das Diagnose-JSON anhängen</strong>.',
+      gh_repo_btn: 'GitHub Repository',
+      gh_issue_btn: 'Issue auf GitHub öffnen',
+      sec_diag_export: 'Diagnose-JSON exportieren (keine privaten Daten)',
+      diag_desc: 'Exportiert Konfiguration, erkannte Drucker-Entitäten, DB-Version und Statusprüfungen als JSON (automatisch anonymisiert).',
+      copy_json_btn: 'JSON kopieren',
+      dl_json_btn: 'JSON herunterladen',
     },
     fr: {
       tab_printers: 'Imprimantes',
@@ -99,6 +294,71 @@
       test_btn: 'Tester notification',
       tare_btn: 'Tarer balance',
       saved: 'Enregistré !',
+      loading: 'Chargement...',
+      hist_title: 'Historique des impressions',
+      hist_search_ph: 'Rechercher par nom, bobine ou #ID...',
+      all_printers: 'Toutes les imprimantes',
+      th_photo: 'Photo',
+      th_date: 'Date',
+      th_job: 'Tâche',
+      th_printer: 'Imprimante',
+      th_spool: 'Bobine',
+      th_duration: 'Durée',
+      th_layers: 'Couches',
+      th_used: 'Utilisé',
+      th_cost: 'Coût',
+      hist_empty: 'Aucune impression trouvée dans l’historique.',
+      dry_search_ph: 'Rechercher par #ID, filament ou source...',
+      th_source: 'Source',
+      th_temp: 'Température',
+      th_spools: 'Bobines',
+      th_actions: 'Actions',
+      no_active_drying: 'Aucune session de séchage active.',
+      dry_empty: 'Aucune session de séchage enregistrée.',
+      tap_cover: 'Appuyer pour voir l’aperçu',
+      hms_detected: 'Erreur HMS détectée !',
+      print_err_detected: 'Erreur d’impression détectée !',
+      tap_details: 'Appuyer pour détails',
+      total_lbl: 'total',
+      nav_connection: 'Connexion & Statut',
+      nav_notifications: 'Notifications',
+      nav_mqtt: 'Live MQTT',
+      nav_help: 'Aide',
+      sec_printers_auto: 'Imprimantes (Détection auto)',
+      sec_live_status: 'Statut de connexion en direct',
+      checking: 'Vérification...',
+      bambu_integ: 'Intégration Bambu Lab',
+      scale_action: 'Action balance',
+      sec_conn_disp: 'Connexion & Affichage',
+      currency_via_ha: 'Devise via HA',
+      lang_auto: 'Automatique (Home Assistant)',
+      spoolman_url_lbl: 'URL du serveur Spoolman',
+      scale_host_lbl: 'IP / Hôte balance (optionnel)',
+      scale_host_ph: 'Automatique via télémétrie',
+      default_tab_lbl: 'Onglet par défaut',
+      default_tab_last: 'Mémoriser le dernier ouvert',
+      photo_overlays_lbl: 'Superpositions température & statut sur photo',
+      maint_kg_lbl: 'Seuil de maintenance par imprimante (kg, 0 = désactivé)',
+      sec_notif_thresh: 'Notifications & Seuils',
+      low_on_lbl: 'Notifier si bobine presque vide',
+      low_g_lbl: 'Seuil stock faible (grammes)',
+      insuff_on_lbl: 'Alerter si filament insuffisant au démarrage',
+      fail_on_lbl: 'Déduire le filament en cas d’échec (%)',
+      hms_on_lbl: 'Notifier en cas d’erreur HMS / impression',
+      done_on_lbl: 'Notifier à la fin de l’impression',
+      dry_done_on_lbl: 'Notifier à la fin du séchage',
+      abrasive_on_lbl: 'Alerter si filament abrasif sur buse inox',
+      notify_svcs_lbl: 'Service(s) de notification',
+      select_lbl: 'Sélectionner...',
+      sec_help_github: 'Aide & Support GitHub',
+      help_intro: 'Un problème ou une suggestion ? Ouvrez un ticket sur GitHub.',
+      help_json_req: '<strong>Important :</strong> Veuillez <strong>toujours joindre le JSON de diagnostic</strong> à votre ticket GitHub.',
+      gh_repo_btn: 'Dépôt GitHub',
+      gh_issue_btn: 'Ouvrir un ticket GitHub',
+      sec_diag_export: 'Exporter le JSON de diagnostic (sans données privées)',
+      diag_desc: 'Exporte la configuration, les entités détectées et les vérifications de statut au format JSON (anonymisé).',
+      copy_json_btn: 'Copier JSON',
+      dl_json_btn: 'Télécharger JSON',
     },
   };
 
@@ -948,29 +1208,29 @@
             <div class="hist-header">
               <div class="hist-title-wrap">
                 <ha-icon icon="mdi:history"></ha-icon>
-                <span class="hist-title">Printgeschiedenis</span>
+                <span class="hist-title" id="lbl-hist-title">${this._t('hist_title')}</span>
               </div>
-              <div class="hist-summary" id="hist-summary">Laden...</div>
+              <div class="hist-summary" id="hist-summary">${this._t('loading')}</div>
             </div>
             <div class="hist-controls">
-              <input class="ctrl-input" id="hist-search" type="search" placeholder="Zoek op taaknaam, spoel of #ID..." />
+              <input class="ctrl-input" id="hist-search" type="search" placeholder="${this._t('hist_search_ph')}" />
               <select class="ctrl-select" id="hist-printer">
-                <option value="ALL">Alle printers</option>
+                <option value="ALL">${this._t('all_printers')}</option>
               </select>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Foto</th>
-                    <th>Datum</th>
-                    <th>Taaknaam</th>
-                    <th>Printer</th>
-                    <th>Spoel</th>
-                    <th>Duur</th>
-                    <th>Lagen</th>
-                    <th>Verbruikt</th>
-                    <th>Kosten</th>
+                    <th id="th-h-photo">${this._t('th_photo')}</th>
+                    <th id="th-h-date">${this._t('th_date')}</th>
+                    <th id="th-h-job">${this._t('th_job')}</th>
+                    <th id="th-h-printer">${this._t('th_printer')}</th>
+                    <th id="th-h-spool">${this._t('th_spool')}</th>
+                    <th id="th-h-dur">${this._t('th_duration')}</th>
+                    <th id="th-h-layers">${this._t('th_layers')}</th>
+                    <th id="th-h-used">${this._t('th_used')}</th>
+                    <th id="th-h-cost">${this._t('th_cost')}</th>
                   </tr>
                 </thead>
                 <tbody id="hist-tbody"></tbody>
@@ -984,23 +1244,23 @@
             <div class="hist-header">
               <div class="hist-title-wrap">
                 <ha-icon icon="mdi:hair-dryer"></ha-icon>
-                <span class="hist-title">Droogsessies</span>
+                <span class="hist-title" id="lbl-dry-title">${this._t('tab_drying')}</span>
               </div>
-              <div class="hist-summary" id="dry-summary">Laden...</div>
+              <div class="hist-summary" id="dry-summary">${this._t('loading')}</div>
             </div>
             <div class="hist-controls" style="grid-template-columns: 1fr;">
-              <input class="ctrl-input" id="dry-search" type="search" placeholder="Zoek op spoel #ID, filamentnaam of bron (AMS / Handmatig)..." />
+              <input class="ctrl-input" id="dry-search" type="search" placeholder="${this._t('dry_search_ph')}" />
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Datum</th>
-                    <th>Bron</th>
-                    <th>Temperatuur</th>
-                    <th>Duur</th>
-                    <th>Spoelen</th>
-                    <th style="width:86px;text-align:right;">Acties</th>
+                    <th id="th-d-date">${this._t('th_date')}</th>
+                    <th id="th-d-src">${this._t('th_source')}</th>
+                    <th id="th-d-temp">${this._t('th_temp')}</th>
+                    <th id="th-d-dur">${this._t('th_duration')}</th>
+                    <th id="th-d-spools">${this._t('th_spools')}</th>
+                    <th id="th-d-act" style="width:86px;text-align:right;">${this._t('th_actions')}</th>
                   </tr>
                 </thead>
                 <tbody id="dry-tbody"></tbody>
@@ -1235,7 +1495,9 @@
     _lang() {
       const pref = this._getGlobalSettings().language;
       if (pref && pref !== 'auto' && I18N[pref]) return pref;
-      const haLang = String(this._hass?.language || navigator.language || 'nl').slice(0, 2).toLowerCase();
+      const localPref = localStorage.getItem('bambuspool_lang');
+      if (pref !== 'auto' && localPref && I18N[localPref]) return localPref;
+      const haLang = String(this._hass?.language || navigator.language || 'en').slice(0, 2).toLowerCase();
       return I18N[haLang] ? haLang : 'en';
     }
 
@@ -1253,11 +1515,34 @@
         'lbl-tab-history': 'tab_history',
         'lbl-tab-drying': 'tab_drying',
         'lbl-pill-scale': 'scale',
+        'lbl-hist-title': 'hist_title',
+        'lbl-dry-title': 'tab_drying',
+        'th-h-photo': 'th_photo',
+        'th-h-date': 'th_date',
+        'th-h-job': 'th_job',
+        'th-h-printer': 'th_printer',
+        'th-h-spool': 'th_spool',
+        'th-h-dur': 'th_duration',
+        'th-h-layers': 'th_layers',
+        'th-h-used': 'th_used',
+        'th-h-cost': 'th_cost',
+        'th-d-date': 'th_date',
+        'th-d-src': 'th_source',
+        'th-d-temp': 'th_temp',
+        'th-d-dur': 'th_duration',
+        'th-d-spools': 'th_spools',
+        'th-d-act': 'th_actions',
       };
       for (const [id, k] of Object.entries(map)) {
         const el = sr.getElementById(id);
         if (el) el.textContent = this._t(k);
       }
+      const hs = sr.getElementById('hist-search');
+      if (hs) hs.placeholder = this._t('hist_search_ph');
+      const ds = sr.getElementById('dry-search');
+      if (ds) ds.placeholder = this._t('dry_search_ph');
+      const allOpt = sr.querySelector('#hist-printer option[value="ALL"]');
+      if (allOpt) allOpt.textContent = this._t('all_printers');
     }
 
     _getPrintersSignature() {
@@ -1471,7 +1756,7 @@
             alertsHtml += `
               <div class="printer-alert error" data-more-info="${escapeHtml(errEid)}">
                 <ha-icon icon="mdi:alert-octagon"></ha-icon>
-                <span>${hmsErr ? 'HMS-fout gedetecteerd!' : 'Printfout gedetecteerd!'} Tik voor details</span>
+                <span>${hmsErr ? this._t('hms_detected') : this._t('print_err_detected')} ${this._t('tap_details')}</span>
               </div>`;
           }
           if (doorOpen) {
@@ -1507,7 +1792,7 @@
           }
           if (totalUsedG > 0) {
             const kgStr = totalUsedG >= 1000 ? `${(totalUsedG / 1000).toFixed(2)} kg` : `${Math.round(totalUsedG)} g`;
-            chips.push(`<span class="hw-chip" title="Totaal verbruikt filament"><ha-icon icon="mdi:counter"></ha-icon>${kgStr} totaal</span>`);
+            chips.push(`<span class="hw-chip" title="${this._t('total_lbl')}"><ha-icon icon="mdi:counter"></ha-icon>${kgStr} ${this._t('total_lbl')}</span>`);
             if (gSettings.maintenanceKg > 0) {
               const sinceG = Math.max(0, totalUsedG - (p.lastMaintenanceG || 0));
               const sinceKg = (sinceG / 1000).toFixed(1);
@@ -1677,7 +1962,7 @@
                 }
                 <div class="cover-meta">
                   <div class="cover-title">${escapeHtml(jobName)}</div>
-                  <div class="cover-sub">Tik om printafbeelding te bekijken</div>
+                  <div class="cover-sub">${this._t('tap_cover')}</div>
                 </div>
               </div>
               ${amsSectionsHtml}
@@ -2329,7 +2614,7 @@
               <div class="settings-nav" role="tablist">
                 <button class="snav-btn active" data-stab="connection" type="button">
                   <ha-icon icon="mdi:connection"></ha-icon>
-                  <span>Verbinding &amp; Status</span>
+                  <span>${this._t('nav_connection')}</span>
                 </button>
                 <button class="snav-btn" data-stab="printers" type="button">
                   <ha-icon icon="mdi:printer-3d"></ha-icon>
@@ -2337,60 +2622,60 @@
                 </button>
                 <button class="snav-btn" data-stab="notifications" type="button">
                   <ha-icon icon="mdi:bell-outline"></ha-icon>
-                  <span>Notificaties</span>
+                  <span>${this._t('nav_notifications')}</span>
                 </button>
                 <button class="snav-btn" data-stab="mqtt" type="button">
                   <ha-icon icon="mdi:transit-connection-variant"></ha-icon>
-                  <span>Live MQTT</span>
+                  <span>${this._t('nav_mqtt')}</span>
                 </button>
                 <button class="snav-btn" data-stab="diagnostics" type="button">
-                  <ha-icon icon="mdi:bug-check-outline"></ha-icon>
-                  <span>Diagnose</span>
+                  <ha-icon icon="mdi:help-circle-outline"></ha-icon>
+                  <span>${this._t('nav_help')}</span>
                 </button>
               </div>
               <div class="settings-main">
                 <div class="settings-scroll">
                   <div class="stab-pane" data-spane="printers">
-                    <div class="section-title">Printers (Automatisch gedetecteerd)</div>
+                    <div class="section-title">${this._t('sec_printers_auto')}</div>
                     <div class="setting-card" id="printers-cfg-list">
                       ${printersSettingsHtml}
                     </div>
                   </div>
                   <div class="stab-pane active" data-spane="connection">
-                    <div class="section-title">Live Verbindingsstatus</div>
+                    <div class="section-title">${this._t('sec_live_status')}</div>
                     <div class="setting-card">
                       <div class="row">
                         <label>Spoolman</label>
-                        <a class="status-pill" id="pill-spoolman" href="${escapeHtml(gSettings.spoolmanUrl)}" target="_blank" rel="noopener noreferrer" title="Open Spoolman webinterface">
+                        <a class="status-pill" id="pill-spoolman" href="${escapeHtml(gSettings.spoolmanUrl)}" target="_blank" rel="noopener noreferrer" title="Open Spoolman">
                           <ha-icon class="unknown" id="icon-spoolman" icon="mdi:link-off"></ha-icon>
-                          <span id="txt-spoolman">Controleren...</span>
+                          <span id="txt-spoolman">${this._t('checking')}</span>
                         </a>
                       </div>
                       <div class="row">
                         <label>${this._t('scale')}</label>
-                        <a class="status-pill" id="pill-scale" href="#" target="_blank" rel="noopener noreferrer" title="Open SpoolmanScale webinterface">
+                        <a class="status-pill" id="pill-scale" href="#" target="_blank" rel="noopener noreferrer">
                           <ha-icon class="unknown" id="icon-scale" icon="mdi:link-off"></ha-icon>
-                          <span id="txt-scale">Controleren...</span>
+                          <span id="txt-scale">${this._t('checking')}</span>
                         </a>
                       </div>
                       <div class="row">
-                        <label>Bambu Lab Integratie</label>
-                        <a class="status-pill" id="pill-bambu" href="/config/integrations/integration/bambu_lab" title="Open Bambu Lab integratie in Home Assistant">
+                        <label>${this._t('bambu_integ')}</label>
+                        <a class="status-pill" id="pill-bambu" href="/config/integrations/integration/bambu_lab">
                           <ha-icon class="unknown" id="icon-bambu" icon="mdi:link-off"></ha-icon>
-                          <span id="txt-bambu">Controleren...</span>
+                          <span id="txt-bambu">${this._t('checking')}</span>
                         </a>
                       </div>
                       <div class="row">
-                        <label>Weegschaal actie</label>
-                        <button class="test-btn" id="btn-tare-scale" type="button" title="Stuur tarra-commando naar weegschaal">${this._t('tare_btn')}</button>
+                        <label>${this._t('scale_action')}</label>
+                        <button class="test-btn" id="btn-tare-scale" type="button">${this._t('tare_btn')}</button>
                       </div>
                     </div>
-                    <div class="section-title">Verbinding &amp; Weergave (Valuta via HA: ${escapeHtml(haCurrency)})</div>
+                    <div class="section-title">${this._t('sec_conn_disp')} (${this._t('currency_via_ha')}: ${escapeHtml(haCurrency)})</div>
                     <div class="setting-card">
                       <div class="row">
                         <label for="inp-lang">${this._t('lang_label')}</label>
                         <select class="input-txt" id="inp-lang" style="width:min(260px,100%);box-sizing:border-box;">
-                          <option value="auto" ${gSettings.language === 'auto' ? 'selected' : ''}>Automatisch (Home Assistant)</option>
+                          <option value="auto" ${gSettings.language === 'auto' ? 'selected' : ''}>${this._t('lang_auto')}</option>
                           <option value="nl" ${gSettings.language === 'nl' ? 'selected' : ''}>Nederlands</option>
                           <option value="en" ${gSettings.language === 'en' ? 'selected' : ''}>English</option>
                           <option value="de" ${gSettings.language === 'de' ? 'selected' : ''}>Deutsch</option>
@@ -2398,73 +2683,73 @@
                         </select>
                       </div>
                       <div class="row">
-                        <label for="inp-spoolman-url">Spoolman Server URL</label>
+                        <label for="inp-spoolman-url">${this._t('spoolman_url_lbl')}</label>
                         <input class="input-txt" id="inp-spoolman-url" type="url" value="${escapeHtml(gSettings.spoolmanUrl)}" placeholder="http://localhost:7912" style="width:min(260px,100%);box-sizing:border-box;" />
                       </div>
                       <div class="row">
-                        <label for="inp-scale-host">Weegschaal IP / Host (optioneel)</label>
-                        <input class="input-txt" id="inp-scale-host" type="text" value="${escapeHtml(gSettings.scaleHost)}" placeholder="Automatisch via telemetry" style="width:min(260px,100%);box-sizing:border-box;" />
+                        <label for="inp-scale-host">${this._t('scale_host_lbl')}</label>
+                        <input class="input-txt" id="inp-scale-host" type="text" value="${escapeHtml(gSettings.scaleHost)}" placeholder="${this._t('scale_host_ph')}" style="width:min(260px,100%);box-sizing:border-box;" />
                       </div>
                       <div class="row">
-                        <label for="inp-default-tab">Standaard starttabblad</label>
+                        <label for="inp-default-tab">${this._t('default_tab_lbl')}</label>
                         <select class="input-txt" id="inp-default-tab" style="width:min(260px,100%);box-sizing:border-box;">
-                          <option value="last" ${gSettings.defaultTab === 'last' ? 'selected' : ''}>Laatst geopende onthouden</option>
-                          <option value="printers" ${gSettings.defaultTab === 'printers' ? 'selected' : ''}>Printers</option>
-                          <option value="filaments" ${gSettings.defaultTab === 'filaments' ? 'selected' : ''}>Filamenten</option>
-                          <option value="history" ${gSettings.defaultTab === 'history' ? 'selected' : ''}>Geschiedenis</option>
-                          <option value="drying" ${gSettings.defaultTab === 'drying' ? 'selected' : ''}>Droogsessies</option>
+                          <option value="last" ${gSettings.defaultTab === 'last' ? 'selected' : ''}>${this._t('default_tab_last')}</option>
+                          <option value="printers" ${gSettings.defaultTab === 'printers' ? 'selected' : ''}>${this._t('tab_printers')}</option>
+                          <option value="filaments" ${gSettings.defaultTab === 'filaments' ? 'selected' : ''}>${this._t('tab_filaments')}</option>
+                          <option value="history" ${gSettings.defaultTab === 'history' ? 'selected' : ''}>${this._t('tab_history')}</option>
+                          <option value="drying" ${gSettings.defaultTab === 'drying' ? 'selected' : ''}>${this._t('tab_drying')}</option>
                         </select>
                       </div>
                       <div class="row">
-                        <label for="inp-photo-overlays">Temperatuur- &amp; statusoverlays op printerfoto</label>
+                        <label for="inp-photo-overlays">${this._t('photo_overlays_lbl')}</label>
                         <input id="inp-photo-overlays" type="checkbox" ${gSettings.showPhotoOverlays ? 'checked' : ''} />
                       </div>
                       <div class="row">
-                        <label for="inp-maint-kg">Onderhoudsdrempel per printer (kg, 0 = uit)</label>
+                        <label for="inp-maint-kg">${this._t('maint_kg_lbl')}</label>
                         <input class="input-num" id="inp-maint-kg" type="number" min="0" max="100" step="1" value="${gSettings.maintenanceKg}" />
                       </div>
                     </div>
                   </div>
                   <div class="stab-pane" data-spane="notifications">
-                    <div class="section-title">Notificaties &amp; Drempelwaarden</div>
+                    <div class="section-title">${this._t('sec_notif_thresh')}</div>
                     <div class="setting-card">
                       <div class="row">
-                        <label for="inp-low-on">Melding bij bijna lege spoel</label>
+                        <label for="inp-low-on">${this._t('low_on_lbl')}</label>
                         <input id="inp-low-on" type="checkbox" ${lowStockOn ? 'checked' : ''} />
                       </div>
                       <div class="row">
-                        <label for="inp-low-g">Low-stock drempel (gram)</label>
+                        <label for="inp-low-g">${this._t('low_g_lbl')}</label>
                         <input class="input-num" id="inp-low-g" type="number" min="10" max="500" step="10" value="${Number.isFinite(lowG) ? lowG : 100}" />
                       </div>
                       <div class="row">
-                        <label for="inp-insuff-on">Waarschuwing te weinig filament bij start</label>
+                        <label for="inp-insuff-on">${this._t('insuff_on_lbl')}</label>
                         <input id="inp-insuff-on" type="checkbox" ${insuffOn ? 'checked' : ''} />
                       </div>
                       <div class="row">
-                        <label for="inp-fail-on">Verbruik afboeken bij mislukte print (voortgang%)</label>
+                        <label for="inp-fail-on">${this._t('fail_on_lbl')}</label>
                         <input id="inp-fail-on" type="checkbox" ${deductFailOn ? 'checked' : ''} />
                       </div>
                       <div class="row">
-                        <label for="inp-hms-on">Melding bij HMS-fout / printfout</label>
+                        <label for="inp-hms-on">${this._t('hms_on_lbl')}</label>
                         <input id="inp-hms-on" type="checkbox" ${gSettings.notifyHmsError ? 'checked' : ''} />
                       </div>
                       <div class="row">
-                        <label for="inp-done-on">Melding bij print klaar</label>
+                        <label for="inp-done-on">${this._t('done_on_lbl')}</label>
                         <input id="inp-done-on" type="checkbox" ${gSettings.notifyPrintDone ? 'checked' : ''} />
                       </div>
                       <div class="row">
-                        <label for="inp-dry-done-on">Melding bij droogsessie klaar</label>
+                        <label for="inp-dry-done-on">${this._t('dry_done_on_lbl')}</label>
                         <input id="inp-dry-done-on" type="checkbox" ${gSettings.notifyDryDone ? 'checked' : ''} />
                       </div>
                       <div class="row">
-                        <label for="inp-abrasive-on">Waarschuwing abrasief filament op RVS nozzle</label>
+                        <label for="inp-abrasive-on">${this._t('abrasive_on_lbl')}</label>
                         <input id="inp-abrasive-on" type="checkbox" ${gSettings.abrasiveCheck ? 'checked' : ''} />
                       </div>
                       <div class="row">
-                        <label>Notificatie-service(s)</label>
+                        <label>${this._t('notify_svcs_lbl')}</label>
                         <div class="ms-wrap" id="ms-notify-wrap">
                           <button class="ms-trigger" id="ms-notify-btn" type="button">
-                            <span class="ms-trigger-text" id="ms-notify-label">Selecteer...</span>
+                            <span class="ms-trigger-text" id="ms-notify-label">${this._t('select_lbl')}</span>
                             <span>&#9662;</span>
                           </button>
                           <div class="ms-menu" id="ms-notify-menu"></div>
@@ -2480,14 +2765,33 @@
                     <div class="mqtt-list" id="mqtt-feed-list"></div>
                   </div>
                   <div class="stab-pane" data-spane="diagnostics">
-                    <div class="section-title">Diagnose &amp; Support Export (geen privédata)</div>
+                    <div class="section-title">${this._t('sec_help_github')}</div>
+                    <div class="setting-card">
+                      <div style="font-size:12.5px;color:var(--secondary-text-color);line-height:1.5;">
+                        ${this._t('help_intro')}
+                      </div>
+                      <div style="padding:10px 12px;border-radius:10px;background:rgba(13,115,119,0.08);border:1px solid rgba(13,115,119,0.22);font-size:12.5px;line-height:1.45;color:var(--primary-text-color);">
+                        ${this._t('help_json_req')}
+                      </div>
+                      <div class="btn-group" style="justify-content:flex-start;flex-wrap:wrap;gap:8px;">
+                        <a class="test-btn" href="https://github.com/EvertJob/BambuSpool" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+                          <ha-icon icon="mdi:github" style="--mdc-icon-size:16px;"></ha-icon>
+                          <span>${this._t('gh_repo_btn')}</span>
+                        </a>
+                        <a class="save-btn" href="https://github.com/EvertJob/BambuSpool/issues/new" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+                          <ha-icon icon="mdi:bug-outline" style="--mdc-icon-size:16px;"></ha-icon>
+                          <span>${this._t('gh_issue_btn')}</span>
+                        </a>
+                      </div>
+                    </div>
+                    <div class="section-title">${this._t('sec_diag_export')}</div>
                     <div class="setting-card">
                       <div style="font-size:12.5px;color:var(--secondary-text-color);line-height:1.45;">
-                        Exporteert de configuratie, gedetecteerde printer-entiteiten, DB-versie en statuschecks als JSON voor hulp bij problemen. IP-adressen, serienummers en apparaatnamen worden automatisch geanonimiseerd.
+                        ${this._t('diag_desc')}
                       </div>
                       <div class="btn-group" style="justify-content:flex-end;">
-                        <button class="test-btn" id="btn-export-copy" type="button">Kopieer JSON</button>
-                        <button class="save-btn" id="btn-export-dl" type="button">Download JSON</button>
+                        <button class="test-btn" id="btn-export-copy" type="button">${this._t('copy_json_btn')}</button>
+                        <button class="save-btn" id="btn-export-dl" type="button">${this._t('dl_json_btn')}</button>
                       </div>
                       <span class="save-msg" id="export-msg" style="text-align:right;"></span>
                     </div>
@@ -2829,6 +3133,11 @@
           };
           const payloadObj = { printers: printerCfg, settings: settingsObj };
           localStorage.setItem('spoolmanscale_printers_config', JSON.stringify(payloadObj));
+          if (settingsObj.language && settingsObj.language !== 'auto') {
+            localStorage.setItem('bambuspool_lang', settingsObj.language);
+          } else {
+            localStorage.removeItem('bambuspool_lang');
+          }
           await this._hass.callService('mqtt', 'publish', {
             topic: 'spoolmanscale/printers/config',
             retain: true,
@@ -2846,6 +3155,10 @@
           this._lastPrintersSig = '';
           this._refreshTabLabels();
           this._renderPrinters();
+          this._renderHistory();
+          this._renderDrying();
+          const libCard = this.shadowRoot?.querySelector('spoolman-library-card');
+          if (libCard && this._hass) libCard.hass = this._hass;
           msgEl.style.color = '#16a34a';
           msgEl.textContent = this._t('saved');
           setTimeout(() => {
@@ -2998,7 +3311,7 @@
           activeWrap.innerHTML = `
             <div class="dry-empty-banner">
               <ha-icon icon="mdi:hair-dryer" style="--mdc-icon-size:18px;opacity:0.7;"></ha-icon>
-              <span>Er loopt momenteel geen actieve droogsessie.</span>
+              <span>${this._t('no_active_drying')}</span>
             </div>`;
         } else {
           const prevCharts = new Map();
@@ -3103,7 +3416,7 @@
       summary.textContent = `${filtered.length} droogsessie${filtered.length === 1 ? '' : 's'}`;
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty">Nog geen droogsessies geregistreerd.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty">${this._t('dry_empty')}</td></tr>`;
         return;
       }
 
@@ -3366,7 +3679,7 @@
       summary.textContent = `${filtered.length} print${filtered.length === 1 ? '' : 's'} · ${totalG.toFixed(1)} g verbruikt${totalMins > 0 ? ` · ${formatDuration(totalMins)}` : ''}${hasAnyCost ? ` · ${formatEur(totalCost, haCur)}` : ''}`;
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="empty">Nog geen prints gevonden in de geschiedenis.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="empty">${this._t('hist_empty')}</td></tr>`;
         return;
       }
 

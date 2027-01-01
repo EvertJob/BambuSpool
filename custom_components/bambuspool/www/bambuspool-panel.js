@@ -1,9 +1,16 @@
 (() => {
+  const _panelVer = (() => {
+    try {
+      return new URL(import.meta.url).searchParams.get('v') || '1.0.0';
+    } catch {
+      return '1.0.0';
+    }
+  })();
   const MODULES = [
-    '/bambuspool_static/drying-chart.js?v=1.0.0',
-    '/bambuspool_static/spool-detail-popup.js?v=1.0.0',
-    '/bambuspool_static/spoolman-library-card.js?v=1.0.0',
-    '/bambuspool_static/spoolman-tabs-card.js?v=1.0.0',
+    `/bambuspool_static/drying-chart.js?v=${encodeURIComponent(_panelVer)}`,
+    `/bambuspool_static/spool-detail-popup.js?v=${encodeURIComponent(_panelVer)}`,
+    `/bambuspool_static/spoolman-library-card.js?v=${encodeURIComponent(_panelVer)}`,
+    `/bambuspool_static/spoolman-tabs-card.js?v=${encodeURIComponent(_panelVer)}`,
   ];
 
   const loadScript = (src) =>

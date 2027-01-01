@@ -1,7 +1,7 @@
 """Constants for the BambuSpool integration."""
 
 DOMAIN = "bambuspool"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 STATIC_URL_BASE = "/bambuspool_static"
 PANEL_URL_PATH = "bambuspool"

@@ -87,6 +87,8 @@ class BambuSpoolManager:
 
         self.known_ams_slots: dict[str, dict[str, Any]] = {}
         self._last_dry_sample_ts: dict[str, float] = {}
+        self._hms_pending_tasks: dict[str, asyncio.Task[Any]] = {}
+        self._hms_last_notified: dict[str, float] = {}
 
     @property
     def cfg(self) -> dict[str, Any]:
@@ -649,16 +651,39 @@ class BambuSpoolManager:
             return
 
         hm = HMS_ERR_RE.match(eid)
-        if hm and new_val == "on" and old_val != "on":
+        if hm:
             px = hm.group(1)
-            if self.settings.get("notifyHmsError", True):
-                p_name = self._printer_display_name(px, use_scale_name=False)
-                self.hass.async_create_task(
-                    self._async_send_notification(
-                        f"BambuSpool: Fout op {p_name}",
-                        f"Er is een HMS- of printfout gedetecteerd op {p_name}.",
+            if new_val == "on" and old_val != "on":
+                if self.settings.get("notifyHmsError", True) and eid not in self._hms_pending_tasks:
+                    self._hms_pending_tasks[eid] = self.hass.async_create_task(
+                        self._async_debounced_hms_notify(eid, px)
                     )
-                )
+            elif new_val != "on":
+                task = self._hms_pending_tasks.pop(eid, None)
+                if task and not task.done():
+                    task.cancel()
+
+    async def _async_debounced_hms_notify(self, eid: str, px: str) -> None:
+        """Wait 10s before notifying so brief HMS sensor blips do not spam."""
+        try:
+            await asyncio.sleep(10)
+        except asyncio.CancelledError:
+            return
+        finally:
+            self._hms_pending_tasks.pop(eid, None)
+
+        st = self.hass.states.get(eid)
+        if not st or st.state != "on":
+            return
+        now = time.time()
+        if now - self._hms_last_notified.get(eid, 0.0) < 300:
+            return
+        self._hms_last_notified[eid] = now
+        p_name = self._printer_display_name(px, use_scale_name=False)
+        await self._async_send_notification(
+            f"BambuSpool: Fout op {p_name}",
+            f"Er is een HMS- of printfout gedetecteerd op {p_name}.",
+        )
 
     async def _async_on_printer_status_change(
         self, px: str, old_val: str, new_val: str
