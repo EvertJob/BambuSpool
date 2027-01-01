@@ -4565,6 +4565,24 @@
       });
     }
 
+    async _syncBackend(subtopic, payload, retain = false) {
+      if (this._hass && typeof this._hass.callWS === 'function') {
+        try {
+          await this._hass.callWS({ type: 'bambuspool/sync', subtopic, payload, retain });
+          return;
+        } catch (_e) {}
+      }
+      if (this._hass?.states && Object.keys(this._hass.states).length) {
+        try {
+          await this._hass.callService('mqtt', 'publish', {
+            topic: `spoolmanscale/${subtopic}`,
+            retain,
+            payload: JSON.stringify(payload),
+          });
+        } catch (_e) {}
+      }
+    }
+
     _renderStatusPills() {
       if (!this._hass) return;
       const root = this._settingsShadow;
@@ -5550,6 +5568,8 @@
             modelId: p.modelId,
             amsType: p.amsType,
             amsUnits: p.amsUnits,
+            custom_sensors_count: Object.keys(p).filter((k) => k.startsWith('sns_') && p[k]).length,
+            custom_ams_trays_count: Object.values(p.amsTrayEntities || {}).filter(Boolean).length,
             lastMaintenanceG: p.lastMaintenanceG || 0,
             entities_present: {
               printstatus: st[`sensor.${px}_printstatus`]?.state || st[`sensor.${px}_print_status`]?.state || null,
@@ -5576,7 +5596,7 @@
 
         return {
           exported_at: new Date().toISOString(),
-          integration_version: '1.0.0',
+          integration_version: '1.4.1',
           ha_version: this._hass?.config?.version || 'unknown',
           ha_language: this._hass?.language || 'unknown',
           ha_currency: this._hass?.config?.currency || 'EUR',
@@ -5588,11 +5608,20 @@
             spoolmanUrl: g.spoolmanUrl ? '[REDACTED_URL]' : '',
             scaleHost: g.scaleHost ? '[REDACTED]' : '',
             defaultTab: g.defaultTab,
+            amsColumns: g.amsColumns,
+            printerLayout: g.printerLayout,
+            printerColumns: g.printerColumns,
+            printerScale: g.printerScale,
+            printerPhotoMode: g.printerPhotoMode,
+            tabOrder: g.tabOrder,
+            hiddenTabs: g.hiddenTabs,
             showPhotoOverlays: g.showPhotoOverlays,
+            hideArchived: g.hideArchived,
             maintenanceKg: g.maintenanceKg,
             notifyHmsError: g.notifyHmsError,
             notifyPrintDone: g.notifyPrintDone,
             notifyDryDone: g.notifyDryDone,
+            flowsEnabled: g.flowsEnabled,
             abrasiveCheck: g.abrasiveCheck,
             low_stock_g: g.lowStockG,
             notify_low_stock: g.notifyLowStock,
@@ -5610,12 +5639,16 @@
             archived_spools_count: archCount,
             print_log_count: Number((st['sensor.bambuspool_print_log'] || st['sensor.spoolmanscale_print_log'])?.state || 0),
             dry_log_count: Number((st['sensor.bambuspool_dry_log'] || st['sensor.spoolmanscale_dry_log'])?.state || 0),
+            flow_nodes_count: Array.isArray(st['sensor.bambuspool_flows_config']?.attributes?.nodes) ? st['sensor.bambuspool_flows_config'].attributes.nodes.length : 0,
+            flow_edges_count: Array.isArray(st['sensor.bambuspool_flows_config']?.attributes?.edges) ? st['sensor.bambuspool_flows_config'].attributes.edges.length : 0,
             mqtt_recent_topics: mqttTopics,
           },
           custom_elements_registered: {
             'spoolman-tabs-card': Boolean(customElements.get('spoolman-tabs-card')),
             'spoolman-library-card': Boolean(customElements.get('spoolman-library-card')),
             'spoolman-drying-chart': Boolean(customElements.get('spoolman-drying-chart')),
+            'spoolman-stl-viewer': Boolean(customElements.get('spoolman-stl-viewer')),
+            'bambu-flow-builder': Boolean(customElements.get('bambu-flow-builder')),
             'spool-detail-popup': Boolean(window.__spoolDetailPopupRegistered),
           },
           printers,
@@ -5803,11 +5836,7 @@
                 const curSettings = { ...this._getGlobalSettings(), deletedPrinters: prevDel };
                 const payloadObj = { printers: curPrinters, settings: curSettings };
                 localStorage.setItem('spoolmanscale_printers_config', JSON.stringify(payloadObj));
-                await this._hass.callService('mqtt', 'publish', {
-                  topic: 'spoolmanscale/printers/config',
-                  retain: true,
-                  payload: JSON.stringify(payloadObj),
-                });
+                await this._syncBackend('printers/config', payloadObj, true);
                 ov.remove();
                 this._lastPrintersSig = '';
                 this._renderPrinters();
@@ -5831,11 +5860,7 @@
           const curSettings = { ...this._getGlobalSettings(), deletedPrinters: nextDel };
           const payloadObj = { printers: curPrinters, settings: curSettings };
           localStorage.setItem('spoolmanscale_printers_config', JSON.stringify(payloadObj));
-          await this._hass.callService('mqtt', 'publish', {
-            topic: 'spoolmanscale/printers/config',
-            retain: true,
-            payload: JSON.stringify(payloadObj),
-          });
+          await this._syncBackend('printers/config', payloadObj, true);
           this._lastPrintersSig = '';
           this._renderPrinters();
           this._closeSettingsModal();
@@ -5860,11 +5885,7 @@
         if (!this._hass) return;
         const msgEl = shadow.getElementById('save-msg');
         try {
-          await this._hass.callService('mqtt', 'publish', {
-            topic: 'spoolmanscale/scale/command',
-            retain: false,
-            payload: JSON.stringify({ cmd: 'tare' }),
-          });
+          await this._syncBackend('scale/command', { cmd: 'tare' }, false);
           msgEl.style.color = '#16a34a';
           msgEl.textContent = this._t('tare_sent');
           setTimeout(() => {
@@ -5984,11 +6005,7 @@
           } else {
             localStorage.removeItem('bambuspool_lang');
           }
-          await this._hass.callService('mqtt', 'publish', {
-            topic: 'spoolmanscale/printers/config',
-            retain: true,
-            payload: JSON.stringify(payloadObj),
-          });
+          await this._syncBackend('printers/config', payloadObj, true);
           this._renderStatusPills();
           if (this._hass.states?.['automation.spoolmanscale_publish_dynamic_ams_printer_registry']) {
             try {
@@ -6491,14 +6508,7 @@
             else delete prevLogs[sidKey];
           }
           try {
-            await this._hass.callService('mqtt', 'publish', {
-              topic: 'spoolmanscale/dry_log',
-              retain: true,
-              payload: JSON.stringify({
-                logs: prevLogs,
-                sessions: newSessions,
-              }),
-            });
+            await this._syncBackend('dry_log', { logs: prevLogs, sessions: newSessions }, true);
           } catch (err) {
             console.error('Failed to delete drying session:', err);
           }

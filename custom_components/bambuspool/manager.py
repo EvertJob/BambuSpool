@@ -1082,6 +1082,53 @@ class BambuSpoolManager:
             "vendor_id": vendor_id,
         }
 
+    async def async_handle_frontend_sync(
+        self, subtopic: str, payload: dict[str, Any], retain: bool = False
+    ) -> None:
+        """Persist frontend state changes directly in HA storage and best-effort publish to MQTT."""
+        rel = subtopic.strip().lstrip("/")
+        if rel == "printers/config":
+            self.printers_config = payload
+            await self._async_on_printers_config_updated()
+            await self._async_mqtt_publish("printers/config", payload, retain=True)
+            return
+        if rel == "ams/assign":
+            await self._async_handle_ams_assign(payload)
+            return
+        if rel.startswith("ams/state/"):
+            parts = rel.split("/")
+            if len(parts) == 4 and parts[3].isdigit():
+                key = f"{parts[2]}_slot_{int(parts[3])}"
+                sid = int(payload.get("spool_id") or 0)
+                if sid <= 0:
+                    self.ams_assignments.pop(key, None)
+                else:
+                    self.ams_assignments[key] = {
+                        "spool_id": sid,
+                        "weight_g": float(payload.get("weight_g") or 0),
+                        "filament": str(payload.get("filament") or ""),
+                        "color": str(payload.get("color") or ""),
+                    }
+                await self.async_save()
+                self._notify_update()
+            await self._async_mqtt_publish(rel, payload, retain=retain)
+            return
+        if rel == "dry_log":
+            if "logs" in payload and "sessions" in payload:
+                self.dry_log = payload
+                await self.async_save()
+                self._notify_update()
+            await self._async_mqtt_publish("dry_log", payload, retain=True)
+            return
+        if rel == "spool_log":
+            if isinstance(payload.get("logs"), dict):
+                self.print_log = payload["logs"]
+                await self.async_save()
+                self._notify_update()
+            await self._async_mqtt_publish("spool_log", payload, retain=True)
+            return
+        await self._async_mqtt_publish(rel, payload, retain=retain)
+
     async def _async_deduct_spool_weight(self, spool_id: int, used_g: float) -> None:
         """Deduct filament weight via Spoolman HA service or direct Spoolman HTTP API."""
         if used_g <= 0:

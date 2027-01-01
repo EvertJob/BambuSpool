@@ -1698,11 +1698,16 @@
                 if (f) { f.job = newJob; changed++; }
               }
             }
-            await curHa.callService('mqtt', 'publish', {
-              topic: 'spoolmanscale/spool_log',
-              retain: true,
-              payload: JSON.stringify({ logs: nextLogs }),
-            });
+            const syncPayload = { logs: nextLogs };
+            if (typeof curHa.callWS === 'function') {
+              try {
+                await curHa.callWS({ type: 'bambuspool/sync', subtopic: 'spool_log', payload: syncPayload, retain: true });
+              } catch (_e) {
+                await curHa.callService('mqtt', 'publish', { topic: 'spoolmanscale/spool_log', retain: true, payload: JSON.stringify(syncPayload) });
+              }
+            } else {
+              await curHa.callService('mqtt', 'publish', { topic: 'spoolmanscale/spool_log', retain: true, payload: JSON.stringify(syncPayload) });
+            }
             entry.job = newJob;
             heroTitle.textContent = newJob;
             if (renameRow) renameRow.style.display = 'none';
@@ -1755,18 +1760,23 @@
         const w = Number(remainingG ?? 0);
         try {
           setFeedback(_pt('loading_ams'));
-          await ha.hass.callService('mqtt', 'publish', {
-            topic: 'spoolmanscale/ams/assign',
-            retain: false,
-            payload: JSON.stringify({
-              event: 'spoolman_assign_ams',
-              spool_id: spoolId,
-              printer: targetSlot.printerId,
-              ams_slot: targetSlot.slotNum,
-              remaining_weight_g: Number.isFinite(w) ? Math.max(0, w) : 0,
-              timestamp: new Date().toISOString(),
-            }),
-          });
+          const assignPayload = {
+            event: 'spoolman_assign_ams',
+            spool_id: spoolId,
+            printer: targetSlot.printerId,
+            ams_slot: targetSlot.slotNum,
+            remaining_weight_g: Number.isFinite(w) ? Math.max(0, w) : 0,
+            timestamp: new Date().toISOString(),
+          };
+          if (typeof ha.hass.callWS === 'function') {
+            try {
+              await ha.hass.callWS({ type: 'bambuspool/sync', subtopic: 'ams/assign', payload: assignPayload, retain: false });
+            } catch (_e) {
+              await ha.hass.callService('mqtt', 'publish', { topic: 'spoolmanscale/ams/assign', retain: false, payload: JSON.stringify(assignPayload) });
+            }
+          } else {
+            await ha.hass.callService('mqtt', 'publish', { topic: 'spoolmanscale/ams/assign', retain: false, payload: JSON.stringify(assignPayload) });
+          }
           setFeedback(`Spoel #${spoolId} geladen in ${targetSlot.title}.`);
           setTimeout(closeModal, 650);
         } catch (err) {
@@ -1787,17 +1797,23 @@
               value: 0,
             });
           }
-          await ha.hass.callService('mqtt', 'publish', {
-            topic: `spoolmanscale/ams/state/${currentAmsSlot.printerId}/${currentAmsSlot.slotNum}`,
-            retain: true,
-            payload: JSON.stringify({
-              spool_id: 0,
-              weight_g: 0,
-              occupied: false,
-              filament: 'Empty',
-              color: '',
-            }),
-          });
+          const clearPayload = {
+            spool_id: 0,
+            weight_g: 0,
+            occupied: false,
+            filament: 'Empty',
+            color: '',
+          };
+          const clearSub = `ams/state/${currentAmsSlot.printerId}/${currentAmsSlot.slotNum}`;
+          if (typeof ha.hass.callWS === 'function') {
+            try {
+              await ha.hass.callWS({ type: 'bambuspool/sync', subtopic: clearSub, payload: clearPayload, retain: true });
+            } catch (_e) {
+              await ha.hass.callService('mqtt', 'publish', { topic: `spoolmanscale/${clearSub}`, retain: true, payload: JSON.stringify(clearPayload) });
+            }
+          } else {
+            await ha.hass.callService('mqtt', 'publish', { topic: `spoolmanscale/${clearSub}`, retain: true, payload: JSON.stringify(clearPayload) });
+          }
           setFeedback(`${currentAmsSlot.title} ${_pt('slot_cleared')}`);
           setTimeout(closeModal, 650);
         } catch (err) {
@@ -1825,14 +1841,19 @@
             duration: null,
             spools: [spoolId],
           };
-          await ha.hass.callService('mqtt', 'publish', {
-            topic: 'spoolmanscale/dry_log',
-            retain: true,
-            payload: JSON.stringify({
-              logs: prevLogs,
-              sessions: [newSession, ...prevSessions].slice(0, 50),
-            }),
-          });
+          const dryPayload = {
+            logs: prevLogs,
+            sessions: [newSession, ...prevSessions].slice(0, 50),
+          };
+          if (typeof ha.hass.callWS === 'function') {
+            try {
+              await ha.hass.callWS({ type: 'bambuspool/sync', subtopic: 'dry_log', payload: dryPayload, retain: true });
+            } catch (_e) {
+              await ha.hass.callService('mqtt', 'publish', { topic: 'spoolmanscale/dry_log', retain: true, payload: JSON.stringify(dryPayload) });
+            }
+          } else {
+            await ha.hass.callService('mqtt', 'publish', { topic: 'spoolmanscale/dry_log', retain: true, payload: JSON.stringify(dryPayload) });
+          }
           setFeedback(_pt('dried_saved'));
         } catch (err) {
           setFeedback(`${_pt('save_err')}: ${err?.message || err}`);

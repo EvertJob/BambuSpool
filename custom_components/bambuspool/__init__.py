@@ -250,6 +250,32 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
         websocket_api.async_register_command(hass, _ws_spoolman_catalog)
         websocket_api.async_register_command(hass, _ws_create_spool)
+
+        @websocket_api.websocket_command(
+            {
+                vol.Required("type"): "bambuspool/sync",
+                vol.Required("subtopic"): cv.string,
+                vol.Required("payload"): dict,
+                vol.Optional("retain", default=False): cv.boolean,
+            }
+        )
+        @websocket_api.async_response
+        async def _ws_sync(
+            hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+        ) -> None:
+            for mgr in hass.data.get(DOMAIN, {}).values():
+                if isinstance(mgr, BambuSpoolManager):
+                    try:
+                        await mgr.async_handle_frontend_sync(
+                            msg["subtopic"], msg["payload"], bool(msg.get("retain", False))
+                        )
+                        connection.send_result(msg["id"], {"ok": True})
+                    except Exception as err:  # noqa: BLE001
+                        connection.send_error(msg["id"], "sync_failed", str(err))
+                    return
+            connection.send_error(msg["id"], "not_ready", "BambuSpool manager not initialized")
+
+        websocket_api.async_register_command(hass, _ws_sync)
         hass.data[DOMAIN]["ws_registered"] = True
 
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.4.0-16a34a?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.4.1-16a34a?style=for-the-badge">
   <img alt="HACS" src="https://img.shields.io/badge/HACS-Ready-0ea5e9?style=for-the-badge">
   <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-2024.8%2B-41bdf5?style=for-the-badge&logo=homeassistant&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/i18n-12%20Languages-f97316?style=for-the-badge">
@@ -145,7 +145,7 @@ BambuSpool includes a zero-dependency **WebGL 3D Model Viewer** (`custom:spoolma
 
 1. Open **HACS** in Home Assistant.
 2. Search for **BambuSpool** under **Integrations** (or click the **⋮** menu top-right -> **Custom repositories** -> add your GitHub URL with category **Integration**).
-3. Click **Download** (`v1.4.0`).
+3. Click **Download** (`v1.4.1`).
 4. **Restart Home Assistant** once so the new Python domain `bambuspool` is registered.
 
 ### Option B: Manual Installation
