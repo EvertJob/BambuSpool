@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: BambuSpool Documentation
+    url: https://github.com/EvertJob/BambuSpool#readme
+    about: Setup instructions, MQTT topics, and troubleshooting

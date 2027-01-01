@@ -1,0 +1,60 @@
+name: Issue Auto-Labeler & Triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auto-label and check diagnostic JSON
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const title = (issue.title || '').toLowerCase();
+            const body = (issue.body || '').toLowerCase();
+            const text = `${title}\n${body}`;
+            const existing = new Set((issue.labels || []).map(l => l.name.toLowerCase()));
+            const toAdd = [];
+
+            const isEnhancement = /\b(feature|enhancement|verbetering|suggest|request|idee|add support|wishlist)\b/.test(text);
+            const isBug = /\b(bug|error|fail|failed|crash|broken|issue|fout|werkt niet|not working|doesn't work|not showing)\b/.test(text);
+
+            if (!existing.has('bug') && !existing.has('enhancement')) {
+              if (isEnhancement && !isBug) {
+                toAdd.push('enhancement');
+              } else if (isBug) {
+                toAdd.push('bug');
+              }
+            }
+
+            if (toAdd.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: toAdd,
+              });
+            }
+
+            const isBugFinal = existing.has('bug') || toAdd.includes('bug');
+            const hasJson = body.includes('"exported_at"') || body.includes('"card_version"') || body.includes('"printers_db_loaded"');
+
+            if (isBugFinal && !hasJson) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: [
+                  '👋 Thanks for opening this issue!',
+                  '',
+                  'To help us diagnose this quickly, please paste your **Diagnostic JSON** from **BambuSpool → Settings (⚙️) → Help → Copy JSON** in a reply.',
+                  '*(All IP addresses, serial numbers, and device names are automatically anonymized.)*'
+                ].join('\n'),
+              });
+            }

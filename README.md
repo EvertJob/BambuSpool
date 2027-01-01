@@ -10,7 +10,7 @@
   <img alt="HACS" src="https://img.shields.io/badge/HACS-Ready-0ea5e9?style=for-the-badge">
   <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-2024.8%2B-41bdf5?style=for-the-badge&logo=homeassistant&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/i18n-NL%20%7C%20EN%20%7C%20DE%20%7C%20FR-f97316?style=for-the-badge">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-64748b?style=for-the-badge">
+  <img alt="License" src="https://img.shields.io/badge/license-GPLv3-64748b?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -197,4 +197,4 @@ Need help or opening a GitHub Issue?
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [GNU General Public License v3.0 (GPLv3)](LICENSE).
