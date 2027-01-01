@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BambuSpool Einrichtung",
+        "description": "Verbinden Sie Ihren Spoolman-Server, Bambu Lab Drucker und optional die ESP32-Filamentwaage.",
+        "data": {
+          "spoolman_url": "Spoolman Server URL",
+          "printers": "Bambu Lab Drucker",
+          "show_sidebar": "BambuSpool zur Home Assistant Seitenleiste hinzufügen",
+          "sidebar_title": "Titel in der Seitenleiste",
+          "sidebar_icon": "Symbol in der Seitenleiste",
+          "low_stock_g": "Schwellenwert für niedrigen Bestand (Gramm)",
+          "deduct_on_fail": "Anteiliges Filament bei fehlgeschlagenem Druck abziehen",
+          "mqtt_prefix": "MQTT Basis-Topic (ESP32 Waage)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zur Spoolman-API fehlgeschlagen. Prüfen Sie URL und Port (Standard 7912).",
+      "invalid_url": "Bitte geben Sie eine gültige http:// oder https:// URL ein."
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BambuSpool Optionen",
+        "description": "Spoolman-Verbindung, Drucker, Seitenleiste und Schwellenwerte anpassen.",
+        "data": {
+          "spoolman_url": "Spoolman Server URL",
+          "printers": "Bambu Lab Drucker",
+          "show_sidebar": "BambuSpool in der Seitenleiste anzeigen",
+          "sidebar_title": "Titel in der Seitenleiste",
+          "sidebar_icon": "Symbol in der Seitenleiste",
+          "low_stock_g": "Schwellenwert für niedrigen Bestand (Gramm)",
+          "deduct_on_fail": "Anteiliges Filament bei fehlgeschlagenem Druck abziehen",
+          "mqtt_prefix": "MQTT Basis-Topic (ESP32 Waage)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zur Spoolman-API fehlgeschlagen. Prüfen Sie URL und Port (Standard 7912).",
+      "invalid_url": "Bitte geben Sie eine gültige http:// oder https:// URL ein."
+    }
+  }
+}

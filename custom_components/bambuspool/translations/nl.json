@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BambuSpool Instellen",
+        "description": "Koppel je Spoolman-server, Bambu Lab printers en optionele ESP32 filamentweegschaal.",
+        "data": {
+          "spoolman_url": "Spoolman Server URL",
+          "printers": "Bambu Lab Printers",
+          "show_sidebar": "Voeg BambuSpool toe aan het Home Assistant zijmenu",
+          "sidebar_title": "Naam in zijmenu",
+          "sidebar_icon": "Icoon in zijmenu",
+          "low_stock_g": "Low-stock drempelwaarde (gram)",
+          "deduct_on_fail": "Verbruikt filament proportioneel afboeken bij mislukte print",
+          "mqtt_prefix": "MQTT basis-topic (ESP32 Weegschaal)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met de Spoolman API. Controleer URL en poort (standaard 7912).",
+      "invalid_url": "Voer een geldige http:// of https:// URL in."
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool is al geconfigureerd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BambuSpool Opties",
+        "description": "Pas de Spoolman-verbinding, actieve printers, zijmenu-weergave en drempelwaarden aan.",
+        "data": {
+          "spoolman_url": "Spoolman Server URL",
+          "printers": "Bambu Lab Printers",
+          "show_sidebar": "Toon BambuSpool in het Home Assistant zijmenu",
+          "sidebar_title": "Naam in zijmenu",
+          "sidebar_icon": "Icoon in zijmenu",
+          "low_stock_g": "Low-stock drempelwaarde (gram)",
+          "deduct_on_fail": "Verbruikt filament proportioneel afboeken bij mislukte print",
+          "mqtt_prefix": "MQTT basis-topic (ESP32 Weegschaal)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met de Spoolman API. Controleer URL en poort (standaard 7912).",
+      "invalid_url": "Voer een geldige http:// of https:// URL in."
+    }
+  }
+}

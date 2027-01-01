@@ -1,0 +1,20 @@
+archive_spool:
+  name: Archive or restore spool
+  description: Marks a filament spool as archived (or active again) in Spoolman without deleting it.
+  fields:
+    spool_id:
+      name: Spool ID
+      description: Numeric Spoolman spool ID.
+      required: true
+      example: 27
+      selector:
+        number:
+          min: 1
+          mode: box
+    archived:
+      name: Archived
+      description: True to archive the spool, false to restore it from archive.
+      required: false
+      default: true
+      selector:
+        boolean:

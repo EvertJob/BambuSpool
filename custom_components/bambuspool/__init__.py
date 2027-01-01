@@ -1,0 +1,142 @@
+"""The BambuSpool integration."""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import voluptuous as vol
+
+from homeassistant.components import frontend
+from homeassistant.components.frontend import add_extra_js_url
+from homeassistant.components.http import StaticPathConfig
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import Platform
+from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.helpers import config_validation as cv
+
+from .const import (
+    CONF_SHOW_SIDEBAR,
+    CONF_SIDEBAR_ICON,
+    CONF_SIDEBAR_TITLE,
+    DEFAULT_SHOW_SIDEBAR,
+    DEFAULT_SIDEBAR_ICON,
+    DEFAULT_SIDEBAR_TITLE,
+    DOMAIN,
+    PANEL_COMPONENT_NAME,
+    PANEL_URL_PATH,
+    STATIC_URL_BASE,
+    VERSION,
+)
+from .manager import BambuSpoolManager
+
+PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+FRONTEND_MODULES = (
+    "drying-chart.js",
+    "spool-detail-popup.js",
+    "spoolman-library-card.js",
+    "spoolman-tabs-card.js",
+)
+
+
+async def _async_register_frontend(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Register bundled static files, Lovelace card modules, and sidebar panel."""
+    hass.data.setdefault(DOMAIN, {})
+    www_dir = Path(__file__).parent / "www"
+
+    if not hass.data[DOMAIN].get("static_registered"):
+        await hass.http.async_register_static_paths(
+            [
+                StaticPathConfig(
+                    STATIC_URL_BASE,
+                    str(www_dir),
+                    cache_headers=False,
+                )
+            ]
+        )
+        for mod in FRONTEND_MODULES:
+            add_extra_js_url(hass, f"{STATIC_URL_BASE}/{mod}?v={VERSION}")
+        hass.data[DOMAIN]["static_registered"] = True
+
+    cfg: dict[str, Any] = {**entry.data, **entry.options}
+    show_sidebar = cfg.get(CONF_SHOW_SIDEBAR, DEFAULT_SHOW_SIDEBAR)
+    title = cfg.get(CONF_SIDEBAR_TITLE, DEFAULT_SIDEBAR_TITLE) or DEFAULT_SIDEBAR_TITLE
+    icon = cfg.get(CONF_SIDEBAR_ICON, DEFAULT_SIDEBAR_ICON) or DEFAULT_SIDEBAR_ICON
+
+    if PANEL_URL_PATH in hass.data.get("frontend_panels", {}):
+        frontend.async_remove_panel(hass, PANEL_URL_PATH)
+
+    if show_sidebar:
+        frontend.async_register_built_in_panel(
+            hass,
+            component_name="custom",
+            sidebar_title=title,
+            sidebar_icon=icon,
+            frontend_url_path=PANEL_URL_PATH,
+            config={
+                "_panel_custom": {
+                    "name": PANEL_COMPONENT_NAME,
+                    "module_url": f"{STATIC_URL_BASE}/bambuspool-panel.js?v={VERSION}",
+                }
+            },
+            require_admin=False,
+        )
+
+
+async def async_setup(hass: HomeAssistant, config: dict[str, Any]) -> bool:
+    """Set up BambuSpool domain."""
+    hass.data.setdefault(DOMAIN, {})
+    return True
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Set up BambuSpool from a config entry."""
+    hass.data.setdefault(DOMAIN, {})
+    await _async_register_frontend(hass, entry)
+
+    manager = BambuSpoolManager(hass, entry)
+    await manager.async_start()
+    hass.data[DOMAIN][entry.entry_id] = manager
+
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    if not hass.services.has_service(DOMAIN, "archive_spool"):
+        async def _handle_archive_spool(call: ServiceCall) -> None:
+            sid = int(call.data["spool_id"])
+            archived = bool(call.data.get("archived", True))
+            for mgr in hass.data.get(DOMAIN, {}).values():
+                if isinstance(mgr, BambuSpoolManager):
+                    await mgr.async_set_spool_archived(sid, archived)
+
+        hass.services.async_register(
+            DOMAIN,
+            "archive_spool",
+            _handle_archive_spool,
+            schema=vol.Schema(
+                {
+                    vol.Required("spool_id"): cv.positive_int,
+                    vol.Optional("archived", default=True): cv.boolean,
+                }
+            ),
+        )
+
+    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+    return True
+
+
+async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Handle options update."""
+    await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Unload a BambuSpool config entry."""
+    unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unload_ok:
+        manager: BambuSpoolManager | None = hass.data[DOMAIN].pop(entry.entry_id, None)
+        if manager:
+            await manager.async_stop()
+        if PANEL_URL_PATH in hass.data.get("frontend_panels", {}):
+            frontend.async_remove_panel(hass, PANEL_URL_PATH)
+    return unload_ok

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420">
+  <defs>
+    <style>
+      .box { fill: #1e293b; stroke: #334155; stroke-width: 2; rx: 16; }
+      .hub { fill: #0f172a; stroke: #22c55e; stroke-width: 3; rx: 20; }
+      .opt { fill: #1e293b; stroke: #0ea5e9; stroke-width: 2; stroke-dasharray: 6 4; rx: 16; }
+      .ttl { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 16px; font-weight: 800; fill: #f8fafc; }
+      .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 12px; font-weight: 500; fill: #94a3b8; }
+      .tag { font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 700; fill: #38bdf8; }
+      .arr { stroke: #64748b; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .arr-g { stroke: #22c55e; stroke-width: 2.5; fill: none; marker-end: url(#arrowG); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+  <rect width="980" height="420" rx="22" fill="#0b1120"/>
+
+  <!-- Left column: Printers & Scale -->
+  <rect class="box" x="36" y="44" width="250" height="130"/>
+  <text class="ttl" x="56" y="76">1. Bambu Lab Printers + AMS</text>
+  <text class="sub" x="56" y="100">Via ha-bambulab integration</text>
+  <text class="sub" x="56" y="120">• Print status, progress &amp; weight</text>
+  <text class="sub" x="56" y="138">• Active AMS tray &amp; drying temp/%RH</text>
+  <text class="sub" x="56" y="156">• Cover image &amp; HMS/door alerts</text>
+
+  <rect class="opt" x="36" y="236" width="250" height="140"/>
+  <text class="ttl" x="56" y="268">4. ESP32 Scale (Optional)</text>
+  <text class="sub" x="56" y="292">SpoolmanScale / NFC + Load Cell</text>
+  <text class="sub" x="56" y="312">• Weighs spool &amp; scans NFC tag</text>
+  <text class="sub" x="56" y="330">• Assigns spool to AMS slot on screen</text>
+  <text class="tag" x="56" y="354">MQTT: spoolmanscale/#</text>
+
+  <!-- Center: BambuSpool Hub -->
+  <rect class="hub" x="356" y="78" width="276" height="264"/>
+  <text class="ttl" x="380" y="114" fill="#22c55e">2. BambuSpool v1.0.0 (HA Hub)</text>
+  <text class="sub" x="380" y="138">custom_components/bambuspool</text>
+  <text class="sub" x="380" y="166">• Auto-discovers all 14 Bambu models</text>
+  <text class="sub" x="380" y="186">• Tracks active AMS slots every 30s</text>
+  <text class="sub" x="380" y="206">• Multi-color &amp; failover weight split</text>
+  <text class="sub" x="380" y="226">• Saves print cover snapshots &amp; costs</text>
+  <text class="sub" x="380" y="246">• Records AMS drying temp/%RH curves</text>
+  <text class="sub" x="380" y="266">• Publishes dynamic AMS scale registry</text>
+  <text class="sub" x="380" y="286">• Smart alerts &amp; privacy-safe JSON</text>
+  <text class="tag" x="380" y="316">Storage: .storage/bambuspool.state</text>
+
+  <!-- Right column: Spoolman & UI -->
+  <rect class="box" x="700" y="44" width="244" height="130"/>
+  <text class="ttl" x="720" y="76">3. Spoolman Server</text>
+  <text class="sub" x="720" y="100">REST API (:7912/api/v1)</text>
+  <text class="sub" x="720" y="120">• Central filament &amp; price DB</text>
+  <text class="sub" x="720" y="138">• Automatic weight deduction</text>
+  <text class="sub" x="720" y="156">• Non-destructive spool archiving</text>
+
+  <rect class="box" x="700" y="236" width="244" height="140"/>
+  <text class="ttl" x="720" y="268">5. Sidebar Panel &amp; Cards</text>
+  <text class="sub" x="720" y="292">Bundled Web Components (NL/EN/DE/FR)</text>
+  <text class="sub" x="720" y="312">• Printers &amp; live overlays</text>
+  <text class="sub" x="720" y="330">• Filament library &amp; Print history</text>
+  <text class="sub" x="720" y="348">• Interactive drying SVG charts</text>
+
+  <!-- Arrows -->
+  <path class="arr-g" d="M 286 112 L 352 155"/>
+  <path class="arr" d="M 286 300 L 352 255"/>
+  <path class="arr" d="M 352 275 L 288 318"/>
+  <path class="arr-g" d="M 632 155 L 696 112"/>
+  <path class="arr" d="M 696 130 L 634 173"/>
+  <path class="arr-g" d="M 632 255 L 696 298"/>
+</svg>

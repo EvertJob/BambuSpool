@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BambuSpool Setup",
+        "description": "Connect your Spoolman server, Bambu Lab printers, and optional ESP32 filament scale.",
+        "data": {
+          "spoolman_url": "Spoolman Server URL",
+          "printers": "Bambu Lab Printers",
+          "show_sidebar": "Add BambuSpool to Home Assistant sidebar",
+          "sidebar_title": "Sidebar title",
+          "sidebar_icon": "Sidebar icon",
+          "low_stock_g": "Low-stock threshold (grams)",
+          "deduct_on_fail": "Deduct proportional filament on failed print",
+          "mqtt_prefix": "MQTT base topic (ESP32 Scale)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to Spoolman API. Verify the URL and port (default 7912).",
+      "invalid_url": "Please enter a valid http:// or https:// URL."
+    },
+    "abort": {
+      "single_instance_allowed": "BambuSpool is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "BambuSpool Options",
+        "description": "Update Spoolman connection, active printers, sidebar settings, and thresholds.",
+        "data": {
+          "spoolman_url": "Spoolman Server URL",
+          "printers": "Bambu Lab Printers",
+          "show_sidebar": "Show BambuSpool in Home Assistant sidebar",
+          "sidebar_title": "Sidebar title",
+          "sidebar_icon": "Sidebar icon",
+          "low_stock_g": "Low-stock threshold (grams)",
+          "deduct_on_fail": "Deduct proportional filament on failed print",
+          "mqtt_prefix": "MQTT base topic (ESP32 Scale)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to Spoolman API. Verify the URL and port (default 7912).",
+      "invalid_url": "Please enter a valid http:// or https:// URL."
+    }
+  }
+}

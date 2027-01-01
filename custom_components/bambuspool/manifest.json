@@ -1,0 +1,13 @@
+{
+  "domain": "bambuspool",
+  "name": "BambuSpool",
+  "codeowners": ["@EvertJob"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "mqtt"],
+  "documentation": "https://github.com/EvertJob/BambuSpool",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/EvertJob/BambuSpool/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
