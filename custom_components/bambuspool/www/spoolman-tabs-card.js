@@ -4331,6 +4331,13 @@
                   const isActiveSlot =
                     traySt?.attributes?.active === true || traySt?.attributes?.in_extruder === true;
                   const activePrintHere = isActiveSlot && isPrinting;
+                  const trayVal = String(traySt?.state || '').trim();
+                  const hasUnlinkedTray =
+                    sid <= 0 &&
+                    traySt &&
+                    traySt.attributes?.empty !== true &&
+                    trayVal &&
+                    !['Empty', 'unknown', 'unavailable'].includes(trayVal);
 
                   let subText = this._t('empty');
                   if (sid > 0) {
@@ -4341,14 +4348,21 @@
                       const wg = states[slotEid]?.attributes?.weight_g ?? 0;
                       subText = `#${sid} · ${wg} g`;
                     }
+                  } else if (hasUnlinkedTray) {
+                    subText = traySt.attributes?.name || trayVal;
                   }
 
+                  const trayHx = hasUnlinkedTray
+                    ? normalizeHex(traySt.attributes?.color || (Array.isArray(traySt.attributes?.cols) ? traySt.attributes.cols[0] : ''))
+                    : '';
                   const cardStyle = activePrintHere
                     ? `background: color-mix(in srgb, ${hx || '#16a34a'} 34%, var(--card-background-color, #1c1c1c));`
                     : hx && sid > 0
                       ? `background: color-mix(in srgb, ${hx} 28%, var(--card-background-color, #1c1c1c)); border-color: ${hx};`
-                      : '';
-                  const iconColor = sid > 0 ? hx || '#16a34a' : '#94a3b8';
+                      : trayHx
+                        ? `border-color: ${trayHx};`
+                        : '';
+                  const iconColor = sid > 0 ? hx || '#16a34a' : trayHx || '#94a3b8';
 
                   return `
                     <div class="ams-slot-card ${activePrintHere ? 'active-printing' : ''}"
@@ -4370,6 +4384,7 @@
                         <div class="ams-slot-title">
                           <span>Slot ${slot}</span>
                           ${activePrintHere ? `<span class="ams-use-pill">${this._t('in_use')}</span>` : isActiveSlot ? `<span class="ams-loaded-pill">${this._t('loaded')}</span>` : ''}
+                          ${hasUnlinkedTray ? `<button type="button" class="ams-add-spool-btn" data-add-tray="${escapeHtml(trayEid)}" data-add-printer="${escapeHtml(`${px}_ams_${amsNum}`)}" data-add-slot="${slot}" style="margin-left:auto;border:1px solid rgba(3,169,244,0.45);background:rgba(3,169,244,0.14);color:var(--primary-color,#03a9f4);border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:700;cursor:pointer;">+ Spoolman</button>` : ''}
                         </div>
                         <div class="ams-slot-sub">${escapeHtml(subText)}</div>
                       </div>
@@ -4518,6 +4533,19 @@
               },
             })
           );
+        });
+      });
+      pane.querySelectorAll('.ams-add-spool-btn').forEach((btn) => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const detail = {
+            tray: btn.getAttribute('data-add-tray'),
+            assignPrinter: btn.getAttribute('data-add-printer'),
+            assignSlot: Number(btn.getAttribute('data-add-slot') || 0),
+          };
+          window.__bambuspoolPendingAddSpool = detail;
+          if (typeof this._switchTab === 'function') this._switchTab('filaments');
+          window.dispatchEvent(new CustomEvent('bambuspool-open-add-spool', { detail }));
         });
       });
       pane.querySelectorAll('.ams-slot-card').forEach((card) => {

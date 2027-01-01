@@ -64,3 +64,67 @@ simulate_flow:
       required: false
       selector:
         object:
+
+create_spool:
+  name: Create filament & spool in Spoolman
+  description: Creates a vendor (optional), filament (optional), and one or more spools in Spoolman, optionally assigning the first spool to an AMS slot.
+  fields:
+    filament_id:
+      name: Existing Filament ID
+      description: Existing Spoolman filament ID (if omitted, a new filament is created from the filament object).
+      required: false
+      selector:
+        number:
+          min: 1
+          mode: box
+    vendor_id:
+      name: Vendor ID
+      description: Existing Spoolman vendor ID.
+      required: false
+      selector:
+        number:
+          min: 1
+          mode: box
+    vendor_name:
+      name: Vendor name
+      description: Vendor name (reuses existing vendor or creates a new one in Spoolman).
+      required: false
+      selector:
+        text:
+    filament:
+      name: Filament fields
+      description: Spoolman filament object (name, material, color_hex, density, diameter, weight, spool_weight, price, settings_extruder_temp, settings_bed_temp).
+      required: false
+      selector:
+        object:
+    spool:
+      name: Spool fields
+      description: Spoolman spool object (remaining_weight, initial_weight, price, location, lot_nr, comment).
+      required: false
+      selector:
+        object:
+    count:
+      name: Count
+      description: Number of identical spools to create (1-10).
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 10
+          mode: box
+    assign_printer:
+      name: Assign Printer AMS Key
+      description: Target printer AMS key (e.g. prefix_ams_1) to assign the created spool to.
+      required: false
+      selector:
+        text:
+    assign_slot:
+      name: Assign AMS Slot
+      description: Target AMS slot number (1-4).
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 4
+          mode: box

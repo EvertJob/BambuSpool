@@ -6,7 +6,7 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.components import frontend
+from homeassistant.components import frontend, websocket_api
 from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
@@ -181,6 +181,76 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 }
             ),
         )
+
+    if not hass.services.has_service(DOMAIN, "create_spool"):
+        async def _handle_create_spool(call: ServiceCall) -> None:
+            for mgr in hass.data.get(DOMAIN, {}).values():
+                if isinstance(mgr, BambuSpoolManager):
+                    await mgr.async_create_spool_in_spoolman(dict(call.data))
+                    break
+
+        hass.services.async_register(
+            DOMAIN,
+            "create_spool",
+            _handle_create_spool,
+            schema=vol.Schema(
+                {
+                    vol.Optional("filament_id"): cv.positive_int,
+                    vol.Optional("vendor_id"): cv.positive_int,
+                    vol.Optional("vendor_name"): cv.string,
+                    vol.Optional("filament"): dict,
+                    vol.Optional("spool"): dict,
+                    vol.Optional("count", default=1): vol.All(vol.Coerce(int), vol.Range(min=1, max=10)),
+                    vol.Optional("assign_printer"): cv.string,
+                    vol.Optional("assign_slot"): vol.All(vol.Coerce(int), vol.Range(min=1, max=4)),
+                }
+            ),
+        )
+
+    if not hass.data[DOMAIN].get("ws_registered"):
+        @websocket_api.websocket_command({vol.Required("type"): "bambuspool/spoolman_catalog"})
+        @websocket_api.async_response
+        async def _ws_spoolman_catalog(
+            hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+        ) -> None:
+            for mgr in hass.data.get(DOMAIN, {}).values():
+                if isinstance(mgr, BambuSpoolManager):
+                    res = await mgr.async_get_spoolman_catalog()
+                    connection.send_result(msg["id"], res)
+                    return
+            connection.send_error(msg["id"], "not_ready", "BambuSpool manager not initialized")
+
+        @websocket_api.websocket_command(
+            {
+                vol.Required("type"): "bambuspool/create_spool",
+                vol.Optional("filament_id"): vol.Any(None, cv.positive_int),
+                vol.Optional("vendor_id"): vol.Any(None, cv.positive_int),
+                vol.Optional("vendor_name"): vol.Any(None, cv.string),
+                vol.Optional("filament"): dict,
+                vol.Optional("spool"): dict,
+                vol.Optional("count", default=1): vol.All(vol.Coerce(int), vol.Range(min=1, max=10)),
+                vol.Optional("assign_printer"): vol.Any(None, cv.string),
+                vol.Optional("assign_slot"): vol.Any(None, vol.All(vol.Coerce(int), vol.Range(min=0, max=4))),
+            }
+        )
+        @websocket_api.async_response
+        async def _ws_create_spool(
+            hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+        ) -> None:
+            payload = {k: v for k, v in msg.items() if k not in ("id", "type")}
+            for mgr in hass.data.get(DOMAIN, {}).values():
+                if isinstance(mgr, BambuSpoolManager):
+                    try:
+                        res = await mgr.async_create_spool_in_spoolman(payload)
+                        connection.send_result(msg["id"], res)
+                    except Exception as err:  # noqa: BLE001
+                        connection.send_error(msg["id"], "create_failed", str(err))
+                    return
+            connection.send_error(msg["id"], "not_ready", "BambuSpool manager not initialized")
+
+        websocket_api.async_register_command(hass, _ws_spoolman_catalog)
+        websocket_api.async_register_command(hass, _ws_create_spool)
+        hass.data[DOMAIN]["ws_registered"] = True
 
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     return True

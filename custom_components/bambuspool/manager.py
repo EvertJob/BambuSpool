@@ -976,6 +976,112 @@ class BambuSpoolManager:
             _LOGGER.warning("Failed to patch archive state for spool #%s: %s", spool_id, err)
         await self.async_refresh_spoolman()
 
+    async def _async_spoolman_req(
+        self, method: str, path: str, json_body: dict[str, Any] | None = None
+    ) -> Any:
+        """Execute a Spoolman REST API request and return parsed JSON."""
+        session = async_get_clientsession(self.hass)
+        url = f"{self.spoolman_url}{path}"
+        async with asyncio.timeout(12):
+            async with session.request(method, url, json=json_body) as resp:
+                if resp.status >= 400:
+                    err_text = await resp.text()
+                    raise HomeAssistantError(f"Spoolman {method} {path} failed ({resp.status}): {err_text[:250]}")
+                return await resp.json()
+
+    async def async_get_spoolman_catalog(self) -> dict[str, Any]:
+        """Fetch vendors, filaments and optional external filament DB from Spoolman."""
+        vendors: list[dict[str, Any]] = []
+        filaments: list[dict[str, Any]] = []
+        external: list[dict[str, Any]] = []
+        try:
+            v_res = await self._async_spoolman_req("GET", "/api/v1/vendor")
+            if isinstance(v_res, list):
+                vendors = v_res
+        except (HomeAssistantError, TimeoutError, aiohttp.ClientError) as err:
+            _LOGGER.warning("Failed to fetch Spoolman vendors: %s", err)
+        try:
+            f_res = await self._async_spoolman_req("GET", "/api/v1/filament")
+            if isinstance(f_res, list):
+                filaments = f_res
+        except (HomeAssistantError, TimeoutError, aiohttp.ClientError) as err:
+            _LOGGER.warning("Failed to fetch Spoolman filaments: %s", err)
+        try:
+            ext_res = await self._async_spoolman_req("GET", "/api/v1/external/filament")
+            if isinstance(ext_res, list):
+                external = ext_res
+        except (HomeAssistantError, TimeoutError, aiohttp.ClientError):
+            external = []
+        return {"vendors": vendors, "filaments": filaments, "external_filaments": external}
+
+    async def async_create_spool_in_spoolman(self, payload: dict[str, Any]) -> dict[str, Any]:
+        """Create vendor (if needed), filament (if needed), and 1..N spools in Spoolman."""
+        filament_id = payload.get("filament_id")
+        vendor_id = payload.get("vendor_id")
+
+        if not filament_id:
+            fil_data = dict(payload.get("filament") or {})
+            vendor_name = str(payload.get("vendor_name") or fil_data.pop("vendor_name", "") or "").strip()
+            if not vendor_id and vendor_name:
+                try:
+                    existing_vendors = await self._async_spoolman_req("GET", "/api/v1/vendor")
+                    if isinstance(existing_vendors, list):
+                        for v in existing_vendors:
+                            if str(v.get("name") or "").strip().lower() == vendor_name.lower():
+                                vendor_id = int(v["id"])
+                                break
+                except (HomeAssistantError, TimeoutError, aiohttp.ClientError):
+                    pass
+                if not vendor_id:
+                    created_v = await self._async_spoolman_req("POST", "/api/v1/vendor", {"name": vendor_name})
+                    vendor_id = int(created_v["id"])
+
+            if vendor_id:
+                fil_data["vendor_id"] = int(vendor_id)
+            if fil_data.get("color_hex"):
+                fil_data["color_hex"] = str(fil_data["color_hex"]).strip().lstrip("#")[:6].upper()
+            clean_fil = {k: v for k, v in fil_data.items() if v not in (None, "")}
+            if "name" not in clean_fil:
+                clean_fil["name"] = str(clean_fil.get("material") or "Filament")
+            if "density" not in clean_fil:
+                clean_fil["density"] = 1.24
+            if "diameter" not in clean_fil:
+                clean_fil["diameter"] = 1.75
+            created_fil = await self._async_spoolman_req("POST", "/api/v1/filament", clean_fil)
+            filament_id = int(created_fil["id"])
+        else:
+            filament_id = int(filament_id)
+
+        count = max(1, min(10, int(payload.get("count") or 1)))
+        spool_base = dict(payload.get("spool") or {})
+        spool_base["filament_id"] = filament_id
+        clean_spool = {k: v for k, v in spool_base.items() if v not in (None, "")}
+
+        created_ids: list[int] = []
+        for _ in range(count):
+            created_sp = await self._async_spoolman_req("POST", "/api/v1/spool", clean_spool)
+            if isinstance(created_sp, dict) and created_sp.get("id"):
+                created_ids.append(int(created_sp["id"]))
+
+        await self.async_refresh_spoolman()
+
+        assign_printer = str(payload.get("assign_printer") or "").strip()
+        assign_slot = int(payload.get("assign_slot") or 0)
+        if created_ids and assign_printer and assign_slot > 0:
+            await self._async_handle_ams_assign(
+                {
+                    "printer": assign_printer,
+                    "ams_slot": assign_slot,
+                    "spool_id": created_ids[0],
+                }
+            )
+
+        return {
+            "created_spool_ids": created_ids,
+            "filament_id": filament_id,
+            "vendor_id": vendor_id,
+        }
+
     async def _async_deduct_spool_weight(self, spool_id: int, used_g: float) -> None:
         """Deduct filament weight via Spoolman HA service or direct Spoolman HTTP API."""
         if used_g <= 0:
