@@ -10,3 +10,5 @@ Thumbs.db
 *.log
 AGENTS.md
 .agent/
+experiments/devmode_mock/config.yaml
+experiments/devmode_mock/.mock_*.pem

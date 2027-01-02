@@ -1,0 +1,12 @@
+printer:
+  serial: "MOCK00000000001"
+  model: "X2D"
+  access_code: "00000000"
+
+mqtt:
+  host: "127.0.0.1"
+  port: 18883
+  use_tls: false
+  username: "bblp"
+  password: "00000000"
+  embedded_broker: true

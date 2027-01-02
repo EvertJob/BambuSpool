@@ -128,3 +128,31 @@ create_spool:
           min: 1
           max: 4
           mode: box
+
+sync_spool_to_ams:
+  name: Sync spool to printer AMS (Developer Mode)
+  description: Sends print.ams_filament_setting over local LAN MQTT to update a Developer Mode printer's AMS slot from Spoolman data.
+  fields:
+    spool_id:
+      name: Spool ID
+      description: Numeric Spoolman spool ID.
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+    printer:
+      name: Printer AMS Key
+      description: Target printer AMS key (e.g. prefix_ams_1).
+      required: true
+      selector:
+        text:
+    ams_slot:
+      name: AMS Slot
+      description: Target AMS slot number (1-4).
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 4
+          mode: box

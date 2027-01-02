@@ -871,6 +871,7 @@
       const pShort = pCfg?.scaleName || shortUp;
       const candidates = [
         `sensor.bambuspool_${px}_ams_${amsNum}_slot_${slotNum}_spool`,
+        `sensor.bambuspool_${short}_ams_${amsNum}_slot_${slotNum}_spool`,
         ...(amsNum === 1 ? [`sensor.${short}_ams_slot_${slotNum}_spool`, `sensor.${px}_ams_slot_${slotNum}_spool`] : []),
         `input_number.ams_${px}_ams_${amsNum}_slot_${slotNum}_spool_id`,
       ];
@@ -2036,7 +2037,7 @@
         } catch (_e) {}
       }
       if (!Array.isArray(list)) return '';
-      const prefix = String(label || '').split(':')[0].trim().toLowerCase();
+      const prefix = String(label || '').split(/[·:]/)[0].trim().toLowerCase();
       const match = list.find((p) => {
         if (!p) return false;
         const sn = String(p.prefix || '').split('_')[0].toLowerCase();

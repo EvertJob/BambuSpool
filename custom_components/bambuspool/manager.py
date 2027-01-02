@@ -36,6 +36,7 @@ from .const import (
     STORAGE_KEY,
     STORAGE_VERSION,
 )
+from .devmode_sync import async_sync_spool_to_printer
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -572,6 +573,74 @@ class BambuSpoolManager:
         await self.async_save()
         self._notify_update()
 
+        if sid > 0:
+            printer_cfg, _ams_unit, _serial = self._resolve_printer_for_ams(printer_ams)
+            if printer_cfg and printer_cfg.get("devmode_enabled") and printer_cfg.get("devmode_auto_sync"):
+                res = await self.async_sync_spool_to_ams(sid, printer_ams, slot_num)
+                if not res.get("ok"):
+                    _LOGGER.warning("Developer Mode auto-sync skipped/failed: %s", res.get("error"))
+
+    def _resolve_printer_for_ams(self, printer_ams: str) -> tuple[dict[str, Any] | None, int, str]:
+        """Resolve printer config dict, 1-based AMS unit, and printer serial from a printer_ams key."""
+        raw = str(printer_ams or "").strip()
+        ams_unit = 1
+        base_px = raw
+        if "_ams_" in raw:
+            base_px, unit_str = raw.rsplit("_ams_", 1)
+            if unit_str.isdigit():
+                ams_unit = int(unit_str)
+
+        printers = self.printers_config.get("printers") if isinstance(self.printers_config, dict) else []
+        matched: dict[str, Any] | None = None
+        for p in printers or []:
+            if not isinstance(p, dict):
+                continue
+            px = str(p.get("prefix") or "").strip()
+            ams_px_vals = [str(v or "").strip() for v in (p.get("amsPrefixes") or {}).values()]
+            if px == base_px or base_px in ams_px_vals or raw in ams_px_vals:
+                matched = p
+                break
+
+        serial = str((matched or {}).get("devmode_serial") or "").strip()
+        if not serial:
+            check_px = str((matched or {}).get("prefix") or base_px).lower()
+            for entry in self.hass.config_entries.async_entries("bambu_lab"):
+                cand = str(entry.data.get("serial") or entry.title or "").strip()
+                if cand and cand.lower() in check_px:
+                    serial = cand
+                    break
+        return matched, ams_unit, serial
+
+    async def async_sync_spool_to_ams(
+        self,
+        spool_id: int,
+        printer_ams: str,
+        slot_num: int,
+    ) -> dict[str, Any]:
+        """Sync a Spoolman spool's filament metadata to a Developer Mode printer AMS slot."""
+        printer_cfg, ams_unit, serial = self._resolve_printer_for_ams(printer_ams)
+        if not printer_cfg:
+            return {"ok": False, "error": f"Unknown printer for {printer_ams}"}
+        sp = self.spools_by_id.get(spool_id, {})
+        ha_sp = self.hass.states.get(f"sensor.spoolman_spool_{spool_id}")
+        ha_attrs = ha_sp.attributes if ha_sp else {}
+
+        material = str(sp.get("filament_material") or ha_attrs.get("filament_material") or "PLA")
+        color_hex = str(sp.get("filament_color_hex") or ha_attrs.get("filament_color_hex") or "808080")
+        extruder_temp = sp.get("filament_extruder_temp") or ha_attrs.get("filament_extruder_temp")
+        nozzle_temp = int(extruder_temp) if extruder_temp not in (None, "", 0, "0") else None
+
+        return await async_sync_spool_to_printer(
+            self.hass,
+            printer_cfg,
+            serial=serial,
+            ams_unit=ams_unit,
+            slot_num=slot_num,
+            material=material,
+            color_hex=color_hex,
+            nozzle_temp=nozzle_temp,
+        )
+
     async def async_publish_ams_registry(self) -> None:
         """Publish active AMS printer registry to MQTT for ESP32 scale compatibility."""
         printers_out: list[dict[str, Any]] = []
@@ -996,6 +1065,74 @@ class BambuSpoolManager:
         )
         await self.async_save()
         self._notify_update()
+
+        if sid > 0:
+            printer_cfg, _ams_unit, _serial = self._resolve_printer_for_ams(printer_ams)
+            if printer_cfg and printer_cfg.get("devmode_enabled") and printer_cfg.get("devmode_auto_sync"):
+                res = await self.async_sync_spool_to_ams(sid, printer_ams, slot_num)
+                if not res.get("ok"):
+                    _LOGGER.warning("Developer Mode auto-sync skipped/failed: %s", res.get("error"))
+
+    def _resolve_printer_for_ams(self, printer_ams: str) -> tuple[dict[str, Any] | None, int, str]:
+        """Resolve printer config dict, 1-based AMS unit, and printer serial from a printer_ams key."""
+        raw = str(printer_ams or "").strip()
+        ams_unit = 1
+        base_px = raw
+        if "_ams_" in raw:
+            base_px, unit_str = raw.rsplit("_ams_", 1)
+            if unit_str.isdigit():
+                ams_unit = int(unit_str)
+
+        printers = self.printers_config.get("printers") if isinstance(self.printers_config, dict) else []
+        matched: dict[str, Any] | None = None
+        for p in printers or []:
+            if not isinstance(p, dict):
+                continue
+            px = str(p.get("prefix") or "").strip()
+            ams_px_vals = [str(v or "").strip() for v in (p.get("amsPrefixes") or {}).values()]
+            if px == base_px or base_px in ams_px_vals or raw in ams_px_vals:
+                matched = p
+                break
+
+        serial = str((matched or {}).get("devmode_serial") or "").strip()
+        if not serial:
+            check_px = str((matched or {}).get("prefix") or base_px).lower()
+            for entry in self.hass.config_entries.async_entries("bambu_lab"):
+                cand = str(entry.data.get("serial") or entry.title or "").strip()
+                if cand and cand.lower() in check_px:
+                    serial = cand
+                    break
+        return matched, ams_unit, serial
+
+    async def async_sync_spool_to_ams(
+        self,
+        spool_id: int,
+        printer_ams: str,
+        slot_num: int,
+    ) -> dict[str, Any]:
+        """Sync a Spoolman spool's filament metadata to a Developer Mode printer AMS slot."""
+        printer_cfg, ams_unit, serial = self._resolve_printer_for_ams(printer_ams)
+        if not printer_cfg:
+            return {"ok": False, "error": f"Unknown printer for {printer_ams}"}
+        sp = self.spools_by_id.get(spool_id, {})
+        ha_sp = self.hass.states.get(f"sensor.spoolman_spool_{spool_id}")
+        ha_attrs = ha_sp.attributes if ha_sp else {}
+
+        material = str(sp.get("filament_material") or ha_attrs.get("filament_material") or "PLA")
+        color_hex = str(sp.get("filament_color_hex") or ha_attrs.get("filament_color_hex") or "808080")
+        extruder_temp = sp.get("filament_extruder_temp") or ha_attrs.get("filament_extruder_temp")
+        nozzle_temp = int(extruder_temp) if extruder_temp not in (None, "", 0, "0") else None
+
+        return await async_sync_spool_to_printer(
+            self.hass,
+            printer_cfg,
+            serial=serial,
+            ams_unit=ams_unit,
+            slot_num=slot_num,
+            material=material,
+            color_hex=color_hex,
+            nozzle_temp=nozzle_temp,
+        )
 
     async def async_set_spool_archived(self, spool_id: int, archived: bool) -> None:
         """Archive or unarchive a spool in Spoolman (without deleting it)."""
