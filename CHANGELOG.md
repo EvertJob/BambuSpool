@@ -1,0 +1,130 @@
+# Changelog
+
+All notable changes to **BambuSpool** are documented in this file.
+
+---
+
+## [1.4.3] - 2027-01-02
+
+### ✨ New
+- 📜 **Clickable AMS Slot History (`spool-detail-popup.js`, `manager.py`, `sensor.py`):** Clicking the AMS slot badge (e.g. `Bambu Lab A1 · AMS Lite Slot 3`) in the spool popup opens the persistent history of all spools previously loaded into that specific AMS slot, complete with a 1-click **Load in AMS** button to reload any historical spool back into that slot (translated across all 12 languages).
+
+### 🛠️ Improved
+- 🏷️ **Instant Filament Name on Newly Assigned Spools:** AMS slot cards now display the filament name directly from slot sensor attributes immediately after creation/assignment, even before `sensor.spoolman_spool_<id>` is created by the `spoolman` integration.
+
+### 🐛 Fixed
+- 🔒 **Single Active Slot per Physical Spool:** Assigning a spool to an AMS slot in `_async_handle_ams_assign` now automatically clears any other AMS slot (including legacy `input_number` helpers and retained MQTT state) that previously held that same spool ID.
+
+---
+
+## [1.4.2] - 2027-01-02
+
+### ✨ New
+- 📖 **Comprehensive FAQ & Wiki Guide ([docs/FAQ.md](docs/FAQ.md)):** Added a thorough English FAQ covering setup, AMS 2 Pro / AMS HT sensor mapping, Spoolman filament creation, automatic deduction, MQTT-free operation, drying charts, Flow Builder, 3D Model Viewer, and troubleshooting.
+- 🎛️ **AMS Device / Prefix Picker & Universal Entity Selectors:** Added a per-unit **AMS device / prefix** dropdown in **Settings → Printers → Sensors** that auto-fills all 4 tray slots even when an AMS unit (such as AMS 2 Pro or AMS HT) uses a separate device prefix. All sensor dropdowns now group *This printer*, *AMS / Tray sensors*, and *All other entities* so any entity can always be selected.
+
+### 🛠️ Improved
+- 🏷️ **Real AMS Model Labels Everywhere:** Replaced generic `AMS 1` / `AMS 2` labels with the actual AMS model name (`AMS Lite`, `AMS`, `AMS 2 Pro`, `AMS HT`) across printer settings, AMS slot pickers, and library dropdowns.
+- 📥 **Default AMS Assignment:** Set **"Do not assign yet"** as the default in the **New filament / spool** modal (only pre-selecting an AMS slot when explicitly launched from a `+ Spoolman` quick button).
+
+### 🐛 Fixed
+- 🔍 **AMS Tray Discovery for Custom & Standalone AMS Units:** Updated `discoverAmsSlots` (`spoolman-library-card.js`) and `buildSafeDiagnostics()` (`spoolman-tabs-card.js`) to honor manual `amsTrayEntities` overrides and standalone `sensor.ams*_tray_*` entities.
+
+---
+
+## [1.4.1] - 2027-01-01
+
+### 🛠️ Improved
+- 📊 **Up-to-Date Diagnostics & Help JSON Export:** Updated `VERSION` (`1.4.1`), `buildSafeDiagnostics()`, `custom_elements_registered` (`spoolman-stl-viewer`, `bambu-flow-builder`), appearance/flow settings, flow node/edge counts, and per-printer custom sensor override counts (strictly privacy-safe).
+
+### 🐛 Fixed
+- 🔌 **Save Settings & AMS Actions Without an MQTT Broker:** Added the `bambuspool/sync` WebSocket command so saving settings (including Spoolman Server URL), assigning/clearing AMS slots, and updating drying/print logs persist directly to Home Assistant storage without failing if no MQTT broker is configured (MQTT publishing remains best-effort when available).
+
+---
+
+## [1.4.0] - 2027-01-01
+
+### ✨ New
+- 🧵 **Create Filaments & Spools in Spoolman:** Added a **New filament / spool** modal in the **Filaments** tab (`spoolman-library-card.js`) backed by new WebSocket commands (`bambuspool/spoolman_catalog`, `bambuspool/create_spool`) and the `bambuspool.create_spool` Home Assistant service.
+- 📥 **Import Directly from AMS Slots:** Pre-fills material, filament name, hex color, nozzle/bed temperatures, weight/remaining %, and RFID tag ID directly from any loaded AMS tray sensor — plus a **`+ Spoolman`** quick button on unlinked AMS slots in the **Printers** tab.
+- 🔎 **Spoolman External DB & Multi-Spool Creation:** Search Spoolman's built-in External Filament Database for 1-click autofill, pick an existing filament, or enter fields manually, create `1–10` spools at once, and optionally assign the first spool straight to an AMS slot.
+- 🌍 **Fully Translated:** Added translations for all new filament/spool creation controls across all 12 supported languages.
+
+---
+
+## [1.3.0] - 2027-01-01
+
+### ✨ New
+- 🔀 **Visual Bambu Lab Flow Builder (`custom:bambu-flow-builder`):** Drag-and-drop automation builder powered by a built-in backend flow engine (`flow_engine.py`) with Bambu Lab triggers (Print Status, Progress & Layers, AMS/HMS Alerts), logic/filter nodes (RBE, If/Else, Delay/Cooldown), action nodes (HA Notify + Camera Snapshot, Discord/Telegram Webhooks, HA Service Call, Debug Console), an extensive template variable menu, and a live Bambu Event Simulator.
+- 🌍 **8 New Languages (12 Total):** Added full frontend & Home Assistant config-flow translations for **Spanish (`es`)**, **Italian (`it`)**, **Polish (`pl`)**, **Portuguese (`pt`)**, **Czech (`cs`)**, **Simplified Chinese (`zh-Hans`)**, **Swedish (`sv`)**, and **Turkish (`tr`)** alongside `en`, `nl`, `de`, and `fr`.
+- 🎨 **Appearance & Layout Settings:** Reorder or hide workspace tabs, switch between predefined Desktop/Mobile layout presets, adjust UI scaling, configure printer grid columns, stack or place printer cards side-by-side, and control printer image visibility per device (**Everywhere**, **Desktop only**, or **Mobile only**).
+- 🧩 **Visual Card Editors Everywhere:** Added full Home Assistant UI visual editors for all standalone cards (`spoolman-tabs-card`, `spoolman-library-card`, `spoolman-drying-chart`, `spoolman-stl-viewer`, and `bambu-flow-builder`).
+- 🎛️ **Manual Printer & AMS Sensor Overrides:** Automatically detects printer and AMS entities while allowing manual overrides for every printer and AMS sensor under **Settings → Printers → Sensors**.
+
+### 🛠️ Improved
+- ⏱️ **Total Print Hours Display:** Displays each printer's total print hours directly next to the printer name in the header.
+- 🔔 **Flow Notifications Toggle:** Added an enable/disable eye toggle for Flow Builder notifications under **Settings → Notifications**.
+- 💨 **Drying Tab Icon:** Updated the Drying tab icon to `mdi:air-humidifier`.
+
+### 🐛 Fixed
+- 🔧 **Total Usage & Sensor Detection:** Resolved cases where printer total usage could read `0.0` due to localized sensor entity names by making all printer & AMS sensors configurable with automatic fallback detection.
+- ⚙️ **Settings Modal Stability:** Fixed an issue where the Settings modal could fail to open after configuration updates.
+
+---
+
+## [1.2.0] - 2027-01-01
+
+### ✨ New
+- 🧊 **Local 3D Model Viewer (`.STL` & `.3MF`):** Added a built-in WebGL 3D viewer (`custom:spoolman-stl-viewer` and **3D Viewer** tab) running 100% locally in your browser with drag/drop loading, 360° orbit, pan, zoom, wireframe, build plate grid, and auto-spin.
+- 🎨 **Spoolman Color Preview & Search:** Preview any `.STL`/`.3MF` model directly in your Spoolman spool colors with live spool search (`#id`, brand, material, color).
+- ⏱️ **Print Time, Weight & Cost Estimation:** Calculates model dimensions, solid volume, triangle count, estimated weight, filament cost, and estimated print time (or reads slicer print time from `.3MF` metadata).
+- 📐 **Smart CAD Measurements & Auto-Circle Snap:** Distance (2 pts with `ΔX / ΔY / ΔZ`), 1-click/3-pt Circle Diameter with automatic circle/hole edge detection, Polygon Area (3+ pts), Angle (3 pts), Smart Snap (circle centers, vertices, edge midpoints), and custom measurement names persisted across 3D overlay, IndexedDB cache, and PDF export.
+- 📄 **Technical Drawing PDF Export:** Generate a 1-click A4 landscape technical drawing PDF with Front, Right, Top, and Isometric views, overall dimensions, model stats, and custom measurements.
+- 💾 **Recent Models Cache:** Loaded `.STL`/`.3MF` models and their measurements are cached locally in IndexedDB for instant reopening.
+- 🧩 **Visual Card Editor:** Full Home Assistant Lovelace UI editor (`spoolman-stl-viewer-editor`) with full-width (`columns: full`) grid support.
+
+### 🛠️ Improved
+- 🖥️ **Full-Viewport 3D Layout:** Optimized the 3D viewer layout so both the canvas and side panel fit cleanly within the viewport without page scrolling.
+- 🌍 **Multi-Language i18n:** Complete translations (`nl`, `en`, `de`, `fr`) for all 3D Viewer, Smart Snap, measurement, and PDF labels.
+
+---
+
+## [1.1.0] - 2027-01-01
+
+### ✨ New
+- 🎨 **Custom Printer Colors:** Pick a dedicated color per printer under **Settings → Printers**, automatically applied to printer badges across **History**, **Drying**, and **Filaments**.
+- 🗑️ **Safe Printer Deletion (4-Step Confirmation & 48h Recovery):** Added a delete option per printer with 4 confirmation steps (typing both the exact printer name and a 6-character security code) plus a **48-hour recovery** trash section.
+- 🙈 **Hide Archived Spools:** Added a setting under **Connection & Display** (*disabled by default*) to hide archived spools in the filament library.
+- ✏️ **Rename Print Jobs:** Added a pencil icon next to the print title in the detail popup to rename any job inline and save it across all linked spools in `spool_log`.
+
+### 🛠️ Improved
+- 🌍 **Full Multi-Language Support (`nl`, `en`, `de`, `fr`):** All backend push notifications (`manager.py`) and remaining frontend UI labels, tooltips, status messages, print details, and nozzle/skipped-object chips now follow your selected language (`#1`, thanks to `@CoatsyJnr`).
+- 🛡️ **Workspace Hygiene:** Updated `.gitignore` to keep local agent rules out of the repository.
+
+### 🐛 Fixed
+- 🔧 **`this._renderDrying is not a function`:** Fixed an error when saving settings by calling `this._renderDrySessions()`.
+- 🔍 **History Printer Filter:** The dynamically populated printer dropdown now uses the localized `all_printers` label.
+
+---
+
+## [1.0.2] - 2027-01-01
+
+### 🛠️ Improved & Fixed
+- 🌍 **Complete UI & Popup Translations (`#1`):** Translated all remaining status pills (`Connected`, `Installed`, `Unknown`, `Not installed`, `No printers`), printer settings fields, MQTT empty states, and the Spool/Print detail popup into English, German, French, and Dutch (thanks to `@CoatsyJnr`).
+
+---
+
+## [1.0.1] - 2027-01-01
+
+### 🛠️ Improved & Fixed
+- 🌍 **Full English / i18n UI Support (`#1`):** Translated all remaining UI strings (Settings modal, Print History, Drying Sessions, Printer cards, and Help tab) into English, German, French, and Dutch, and fixed instant UI refresh when changing language (thanks to `@CoatsyJnr`).
+- 🆘 **Help & Support Tab:** Renamed Diagnostics to Help with direct links to GitHub and issue reporting (including Diagnostic JSON instructions).
+- ⏱️ **HMS Error Debounce:** Added a 10s debounce + 5m cooldown for HMS/print error notifications to prevent transient sensor blips from spamming alerts.
+- 🔄 **Automatic Frontend Cache-Busting:** Panel and card modules now append file `mtime` to `?v=`.
+
+---
+
+## [1.0.0] - 2027-01-01
+
+### ✨ New
+- 🚀 **Initial Public Release:** Complete Bambu Lab, Spoolman, AMS, Drying Chart, Print History, and optional ESP32 SpoolmanScale integration for Home Assistant & HACS.
