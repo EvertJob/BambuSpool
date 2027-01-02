@@ -280,4 +280,5 @@ class BambuSpoolAmsSlotSensor(_BambuSpoolBaseSensor):
             "printer_prefix": self._px,
             "ams_num": self._ams_num,
             "slot_num": self._slot_num,
+            "slot_history": self._manager.ams_slot_history.get(self._slot_key, []),
         }

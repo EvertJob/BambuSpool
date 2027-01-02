@@ -365,6 +365,24 @@
     },
   };
 
+  const SLOT_HIST_I18N = {
+    nl: { slot_hist_title: 'AMS Slot Geschiedenis', slot_hist_tip: 'Klik voor geschiedenis van dit AMS-slot', slot_hist_empty: 'Nog geen spoelgeschiedenis gelogd voor dit AMS-slot.', slot_hist_load: 'Laad in AMS', slot_hist_active: 'Nu geladen' },
+    en: { slot_hist_title: 'AMS Slot History', slot_hist_tip: 'Click for history of this AMS slot', slot_hist_empty: 'No spool history logged for this AMS slot yet.', slot_hist_load: 'Load in AMS', slot_hist_active: 'Loaded' },
+    de: { slot_hist_title: 'AMS-Slot-Verlauf', slot_hist_tip: 'Klicken für Verlauf dieses AMS-Slots', slot_hist_empty: 'Noch kein Spulenverlauf für diesen AMS-Slot protokolliert.', slot_hist_load: 'In AMS laden', slot_hist_active: 'Geladen' },
+    fr: { slot_hist_title: 'Historique du slot AMS', slot_hist_tip: 'Cliquer pour voir l’historique de ce slot AMS', slot_hist_empty: 'Aucun historique de bobine enregistré pour ce slot AMS.', slot_hist_load: 'Charger dans AMS', slot_hist_active: 'Chargée' },
+    es: { slot_hist_title: 'Historial de ranura AMS', slot_hist_tip: 'Haz clic para ver el historial de esta ranura AMS', slot_hist_empty: 'Aún no hay historial de bobinas para esta ranura AMS.', slot_hist_load: 'Cargar en AMS', slot_hist_active: 'Cargada' },
+    it: { slot_hist_title: 'Cronologia slot AMS', slot_hist_tip: 'Clicca per la cronologia di questo slot AMS', slot_hist_empty: 'Nessuna cronologia bobine registrata per questo slot AMS.', slot_hist_load: 'Carica in AMS', slot_hist_active: 'Caricata' },
+    pl: { slot_hist_title: 'Historia slotu AMS', slot_hist_tip: 'Kliknij, aby zobaczyć historię tego slotu AMS', slot_hist_empty: 'Brak zapisanej historii szpul dla tego slotu AMS.', slot_hist_load: 'Załaduj do AMS', slot_hist_active: 'Załadowana' },
+    pt: { slot_hist_title: 'Histórico do slot AMS', slot_hist_tip: 'Clique para ver o histórico deste slot AMS', slot_hist_empty: 'Ainda não há histórico de bobinas para este slot AMS.', slot_hist_load: 'Carregar no AMS', slot_hist_active: 'Carregada' },
+    cs: { slot_hist_title: 'Historie slotu AMS', slot_hist_tip: 'Klikněte pro historii tohoto slotu AMS', slot_hist_empty: 'Pro tento slot AMS zatím není zaznamenána žádná historie cívek.', slot_hist_load: 'Načíst do AMS', slot_hist_active: 'Načteno' },
+    zh: { slot_hist_title: 'AMS 槽位历史', slot_hist_tip: '点击查看此 AMS 槽位的料盘历史', slot_hist_empty: '此 AMS 槽位尚无料盘历史记录。', slot_hist_load: '装入 AMS', slot_hist_active: '当前已装入' },
+    sv: { slot_hist_title: 'AMS-fackshistorik', slot_hist_tip: 'Klicka för historik för detta AMS-fack', slot_hist_empty: 'Ingen spolhistorik loggad för detta AMS-fack ännu.', slot_hist_load: 'Ladda i AMS', slot_hist_active: 'Laddad' },
+    tr: { slot_hist_title: 'AMS Yuvası Geçmişi', slot_hist_tip: 'Bu AMS yuvasının geçmişi için tıklayın', slot_hist_empty: 'Bu AMS yuvası için henüz makara geçmişi kaydedilmedi.', slot_hist_load: 'AMS’ye yükle', slot_hist_active: 'Yüklü' },
+  };
+  for (const _k of Object.keys(SLOT_HIST_I18N)) {
+    if (POPUP_I18N[_k]) Object.assign(POPUP_I18N[_k], SLOT_HIST_I18N[_k]);
+  }
+
   const _popupLang = () => {
     const ha = document.querySelector('home-assistant');
     const st = ha?.hass?.states || {};
@@ -1162,7 +1180,14 @@
           <div class="color-hero">
             <div class="hero-top">
               <div class="badges" id="hero-badges">
-                <span class="badge">${escapeHtml(cfg.title || 'AMS Slot')}</span>
+                ${
+                  currentAmsSlot
+                    ? `<button type="button" class="badge" id="slot-hist-badge" title="${escapeHtml(_pt('slot_hist_tip'))}" style="cursor:pointer;border:1px solid rgba(15,23,42,0.16);display:inline-flex;align-items:center;gap:5px;">
+                        <ha-icon icon="mdi:history" style="--mdc-icon-size:14px;"></ha-icon>
+                        <span>${escapeHtml(cfg.title || currentAmsSlot.title || 'AMS Slot')}</span>
+                      </button>`
+                    : `<span class="badge">${escapeHtml(cfg.title || 'AMS Slot')}</span>`
+                }
                 <span class="badge">${hasSpool ? `${_pt('spool')} #${spoolId}` : _pt('empty')}</span>
                 ${spoolAttrs.archived === true ? `<span class="badge">${_pt('archive')}</span>` : ''}
                 ${hex ? `<span class="badge">${escapeHtml(hex)}</span>` : ''}
@@ -1312,6 +1337,9 @@
             <div class="dry-history-view" id="dry-history-view">
               <div id="dry-history-list"></div>
             </div>
+            <div class="dry-history-view" id="ams-history-view">
+              <div id="ams-history-list"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1326,6 +1354,8 @@
     const printView = shadow.getElementById('print-detail-view');
     const dryHistView = shadow.getElementById('dry-history-view');
     const dryHistList = shadow.getElementById('dry-history-list');
+    const amsHistView = shadow.getElementById('ams-history-view');
+    const amsHistList = shadow.getElementById('ams-history-list');
     const printGrid = shadow.getElementById('print-detail-grid');
     const backBtn = shadow.getElementById('back-to-spool-btn');
     const spoolmanLink = shadow.getElementById('hero-spoolman-link');
@@ -1342,6 +1372,7 @@
     const showSpoolView = () => {
       printView.classList.remove('active');
       dryHistView.classList.remove('active');
+      amsHistView.classList.remove('active');
       spoolView.classList.remove('hidden');
       if (editJobBtn) editJobBtn.style.display = 'none';
       if (renameRow) renameRow.style.display = 'none';
@@ -1354,13 +1385,120 @@
         backBtn.style.display = 'none';
         heroBadges.style.display = 'flex';
         heroBadges.innerHTML = origBadgesHtml;
+        bindSlotBadge();
       }
       heroTitle.textContent = origTitle;
       heroSub.textContent = origSub;
     };
 
+    const showAmsHistoryView = () => {
+      if (!currentAmsSlot) return;
+      printView.classList.remove('active');
+      dryHistView.classList.remove('active');
+      spoolView.classList.add('hidden');
+      amsHistView.classList.add('active');
+      if (spoolmanLink) spoolmanLink.style.display = 'none';
+      backBtn.style.display = 'inline-flex';
+      heroBadges.style.display = 'none';
+      heroTitle.textContent = _pt('slot_hist_title');
+      heroSub.textContent = cfg.title || currentAmsSlot.title || 'AMS Slot';
+
+      const slotState = states[currentAmsSlot.slot];
+      const rawHist = Array.isArray(slotState?.attributes?.slot_history) ? [...slotState.attributes.slot_history] : [];
+      if (hasSpool && !rawHist.some((x) => Number(x?.spool_id) === Number(spoolId))) {
+        rawHist.unshift({
+          spool_id: spoolId,
+          ts: slotState?.last_changed || new Date().toISOString(),
+          filament: filamentName,
+          vendor,
+          material,
+          color: hex,
+          weight_g: remainingG,
+        });
+      }
+
+      if (!rawHist.length) {
+        amsHistList.innerHTML = `<div class="log-empty">${_pt('slot_hist_empty')}</div>`;
+        return;
+      }
+
+      amsHistList.innerHTML = `<div class="log-list">${rawHist.map((entry) => {
+        const hSid = Number(entry.spool_id || 0);
+        const liveSp = states[`sensor.spoolman_spool_${hSid}`];
+        const liveA = liveSp?.attributes || {};
+        const hVendor = entry.vendor || liveA.filament_vendor_name || '';
+        const hFil = liveA.filament_name || entry.filament || `${_pt('spool')} #${hSid}`;
+        const hMat = liveA.filament_material || entry.material || '';
+        const hHx = normalizeHex(liveA.filament_color_hex || entry.color || '#64748B');
+        const hW = liveSp && !['unknown', 'unavailable'].includes(liveSp.state) ? Number(liveSp.state) : Number(entry.weight_g ?? 0);
+        const isCurrent = hasSpool && Number(spoolId) === hSid;
+        return `
+          <div class="log-row ams-hist-row" data-hist-sid="${hSid}" style="gap:12px;">
+            <span style="width:16px;height:16px;border-radius:50%;background:${escapeHtml(hHx)};border:1px solid rgba(148,163,184,0.45);flex-shrink:0;"></span>
+            <div class="log-left">
+              <div class="log-job">#${hSid} · ${escapeHtml(hVendor ? `${hVendor} · ${hFil}` : hFil)} ${hMat ? `(${escapeHtml(hMat)})` : ''}</div>
+              <div class="log-meta">${entry.ts ? escapeHtml(formatDateTime(entry.ts)) : ''} · ${Math.round(Number.isFinite(hW) ? hW : 0)} g</div>
+            </div>
+            <button type="button" class="btn-action btn-slot-hist-load" data-load-sid="${hSid}" data-load-w="${Number.isFinite(hW) ? Math.max(0, hW) : 0}" ${isCurrent ? 'disabled' : ''} style="background:${isCurrent ? 'rgba(148,163,184,0.22)' : '#0d7377'};color:${isCurrent ? 'var(--secondary-text-color,#64748b)' : '#fff'};padding:6px 12px;font-size:12px;flex-shrink:0;">
+              ${isCurrent ? escapeHtml(_pt('slot_hist_active')) : escapeHtml(_pt('slot_hist_load'))}
+            </button>
+          </div>`;
+      }).join('')}</div>`;
+
+      amsHistList.querySelectorAll('.ams-hist-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const hSid = Number(row.getAttribute('data-hist-sid') || 0);
+          if (!hSid) return;
+          popupHistory.push({ ...cfg });
+          openSpoolPopup({ spool_id: hSid, slot_entity: currentAmsSlot.slot, tray_entity: cfg.tray_entity, title: cfg.title }, { fromStack: true });
+        });
+      });
+
+      amsHistList.querySelectorAll('.btn-slot-hist-load').forEach((btn) => {
+        btn.addEventListener('click', async (ev) => {
+          ev.stopPropagation();
+          const hSid = Number(btn.getAttribute('data-load-sid') || 0);
+          const hW = Number(btn.getAttribute('data-load-w') || 0);
+          if (!hSid || !ha?.hass) return;
+          btn.disabled = true;
+          const assignPayload = {
+            event: 'spoolman_assign_ams',
+            spool_id: hSid,
+            printer: currentAmsSlot.printerId,
+            ams_slot: currentAmsSlot.slotNum,
+            remaining_weight_g: hW,
+            timestamp: new Date().toISOString(),
+          };
+          try {
+            if (typeof ha.hass.callWS === 'function') {
+              try {
+                await ha.hass.callWS({ type: 'bambuspool/sync', subtopic: 'ams/assign', payload: assignPayload, retain: false });
+              } catch (_e) {
+                await ha.hass.callService('mqtt', 'publish', { topic: 'spoolmanscale/ams/assign', retain: false, payload: JSON.stringify(assignPayload) });
+              }
+            } else {
+              await ha.hass.callService('mqtt', 'publish', { topic: 'spoolmanscale/ams/assign', retain: false, payload: JSON.stringify(assignPayload) });
+            }
+            btn.textContent = _pt('slot_hist_active');
+            btn.style.background = 'rgba(148,163,184,0.22)';
+            btn.style.color = 'var(--secondary-text-color,#64748b)';
+            setTimeout(() => closeModal(), 650);
+          } catch (_err) {
+            btn.disabled = false;
+          }
+        });
+      });
+    };
+
+    const bindSlotBadge = () => {
+      const sb = shadow.getElementById('slot-hist-badge');
+      if (sb) sb.addEventListener('click', showAmsHistoryView);
+    };
+    bindSlotBadge();
+
     const showDryHistoryView = () => {
       printView.classList.remove('active');
+      amsHistView.classList.remove('active');
       spoolView.classList.add('hidden');
       dryHistView.classList.add('active');
       if (spoolmanLink) spoolmanLink.style.display = 'none';
@@ -1728,7 +1866,7 @@
     };
 
     backBtn.addEventListener('click', () => {
-      const inSubView = printView.classList.contains('active') || dryHistView.classList.contains('active');
+      const inSubView = printView.classList.contains('active') || dryHistView.classList.contains('active') || amsHistView.classList.contains('active');
       if (inSubView) {
         if (cfg.print_entry && printView.classList.contains('active') && popupHistory.length > 0) {
           const prevCfg = popupHistory.pop();

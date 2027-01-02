@@ -78,6 +78,7 @@ class BambuSpoolManager:
 
         # Persisted structures
         self.ams_assignments: dict[str, dict[str, Any]] = {}
+        self.ams_slot_history: dict[str, list[dict[str, Any]]] = {}
         self.slot_counters: dict[str, int] = {}
         self.active_prints: dict[str, dict[str, Any]] = {}
         self.print_log: dict[str, list[dict[str, Any]]] = {}
@@ -185,6 +186,7 @@ class BambuSpoolManager:
         stored = await self._store.async_load()
         if isinstance(stored, dict):
             self.ams_assignments = stored.get("ams_assignments", {})
+            self.ams_slot_history = stored.get("ams_slot_history", {})
             self.slot_counters = stored.get("slot_counters", {})
             self.active_prints = stored.get("active_prints", {})
             self.print_log = stored.get("print_log", {})
@@ -231,6 +233,7 @@ class BambuSpoolManager:
             await self._store.async_save(
                 {
                     "ams_assignments": self.ams_assignments,
+                    "ams_slot_history": self.ams_slot_history,
                     "slot_counters": self.slot_counters,
                     "active_prints": self.active_prints,
                     "print_log": self.print_log,
@@ -239,6 +242,17 @@ class BambuSpoolManager:
                     "printers_config": self.printers_config,
                 }
             )
+
+    def _record_ams_slot_history(self, key: str, sid: int, entry: dict[str, Any]) -> None:
+        """Record a spool assignment in per-slot history (newest first, max 40)."""
+        if sid <= 0:
+            return
+        hist = list(self.ams_slot_history.get(key) or [])
+        if hist and int(hist[0].get("spool_id") or 0) == sid:
+            hist[0] = entry
+        else:
+            hist.insert(0, entry)
+        self.ams_slot_history[key] = hist[:40]
 
     @callback
     def _notify_update(self) -> None:
@@ -493,12 +507,44 @@ class BambuSpoolManager:
         )
 
         if sid > 0:
+            # A physical spool can only be in one AMS slot at a time: clear any previous slot holding sid
+            for other_key, other_val in list(self.ams_assignments.items()):
+                if other_key != key and int((other_val or {}).get("spool_id") or 0) == sid:
+                    self.ams_assignments.pop(other_key, None)
+                    other_helper = f"input_number.ams_{other_key}_spool_id"
+                    if self.hass.states.get(other_helper) is not None:
+                        await self.hass.services.async_call(
+                            "input_number",
+                            "set_value",
+                            {"entity_id": other_helper, "value": 0},
+                            blocking=False,
+                        )
+                    if "_slot_" in other_key:
+                        o_prn, o_slot = other_key.rsplit("_slot_", 1)
+                        await self._async_mqtt_publish(
+                            f"ams/state/{o_prn}/{o_slot}",
+                            {"spool_id": 0, "weight_g": 0, "occupied": False, "filament": "Empty", "color": ""},
+                            retain=True,
+                        )
             self.ams_assignments[key] = {
                 "spool_id": sid,
                 "weight_g": round(weight_g, 1),
                 "filament": fil_name,
                 "color": color_hex,
             }
+            self._record_ams_slot_history(
+                key,
+                sid,
+                {
+                    "spool_id": sid,
+                    "ts": datetime.now().isoformat(),
+                    "filament": fil_name,
+                    "vendor": str(sp.get("filament_vendor_name") or ha_attrs.get("filament_vendor_name") or ""),
+                    "material": str(sp.get("filament_material") or ha_attrs.get("filament_material") or ""),
+                    "color": color_hex,
+                    "weight_g": round(weight_g, 1),
+                },
+            )
         else:
             self.ams_assignments.pop(key, None)
 

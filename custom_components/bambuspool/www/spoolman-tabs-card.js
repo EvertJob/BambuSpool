@@ -4365,7 +4365,8 @@
                       subText = `#${sid} · ${vendor} ${filName} (${mat}) — ${restG} g`;
                     } else {
                       const wg = states[slotEid]?.attributes?.weight_g ?? 0;
-                      subText = `#${sid} · ${wg} g`;
+                      const attrFil = states[slotEid]?.attributes?.filament;
+                      subText = attrFil && attrFil !== 'Empty' ? `#${sid} · ${attrFil} — ${Math.round(Number(wg))} g` : `#${sid} · ${wg} g`;
                     }
                   } else if (hasUnlinkedTray) {
                     subText = traySt.attributes?.name || trayVal;
@@ -5657,7 +5658,7 @@
 
         return {
           exported_at: new Date().toISOString(),
-          integration_version: '1.4.2',
+          integration_version: '1.4.3',
           ha_version: this._hass?.config?.version || 'unknown',
           ha_language: this._hass?.language || 'unknown',
           ha_currency: this._hass?.config?.currency || 'EUR',

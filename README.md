@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.4.2-16a34a?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.4.3-16a34a?style=for-the-badge">
   <img alt="HACS" src="https://img.shields.io/badge/HACS-Ready-0ea5e9?style=for-the-badge">
   <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-2024.8%2B-41bdf5?style=for-the-badge&logo=homeassistant&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/i18n-12%20Languages-f97316?style=for-the-badge">
@@ -62,7 +62,7 @@
   * **Insufficient filament on active spool at print start**
   * **Low-stock threshold reached after print deduction**
   * **Enclosure door open & Per-printer maintenance interval (kg printed since last reset)**
-* **Interactive Print History & Cost Tracking** — Grouped 1-row-per-print table with zoomable 3D model snapshots, automatic cost calculation using Home Assistant's native currency (`hass.config.currency`), and drill-down popups with back-stack navigation (`Print Details` -> `Used Spool` -> `Drying History`).
+* **Interactive Print History & Cost Tracking** — Grouped 1-row-per-print table with zoomable 3D model snapshots, automatic cost calculation using Home Assistant's native currency (`hass.config.currency`), and drill-down popups with back-stack navigation (`Print Details` -> `Used Spool` -> `Drying History` -> `AMS Slot History` with 1-click **Load in AMS**).
 * **Reusable Live & Historical Drying Charts** — Dual-axis SVG chart (`°C` left axis, `%RH` right axis) with hover/touch tooltips, live updates during active drying, and persistent storage independent of Home Assistant's short-term `recorder` purge window.
 * **Multi-Language UI (12 Languages)** — Built-in translations for **English (`en`)**, **Nederlands (`nl`)**, **Deutsch (`de`)**, **Français (`fr`)**, **Español (`es`)**, **Italiano (`it`)**, **Polski (`pl`)**, **Português (`pt`)**, **Čeština (`cs`)**, **简体中文 (`zh-Hans`)**, **Svenska (`sv`)**, and **Türkçe (`tr`)** (follows Home Assistant language automatically or manual override in Settings).
 * **Visual Bambu Lab Flow Builder (`custom:bambu-flow-builder`)** — Built-in Node-RED-style visual automation editor with Bambu Lab triggers (Print Status, Progress & Layers, AMS/HMS alerts), logic/filter nodes (RBE, If/Else, Delay/Cooldown), action nodes (HA Notify with camera snapshot, Discord/Telegram webhooks, HA Service Call, Debug Console), a rich template variable menu, a live Bambu Event Simulator, and an optional enable/disable toggle under **Settings -> Notifications**.
@@ -145,7 +145,7 @@ BambuSpool includes a zero-dependency **WebGL 3D Model Viewer** (`custom:spoolma
 
 1. Open **HACS** in Home Assistant.
 2. Search for **BambuSpool** under **Integrations** (or click the **⋮** menu top-right -> **Custom repositories** -> add your GitHub URL with category **Integration**).
-3. Click **Download** (`v1.4.2`).
+3. Click **Download** (`v1.4.3`).
 4. **Restart Home Assistant** once so the new Python domain `bambuspool` is registered.
 
 ### Option B: Manual Installation
