@@ -469,6 +469,7 @@
       const helperEid = `input_number.ams_${px}_ams_${amsNum}_slot_${slotNum}_spool_id`;
       const candidates = [
         `sensor.bambuspool_${px}_ams_${amsNum}_slot_${slotNum}_spool`,
+        `sensor.bambuspool_${short}_ams_${amsNum}_slot_${slotNum}_spool`,
         ...(amsNum === 1 ? [`sensor.${short}_ams_slot_${slotNum}_spool`, `sensor.${px}_ams_slot_${slotNum}_spool`] : []),
         helperEid,
       ];
@@ -1280,7 +1281,12 @@
                                 return `<option value="${escapeHtml(s.slot)}" ${sel}>${escapeHtml(s.title)} (${occ})</option>`;
                               }).join('')}
                             </select>
-                            <button class="btn-action btn-load" id="btn-ams-load" type="button">Laad in AMS</button>`
+                            <button class="btn-action btn-load" id="btn-ams-load" type="button">Laad in AMS</button>
+                            ${
+                              ((states['sensor.bambuspool_printers_config'] || states['sensor.spoolmanscale_printers_config'])?.attributes?.printers || []).some((pr) => pr?.devmode_enabled)
+                                ? `<button class="btn-action btn-dry" id="btn-devmode-sync" type="button">Sync → Printer (LAN)</button>`
+                                : ''
+                            }`
                           : ''
                       }
                       ${
@@ -1948,6 +1954,34 @@
           setTimeout(closeModal, 650);
         } catch (err) {
           setFeedback(`Fout bij laden: ${err?.message || err}`);
+        }
+      });
+    }
+
+    const devmodeSyncBtn = shadow.getElementById('btn-devmode-sync');
+    if (devmodeSyncBtn && hasSpool) {
+      devmodeSyncBtn.addEventListener('click', async () => {
+        const sel = shadow.getElementById('ams-target-select');
+        const targetSlot = amsSlotsList.find((s) => s.slot === sel?.value) || currentAmsSlot;
+        if (!targetSlot || !ha?.hass?.callWS) return;
+        devmodeSyncBtn.disabled = true;
+        try {
+          setFeedback('Developer Mode LAN-sync verzenden...');
+          const res = await ha.hass.callWS({
+            type: 'bambuspool/devmode_sync',
+            spool_id: spoolId,
+            printer: targetSlot.printerId,
+            ams_slot: targetSlot.slotNum,
+          });
+          if (res?.ok) {
+            setFeedback(`Developer Mode sync geslaagd voor ${targetSlot.title}.`);
+          } else {
+            setFeedback(`Developer Mode sync geweigerd: ${res?.error || 'onbekende fout'}`);
+          }
+        } catch (err) {
+          setFeedback(`Fout bij LAN-sync: ${err?.message || err}`);
+        } finally {
+          devmodeSyncBtn.disabled = false;
         }
       });
     }

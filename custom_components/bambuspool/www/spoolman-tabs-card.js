@@ -3901,6 +3901,12 @@
             amsUnits: Array.isArray(cfg?.amsUnits) ? cfg.amsUnits : d.detectedAmsUnits,
             detectedAmsUnits: d.detectedAmsUnits,
             lastMaintenanceG: Number(cfg?.lastMaintenanceG || 0),
+            devmode_enabled: Boolean(cfg?.devmode_enabled),
+            devmode_host: String(cfg?.devmode_host || ''),
+            devmode_port: Number(cfg?.devmode_port || 8883),
+            devmode_access_code: String(cfg?.devmode_access_code || ''),
+            devmode_auto_sync: Boolean(cfg?.devmode_auto_sync),
+            devmode_skip_rfid: cfg?.devmode_skip_rfid !== false,
             amsPrefixes: cfg?.amsPrefixes && typeof cfg.amsPrefixes === 'object' ? cfg.amsPrefixes : {},
             amsTrayEntities: cfg?.amsTrayEntities && typeof cfg.amsTrayEntities === 'object' ? cfg.amsTrayEntities : {},
             ...Object.fromEntries(PRINTER_SENSOR_DEFS.map((sd) => [sd.key, cfg?.[sd.key] || ''])),
@@ -3965,6 +3971,7 @@
         hiddenTabs,
         showPhotoOverlays: saved?.showPhotoOverlays !== false,
         hideArchived: saved?.hideArchived === true,
+        enableAdvancedOptions: saved?.enableAdvancedOptions === true,
         notifyHmsError: saved?.notifyHmsError !== false,
         notifyPrintDone: saved?.notifyPrintDone === true,
         notifyDryDone: saved?.notifyDryDone === true,
@@ -4093,11 +4100,13 @@
           const slotEid =
             states[`sensor.bambuspool_${px}_ams_1_slot_${i}_spool`]
               ? `sensor.bambuspool_${px}_ams_1_slot_${i}_spool`
-              : states[`sensor.${shortPrefix}_ams_slot_${i}_spool`]
-                ? `sensor.${shortPrefix}_ams_slot_${i}_spool`
-                : states[`sensor.${px}_ams_slot_${i}_spool`]
-                  ? `sensor.${px}_ams_slot_${i}_spool`
-                  : `input_number.ams_${px}_ams_1_slot_${i}_spool_id`;
+              : states[`sensor.bambuspool_${shortPrefix}_ams_1_slot_${i}_spool`]
+                ? `sensor.bambuspool_${shortPrefix}_ams_1_slot_${i}_spool`
+                : states[`sensor.${shortPrefix}_ams_slot_${i}_spool`]
+                  ? `sensor.${shortPrefix}_ams_slot_${i}_spool`
+                  : states[`sensor.${px}_ams_slot_${i}_spool`]
+                    ? `sensor.${px}_ams_slot_${i}_spool`
+                    : `input_number.ams_${px}_ams_1_slot_${i}_spool_id`;
           const sid = Number(states[slotEid]?.state || 0);
           const sp = sid > 0 ? lookupCachedSpool(states, sid) : null;
           parts.push(`${sid}:${sp?.state || ''}`);
@@ -4337,11 +4346,13 @@
                   const slotEid =
                     states[`sensor.bambuspool_${px}_ams_${amsNum}_slot_${slot}_spool`]
                       ? `sensor.bambuspool_${px}_ams_${amsNum}_slot_${slot}_spool`
-                      : amsNum === 1 && states[`sensor.${shortPrefix}_ams_slot_${slot}_spool`]
-                        ? `sensor.${shortPrefix}_ams_slot_${slot}_spool`
-                        : amsNum === 1 && states[`sensor.${px}_ams_slot_${slot}_spool`]
-                          ? `sensor.${px}_ams_slot_${slot}_spool`
-                          : `input_number.ams_${px}_ams_${amsNum}_slot_${slot}_spool_id`;
+                      : states[`sensor.bambuspool_${shortPrefix}_ams_${amsNum}_slot_${slot}_spool`]
+                        ? `sensor.bambuspool_${shortPrefix}_ams_${amsNum}_slot_${slot}_spool`
+                        : amsNum === 1 && states[`sensor.${shortPrefix}_ams_slot_${slot}_spool`]
+                          ? `sensor.${shortPrefix}_ams_slot_${slot}_spool`
+                          : amsNum === 1 && states[`sensor.${px}_ams_slot_${slot}_spool`]
+                            ? `sensor.${px}_ams_slot_${slot}_spool`
+                            : `input_number.ams_${px}_ams_${amsNum}_slot_${slot}_spool_id`;
                   const customTray = p.amsTrayEntities?.[`${amsNum}_${slot}`];
                   const trayEid = (customTray && states[customTray]) ? customTray : `sensor.${px}_ams_${amsNum}_tray_${slot}`;
                   const sid = Number(states[slotEid]?.state || 0);
@@ -4944,6 +4955,39 @@
                     }).join('')}
                   </div>
                 </details>
+                ${
+                  gSettings.enableAdvancedOptions
+                    ? `<details class="prn-devmode-details" style="margin-top:8px;">
+                  <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--secondary-text-color);">Developer Mode (LAN MQTT)</summary>
+                  <div class="printer-cfg-fields" style="margin-top:8px;">
+                    <label class="ams-unit-chk" style="grid-column:1 / -1;">
+                      <input type="checkbox" class="inp-prn-devmode-en" ${p.devmode_enabled ? 'checked' : ''} />
+                      <span>Developer Mode (LAN MQTT) inschakelen</span>
+                    </label>
+                    <div class="printer-cfg-field">
+                      <span class="printer-cfg-lbl">LAN IP / Host</span>
+                      <input type="text" class="input-txt inp-prn-devmode-host" value="${escapeHtml(p.devmode_host || '')}" placeholder="192.168.0.x" />
+                    </div>
+                    <div class="printer-cfg-field">
+                      <span class="printer-cfg-lbl">MQTT Port (TLS)</span>
+                      <input type="number" class="input-txt inp-prn-devmode-port" value="${Number(p.devmode_port || 8883)}" />
+                    </div>
+                    <div class="printer-cfg-field">
+                      <span class="printer-cfg-lbl">Access Code</span>
+                      <input type="password" class="input-txt inp-prn-devmode-code" value="${escapeHtml(p.devmode_access_code || '')}" placeholder="00000000" />
+                    </div>
+                    <label class="ams-unit-chk">
+                      <input type="checkbox" class="inp-prn-devmode-auto" ${p.devmode_auto_sync ? 'checked' : ''} />
+                      <span>Auto-sync bij laden in AMS</span>
+                    </label>
+                    <label class="ams-unit-chk">
+                      <input type="checkbox" class="inp-prn-devmode-rfid" ${p.devmode_skip_rfid !== false ? 'checked' : ''} />
+                      <span>Bambu RFID-slots overslaan</span>
+                    </label>
+                  </div>
+                </details>`
+                    : ''
+                }
               </div>`
             )
             .join('')
@@ -5474,6 +5518,10 @@
                         <label for="inp-hide-archived">${this._t('hide_archived_lbl')}</label>
                         <input id="inp-hide-archived" type="checkbox" ${gSettings.hideArchived ? 'checked' : ''} />
                       </div>
+                      <div class="row">
+                        <label for="inp-adv-options">Enable advanced options</label>
+                        <input id="inp-adv-options" type="checkbox" ${gSettings.enableAdvancedOptions ? 'checked' : ''} />
+                      </div>
                     </div>
                     <div class="section-title" style="margin-top:14px;">${this._t('sec_tab_order')}</div>
                     <div class="setting-card" id="tab-order-list">
@@ -5666,9 +5714,11 @@
               const slotEid =
                 st[`sensor.bambuspool_${px}_ams_${u}_slot_${slot}_spool`]
                   ? `sensor.bambuspool_${px}_ams_${u}_slot_${slot}_spool`
-                  : u === 1 && st[`sensor.${shortPrefix}_ams_slot_${slot}_spool`]
-                    ? `sensor.${shortPrefix}_ams_slot_${slot}_spool`
-                    : `input_number.ams_${px}_ams_${u}_slot_${slot}_spool_id`;
+                  : st[`sensor.bambuspool_${shortPrefix}_ams_${u}_slot_${slot}_spool`]
+                    ? `sensor.bambuspool_${shortPrefix}_ams_${u}_slot_${slot}_spool`
+                    : u === 1 && st[`sensor.${shortPrefix}_ams_slot_${slot}_spool`]
+                      ? `sensor.${shortPrefix}_ams_slot_${slot}_spool`
+                      : `input_number.ams_${px}_ams_${u}_slot_${slot}_spool_id`;
               return Number(st[slotEid]?.state || 0) > 0;
             });
           }
@@ -5684,6 +5734,12 @@
             selected_ams_prefixes: selectedAmsPrefixes,
             selected_ams_trays: selectedAmsTrays,
             lastMaintenanceG: p.lastMaintenanceG || 0,
+            devmode_enabled: Boolean(p.devmode_enabled),
+            devmode_host: p.devmode_host ? '[REDACTED]' : '',
+            devmode_port: Number(p.devmode_port || 8883),
+            devmode_access_code: p.devmode_access_code ? '[REDACTED]' : '',
+            devmode_auto_sync: Boolean(p.devmode_auto_sync),
+            devmode_skip_rfid: p.devmode_skip_rfid !== false,
             entities_present: {
               printstatus: st[`sensor.${px}_printstatus`]?.state || st[`sensor.${px}_print_status`]?.state || null,
               nozzle_type: st[`sensor.${px}_nozzle_type`]?.state || null,
@@ -5730,6 +5786,7 @@
             hiddenTabs: g.hiddenTabs,
             showPhotoOverlays: g.showPhotoOverlays,
             hideArchived: g.hideArchived,
+            enableAdvancedOptions: Boolean(g.enableAdvancedOptions),
             maintenanceKg: g.maintenanceKg,
             notifyHmsError: g.notifyHmsError,
             notifyPrintDone: g.notifyPrintDone,
@@ -6094,6 +6151,8 @@
             });
             const maintBtn = row.querySelector('.maint-reset-btn');
             const lastMaintG = Number(maintBtn?.getAttribute('data-maint-g') || 0);
+            const prevP = (this._getConfiguredPrinters() || []).find((x) => x.prefix === prefix) || {};
+            const hasDm = Boolean(row.querySelector('.inp-prn-devmode-en'));
             printerCfg.push({
               prefix,
               enabled: row.querySelector('.inp-prn-en')?.checked !== false,
@@ -6104,6 +6163,12 @@
               amsType: row.querySelector('.inp-prn-ams-type')?.value || 'ams',
               amsUnits,
               lastMaintenanceG: lastMaintG,
+              devmode_enabled: hasDm ? Boolean(row.querySelector('.inp-prn-devmode-en')?.checked) : Boolean(prevP.devmode_enabled),
+              devmode_host: hasDm ? (row.querySelector('.inp-prn-devmode-host')?.value?.trim() || '') : String(prevP.devmode_host || ''),
+              devmode_port: hasDm ? Number(row.querySelector('.inp-prn-devmode-port')?.value || 8883) : Number(prevP.devmode_port || 8883),
+              devmode_access_code: hasDm ? (row.querySelector('.inp-prn-devmode-code')?.value?.trim() || '') : String(prevP.devmode_access_code || ''),
+              devmode_auto_sync: hasDm ? Boolean(row.querySelector('.inp-prn-devmode-auto')?.checked) : Boolean(prevP.devmode_auto_sync),
+              devmode_skip_rfid: hasDm ? (row.querySelector('.inp-prn-devmode-rfid')?.checked !== false) : (prevP.devmode_skip_rfid !== false),
               amsPrefixes: Object.fromEntries(
                 [...row.querySelectorAll('.inp-prn-ams-prefix')].map((sel) => [sel.getAttribute('data-ams-unit'), sel.value || ''])
               ),
@@ -6137,6 +6202,7 @@
             hiddenTabs,
             showPhotoOverlays: shadow.getElementById('inp-photo-overlays')?.checked !== false,
             hideArchived: shadow.getElementById('inp-hide-archived')?.checked === true,
+            enableAdvancedOptions: shadow.getElementById('inp-adv-options')?.checked === true,
             maintenanceKg: Math.max(0, Number(shadow.getElementById('inp-maint-kg')?.value ?? 10)),
             notifyHmsError: shadow.getElementById('inp-hms-on')?.checked !== false,
             notifyPrintDone: shadow.getElementById('inp-done-on')?.checked === true,
@@ -6395,9 +6461,11 @@
               const slotEid =
                 states[`sensor.bambuspool_${u.px}_ams_${u.amsNum}_slot_${slot}_spool`]
                   ? `sensor.bambuspool_${u.px}_ams_${u.amsNum}_slot_${slot}_spool`
-                  : u.amsNum === 1 && states[`sensor.${shortPrefix}_ams_slot_${slot}_spool`]
-                    ? `sensor.${shortPrefix}_ams_slot_${slot}_spool`
-                    : `input_number.ams_${u.px}_ams_${u.amsNum}_slot_${slot}_spool_id`;
+                  : states[`sensor.bambuspool_${shortPrefix}_ams_${u.amsNum}_slot_${slot}_spool`]
+                    ? `sensor.bambuspool_${shortPrefix}_ams_${u.amsNum}_slot_${slot}_spool`
+                    : u.amsNum === 1 && states[`sensor.${shortPrefix}_ams_slot_${slot}_spool`]
+                      ? `sensor.${shortPrefix}_ams_slot_${slot}_spool`
+                      : `input_number.ams_${u.px}_ams_${u.amsNum}_slot_${slot}_spool_id`;
               return Number(states[slotEid]?.state || 0);
             })
             .filter((sid) => sid > 0);

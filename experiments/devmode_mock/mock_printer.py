@@ -24,6 +24,61 @@ LOG = logging.getLogger("mock_bambu")
 HEX_RGBA_RE = re.compile(r"^[0-9A-Fa-f]{8}$")
 
 
+def _detect_lan_ip() -> str:
+    """Best-effort local LAN IPv4 address for SSDP Location header."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("192.168.0.1", 80))
+            return str(s.getsockname()[0])
+    except OSError:
+        return "127.0.0.1"
+
+
+class SsdpAnnouncer:
+    """Broadcasts Bambu Lab SSDP NOTIFY packets on UDP port 2021 for Bambu Studio discovery."""
+
+    def __init__(self, serial: str, location_ip: str, name: str = "Mock P1S", model: str = "C12") -> None:
+        self.serial = serial
+        self.location_ip = location_ip
+        self.name = name
+        self.model = model
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def start(self) -> None:
+        self._thread = threading.Thread(target=self._run, daemon=True)
+        self._thread.start()
+        LOG.info("SSDP announcer broadcasting %s (%s) on UDP 2021", self.serial, self.location_ip)
+
+    def stop(self) -> None:
+        self._stop.set()
+
+    def _run(self) -> None:
+        payload = (
+            "NOTIFY * HTTP/1.1\r\n"
+            "Host: 239.255.255.250:1900\r\n"
+            "Server: UPnP/1.0\r\n"
+            "NT: urn:bambulab-com:device:3dprinter:1\r\n"
+            "NTS: ssdp:alive\r\n"
+            f"USN: {self.serial}\r\n"
+            f"Location: {self.location_ip}\r\n"
+            f"DevModel.bambu.com: {self.model}\r\n"
+            f"DevName.bambu.com: {self.name}\r\n"
+            "DevConnect.bambu.com: lan\r\n"
+            "DevBind.bambu.com: free\r\n"
+            "DevCap.bambu.com: 1\r\n"
+            "DevVersion.bambu.com: 01.08.00.00\r\n\r\n"
+        ).encode("utf-8")
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP) as sock:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+            while not self._stop.is_set():
+                try:
+                    sock.sendto(payload, ("255.255.255.255", 2021))
+                except OSError as err:
+                    LOG.debug("SSDP broadcast error: %s", err)
+                self._stop.wait(5.0)
+
+
 def _ensure_self_signed_cert(cert_dir: Path) -> tuple[Path, Path]:
     """Generate a local self-signed TLS cert/key pair for LAN-mode 8883 testing."""
     cert_path = cert_dir / ".mock_cert.pem"
@@ -506,6 +561,7 @@ if __name__ == "__main__":
     parser.add_argument("--embedded-broker", action="store_true", help="Run built-in MQTT 3.1.1 broker on 127.0.0.1")
     parser.add_argument("--simulate-print", action="store_true", help="Run a simulated print cycle after startup")
     parser.add_argument("--drying", action="store_true", help="Start with AMS in DRYING state")
+    parser.add_argument("--ssdp", action="store_true", help="Broadcast Bambu SSDP discovery on UDP 2021")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -526,6 +582,11 @@ if __name__ == "__main__":
     if args.drying:
         printer.drying_state = "DRYING"
     printer.start()
+    ssdp_announcer: SsdpAnnouncer | None = None
+    if args.ssdp or cfg.get("mqtt", {}).get("ssdp"):
+        loc_ip = cfg.get("mqtt", {}).get("ssdp_ip") or _detect_lan_ip()
+        ssdp_announcer = SsdpAnnouncer(printer.serial, loc_ip)
+        ssdp_announcer.start()
     try:
         if args.simulate_print:
             time.sleep(0.5)
@@ -553,6 +614,8 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         pass
     finally:
+        if ssdp_announcer:
+            ssdp_announcer.stop()
         printer.stop()
         if broker:
             broker.stop()
