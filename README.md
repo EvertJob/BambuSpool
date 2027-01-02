@@ -112,21 +112,29 @@ BambuSpool includes a zero-dependency **WebGL 3D Model Viewer** (`custom:spoolma
 
 ## Screenshots
 
-| Printers & Live AMS Highlighting | Spoolman Filament Library |
+| Printers & Live AMS Overview | Spool Detail & NFC / Print History |
 | :---: | :---: |
-| ![Printers Overview](docs/screenshots/01-printers-overview.jpg) | ![Filament Library](docs/screenshots/02-filament-library.jpg) |
+| ![Printers Overview](docs/screenshots/01_bambuspool_overview.png) | ![Spool Detail Popup](docs/screenshots/02_spool_detail.png) |
 
-| Print History & Multi-Spool Details | Active & Historical Drying Charts |
+| AMS Slot History (1-Click Reload) | Spoolman Filament Library |
 | :---: | :---: |
-| ![Print History](docs/screenshots/03-print-history.jpg) | ![Drying Sessions](docs/screenshots/04-drying-sessions.jpg) |
+| ![AMS Slot History](docs/screenshots/03_ams_slot_history.png) | ![Filament Library](docs/screenshots/04_tab_filaments.png) |
 
-| Spool & Print Detail Popup | Tabbed Settings, Live MQTT & Diagnostics |
+| Add Filament / Spool (AMS, External DB, Manual) | Print History & Cost Tracking |
 | :---: | :---: |
-| ![Spool Detail Popup](docs/screenshots/05-spool-detail-popup.jpg) | ![Settings Modal](docs/screenshots/06-settings-modal.jpg) |
+| ![Add Filament](docs/screenshots/05_add_filament_modal.png) | ![Print History](docs/screenshots/06_tab_history.png) |
 
-| Local 3D Model Viewer & Smart Measurements |
-| :---: |
-| ![3D Model Viewer](docs/screenshots/07-3d-model-viewer.jpg) |
+| Drying Sessions & Charts | Local 3D Model Viewer (.STL / .3MF) |
+| :---: | :---: |
+| ![Drying Sessions](docs/screenshots/07_tab_drying.png) | ![3D Model Viewer](docs/screenshots/08_tab_3d_viewer.png) |
+
+| Visual Bambu Lab Flow Builder | Appearance & Layout Settings |
+| :---: | :---: |
+| ![Flow Builder](docs/screenshots/09_tab_flows.png) | ![Appearance Settings](docs/screenshots/11_settings_appearance.png) |
+
+| Printers & Manual Sensor Mapping | Help & Direct Diagnostic JSON View |
+| :---: | :---: |
+| ![Sensor Mapping](docs/screenshots/13_settings_printers_sensors.png) | ![Help & View JSON](docs/screenshots/15_settings_help_json.png) |
 
 ---
 
