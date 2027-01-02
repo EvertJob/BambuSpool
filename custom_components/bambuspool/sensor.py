@@ -44,8 +44,10 @@ async def async_setup_entry(
         BambuSpoolTelemetrySensor(manager, entry),
     ]
 
-    for slot_info in manager.known_ams_slots.values():
-        entities.append(BambuSpoolAmsSlotSensor(manager, entry, slot_info))
+    entities.extend(
+        BambuSpoolAmsSlotSensor(manager, entry, slot_info)
+        for slot_info in manager.known_ams_slots.values()
+    )
 
     async_add_entities(entities)
 
@@ -191,7 +193,10 @@ class BambuSpoolPrintersConfigSensor(_BambuSpoolBaseSensor):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        return self._manager.printers_config
+        return {
+            **self._manager.printers_config,
+            "spool_climate": self._manager.spool_climate,
+        }
 
 
 class BambuSpoolMqttFeedSensor(_BambuSpoolBaseSensor):

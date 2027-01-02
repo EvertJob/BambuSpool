@@ -2666,6 +2666,10 @@
     { key: 'bedTypeEntity', dom: ['sensor'], auto: ['printbed_type', 'bed_type'], lbl: 'prn_sns_bedtp' },
     { key: 'jobEntity', dom: ['sensor'], auto: ['taaknaam', 'task_name'], lbl: 'prn_sns_job' },
     { key: 'coverEntity', dom: ['image', 'camera'], auto: ['cover_afbeelding', 'cover_image'], lbl: 'prn_sns_cover' },
+    { key: 'cameraEntity', dom: ['camera'], auto: ['camera'], lbl: 'prn_sns_cam' },
+    { key: 'extraCameraEntity', dom: ['camera'], auto: [], lbl: 'prn_sns_cam_extra' },
+    { key: 'ambientTempEntity', dom: ['sensor'], auto: [], lbl: 'prn_sns_amb_t' },
+    { key: 'ambientHumidityEntity', dom: ['sensor'], auto: [], lbl: 'prn_sns_amb_h' },
   ];
 
   const EXTRA_SNS_I18N = {
@@ -2696,8 +2700,22 @@
     sv: { view_json_btn: 'Visa JSON', hide_json_btn: 'Dölj JSON' },
     tr: { view_json_btn: 'JSON’u gör', hide_json_btn: 'JSON’u gizle' },
   };
+  const CAM_CLIM_I18N = {
+    nl: { prn_sns_cam: 'Camera (primair)', prn_sns_cam_extra: 'Extra camera (extern)', prn_sns_amb_t: 'Omgevingstemperatuur', prn_sns_amb_h: 'Omgevingsluchtvochtigheid', cam_btn_tip: 'Live camera bekijken', cam_primary: 'Primaire camera', cam_extra: 'Extra camera' },
+    en: { prn_sns_cam: 'Camera (primary)', prn_sns_cam_extra: 'Extra camera (external)', prn_sns_amb_t: 'Ambient temperature', prn_sns_amb_h: 'Ambient humidity', cam_btn_tip: 'View live camera', cam_primary: 'Primary camera', cam_extra: 'Extra camera' },
+    de: { prn_sns_cam: 'Kamera (primär)', prn_sns_cam_extra: 'Zusätzliche Kamera (extern)', prn_sns_amb_t: 'Umgebungstemperatur', prn_sns_amb_h: 'Umgebungsluftfeuchtigkeit', cam_btn_tip: 'Live-Kamera ansehen', cam_primary: 'Primäre Kamera', cam_extra: 'Zusätzliche Kamera' },
+    fr: { prn_sns_cam: 'Caméra (principale)', prn_sns_cam_extra: 'Caméra supplémentaire (externe)', prn_sns_amb_t: 'Température ambiante', prn_sns_amb_h: 'Humidité ambiante', cam_btn_tip: 'Voir la caméra en direct', cam_primary: 'Caméra principale', cam_extra: 'Caméra supplémentaire' },
+    es: { prn_sns_cam: 'Cámara (principal)', prn_sns_cam_extra: 'Cámara extra (externa)', prn_sns_amb_t: 'Temperatura ambiente', prn_sns_amb_h: 'Humedad ambiente', cam_btn_tip: 'Ver cámara en vivo', cam_primary: 'Cámara principal', cam_extra: 'Cámara extra' },
+    it: { prn_sns_cam: 'Fotocamera (principale)', prn_sns_cam_extra: 'Fotocamera extra (esterna)', prn_sns_amb_t: 'Temperatura ambiente', prn_sns_amb_h: 'Umidità ambiente', cam_btn_tip: 'Vedi fotocamera live', cam_primary: 'Fotocamera principale', cam_extra: 'Fotocamera extra' },
+    pl: { prn_sns_cam: 'Kamera (główna)', prn_sns_cam_extra: 'Dodatkowa kamera (zewnętrzna)', prn_sns_amb_t: 'Temperatura otoczenia', prn_sns_amb_h: 'Wilgotność otoczenia', cam_btn_tip: 'Podgląd kamery na żywo', cam_primary: 'Kamera główna', cam_extra: 'Dodatkowa kamera' },
+    pt: { prn_sns_cam: 'Câmara (principal)', prn_sns_cam_extra: 'Câmara extra (externa)', prn_sns_amb_t: 'Temperatura ambiente', prn_sns_amb_h: 'Humidade ambiente', cam_btn_tip: 'Ver câmara ao vivo', cam_primary: 'Câmara principal', cam_extra: 'Câmara extra' },
+    cs: { prn_sns_cam: 'Kamera (primární)', prn_sns_cam_extra: 'Další kamera (externí)', prn_sns_amb_t: 'Okolní teplota', prn_sns_amb_h: 'Okolní vlhkost', cam_btn_tip: 'Zobrazit živou kameru', cam_primary: 'Primární kamera', cam_extra: 'Další kamera' },
+    zh: { prn_sns_cam: '摄像头 (主)', prn_sns_cam_extra: '额外摄像头 (外置)', prn_sns_amb_t: '环境温度', prn_sns_amb_h: '环境湿度', cam_btn_tip: '查看实时摄像头', cam_primary: '主摄像头', cam_extra: '额外摄像头' },
+    sv: { prn_sns_cam: 'Kamera (primär)', prn_sns_cam_extra: 'Extra kamera (extern)', prn_sns_amb_t: 'Omgivningstemperatur', prn_sns_amb_h: 'Omgivande luftfuktighet', cam_btn_tip: 'Visa livekamera', cam_primary: 'Primär kamera', cam_extra: 'Extra kamera' },
+    tr: { prn_sns_cam: 'Kamera (birincil)', prn_sns_cam_extra: 'Ek kamera (harici)', prn_sns_amb_t: 'Ortam sıcaklığı', prn_sns_amb_h: 'Ortam nemi', cam_btn_tip: 'Canlı kamerayı izle', cam_primary: 'Birincil kamera', cam_extra: 'Ek kamera' },
+  };
   for (const _k of Object.keys(EXTRA_SNS_I18N)) {
-    if (I18N[_k]) Object.assign(I18N[_k], EXTRA_SNS_I18N[_k], VIEW_JSON_I18N[_k] || {});
+    if (I18N[_k]) Object.assign(I18N[_k], EXTRA_SNS_I18N[_k], VIEW_JSON_I18N[_k] || {}, CAM_CLIM_I18N[_k] || {});
   }
 
   const printerPillStyle = (hex) => {
@@ -3761,6 +3779,91 @@
       );
     }
 
+    _openCameraModal(printerName, cams) {
+      if (!Array.isArray(cams) || !cams.length || !this._hass) return;
+      const existing = document.getElementById('bambuspool-cam-modal');
+      if (existing) existing.remove();
+      let activeIdx = 0;
+
+      const overlay = document.createElement('div');
+      overlay.id = 'bambuspool-cam-modal';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+
+      const box = document.createElement('div');
+      box.style.cssText = 'width:min(860px,100%);background:var(--card-background-color,#fff);color:var(--primary-text-color,#0f172a);border-radius:18px;border:1px solid rgba(148,163,184,0.28);box-shadow:0 24px 64px rgba(0,0,0,0.35);overflow:hidden;display:flex;flex-direction:column;';
+
+      const hdr = document.createElement('div');
+      hdr.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(148,163,184,0.2);';
+      const title = document.createElement('div');
+      title.style.cssText = 'font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;';
+      title.innerHTML = `<ha-icon icon="mdi:cctv"></ha-icon><span>${escapeHtml(printerName)}</span>`;
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.textContent = '✕';
+      closeBtn.style.cssText = 'width:32px;height:32px;border-radius:999px;border:none;background:rgba(148,163,184,0.18);color:inherit;font-size:15px;cursor:pointer;';
+      hdr.appendChild(title);
+      hdr.appendChild(closeBtn);
+      box.appendChild(hdr);
+
+      const tabsRow = document.createElement('div');
+      tabsRow.style.cssText = cams.length > 1 ? 'display:flex;gap:8px;padding:10px 16px 0;flex-wrap:wrap;' : 'display:none;';
+      box.appendChild(tabsRow);
+
+      const body = document.createElement('div');
+      body.style.cssText = 'padding:14px 16px 16px;background:#020617;min-height:260px;display:flex;align-items:center;justify-content:center;';
+      box.appendChild(body);
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+
+      let snapTimer = null;
+      const cleanup = () => {
+        if (snapTimer) clearInterval(snapTimer);
+        overlay.remove();
+      };
+      closeBtn.addEventListener('click', cleanup);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) cleanup(); });
+
+      const renderCam = () => {
+        if (snapTimer) { clearInterval(snapTimer); snapTimer = null; }
+        body.innerHTML = '';
+        const cam = cams[activeIdx] || cams[0];
+        const stObj = this._hass?.states?.[cam.eid];
+        tabsRow.innerHTML = '';
+        cams.forEach((c, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = c.lbl;
+          b.style.cssText = idx === activeIdx
+            ? 'padding:6px 12px;border-radius:999px;border:1px solid #2563eb;background:#2563eb;color:#fff;font-weight:700;font-size:12px;cursor:pointer;'
+            : 'padding:6px 12px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;font-weight:600;font-size:12px;cursor:pointer;';
+          b.addEventListener('click', () => { activeIdx = idx; renderCam(); });
+          tabsRow.appendChild(b);
+        });
+
+        if (customElements.get('ha-camera-stream') && stObj) {
+          const stream = document.createElement('ha-camera-stream');
+          stream.hass = this._hass;
+          stream.stateObj = stObj;
+          stream.controls = true;
+          stream.style.cssText = 'width:100%;max-height:70vh;display:block;border-radius:10px;overflow:hidden;';
+          body.appendChild(stream);
+        } else {
+          const img = document.createElement('img');
+          img.alt = cam.eid;
+          img.style.cssText = 'max-width:100%;max-height:70vh;border-radius:10px;display:block;';
+          const upd = () => {
+            const cur = this._hass?.states?.[cam.eid];
+            const pic = cur?.attributes?.entity_picture;
+            img.src = pic ? `${pic}${pic.includes('?') ? '&' : '?'}t=${Date.now()}` : `/api/camera_proxy/${encodeURIComponent(cam.eid)}?t=${Date.now()}`;
+          };
+          upd();
+          snapTimer = setInterval(upd, 2000);
+          body.appendChild(img);
+        }
+      };
+      renderCam();
+    }
+
     async _loadPrintersDb() {
       if (window.__bambuPrintersDb) {
         this._printersDb = window.__bambuPrintersDb;
@@ -4311,6 +4414,23 @@
           if (airDuct && !['unknown', 'unavailable', 'none'].includes(airDuct)) {
             chips.push(`<span class="hw-chip"><ha-icon icon="mdi:fan"></ha-icon>${escapeHtml(airDuct)}</span>`);
           }
+          const ambT = p.ambientTempEntity ? states[p.ambientTempEntity] : null;
+          const ambH = p.ambientHumidityEntity ? states[p.ambientHumidityEntity] : null;
+          if (ambT || ambH) {
+            const parts = [];
+            if (ambT && !['unknown', 'unavailable'].includes(ambT.state)) {
+              const u = ambT.attributes?.unit_of_measurement || '°C';
+              parts.push(`🌡️ ${ambT.state}${u}`);
+            }
+            if (ambH && !['unknown', 'unavailable'].includes(ambH.state)) {
+              const u = ambH.attributes?.unit_of_measurement || '%';
+              parts.push(`💧 ${ambH.state}${u}`);
+            }
+            if (parts.length) {
+              const targetEid = p.ambientHumidityEntity || p.ambientTempEntity;
+              chips.push(`<span class="hw-chip" style="cursor:pointer;" data-more-info="${escapeHtml(targetEid)}">${escapeHtml(parts.join(' · '))}</span>`);
+            }
+          }
           if (totalUsedG > 0) {
             const kgStr = totalUsedG >= 1000 ? `${(totalUsedG / 1000).toFixed(2)} kg` : `${Math.round(totalUsedG)} g`;
             chips.push(`<span class="hw-chip" title="${this._t('total_lbl')}"><ha-icon icon="mdi:counter"></ha-icon>${kgStr} ${this._t('total_lbl')}</span>`);
@@ -4521,6 +4641,13 @@
           const totalHrs = usageH !== null && usageH > 0 ? usageH : pMins / 60;
           const hrsTxt = `${totalHrs.toFixed(1)} ${this._t('hours_short')}`;
 
+          const priCam = (p.cameraEntity && states[p.cameraEntity]) ? p.cameraEntity : (states[`camera.${px}_camera`] ? `camera.${px}_camera` : '');
+          const extCam = (p.extraCameraEntity && states[p.extraCameraEntity]) ? p.extraCameraEntity : '';
+          const camList = [
+            priCam ? { eid: priCam, lbl: this._t('cam_primary') } : null,
+            extCam && extCam !== priCam ? { eid: extCam, lbl: this._t('cam_extra') } : null,
+          ].filter(Boolean);
+
           return `
             <div class="printer-col ${isHoriz ? 'horiz-card' : ''} ${photoVisCls}">
               <div class="printer-hdr">
@@ -4528,6 +4655,11 @@
                   <ha-icon icon="mdi:printer-3d"></ha-icon>
                   <span>${escapeHtml(p.name)}</span>
                   <span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(148,163,184,0.16);color:var(--secondary-text-color);white-space:nowrap;">${escapeHtml(hrsTxt)}</span>
+                  ${
+                    camList.length
+                      ? `<button type="button" class="maint-reset-btn" style="height:24px;padding:0 8px;display:inline-flex;align-items:center;gap:4px;" data-open-cam='${escapeHtml(JSON.stringify({ name: p.name, cams: camList }))}' title="${escapeHtml(this._t('cam_btn_tip'))}"><ha-icon icon="mdi:cctv" style="--mdc-icon-size:14px;"></ha-icon>${camList.length > 1 ? `<span>${camList.length}</span>` : ''}</button>`
+                      : ''
+                  }
                 </span>
                 <span class="printer-hdr-right">
                   <ha-icon icon="${escapeHtml(hdrIcon)}"></ha-icon>
@@ -4565,6 +4697,15 @@
           if (eid && this._hass) {
             await this._hass.callService('light', 'toggle', { entity_id: eid });
           }
+        });
+      });
+      pane.querySelectorAll('[data-open-cam]').forEach((btn) => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          try {
+            const d = JSON.parse(btn.getAttribute('data-open-cam') || '{}');
+            this._openCameraModal(d.name || '', d.cams || []);
+          } catch (_e) {}
         });
       });
       pane.querySelectorAll('[data-zoom-src]').forEach((img) => {

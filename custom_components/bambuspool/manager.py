@@ -7,6 +7,7 @@ import json
 import logging
 from pathlib import Path
 import re
+import time
 from typing import Any
 
 import aiohttp
@@ -86,6 +87,7 @@ class BambuSpoolManager:
         self.dry_log: dict[str, Any] = {"logs": {}, "sessions": []}
         self.active_dry_sessions: dict[str, dict[str, Any]] = {}
         self.printers_config: dict[str, Any] = {"printers": [], "settings": {}}
+        self.spool_climate: dict[str, dict[str, str]] = {}
 
         self.known_ams_slots: dict[str, dict[str, Any]] = {}
         self._last_dry_sample_ts: dict[str, float] = {}
@@ -93,10 +95,13 @@ class BambuSpoolManager:
         self._hms_last_notified: dict[str, float] = {}
 
     def _n(self, key: str, **kwargs: Any) -> str:
-        """Return localized notification string (nl/en/de/fr)."""
+        """Return localized notification string across all 12 supported languages."""
         pref = str(self.settings.get("language") or "auto").lower()
-        lang = pref if pref in {"nl", "en", "de", "fr"} else str(getattr(self.hass.config, "language", "en") or "en")[:2].lower()
-        if lang not in {"nl", "en", "de", "fr"}:
+        raw_lang = str(getattr(self.hass.config, "language", "en") or "en").lower()
+        lang = pref if pref != "auto" else raw_lang
+        lang = "zh" if lang.startswith("zh") else lang[:2]
+        supported = {"nl", "en", "de", "fr", "es", "it", "pl", "pt", "cs", "zh", "sv", "tr"}
+        if lang not in supported:
             lang = "en"
         table = {
             "nl": {
@@ -151,6 +156,110 @@ class BambuSpoolManager:
                 "dry_title": "BambuSpool : Séchage terminé",
                 "dry_msg": "La session de séchage sur {source} est terminée.",
             },
+            "es": {
+                "hms_title": "BambuSpool: Error en {printer}",
+                "hms_msg": "Se detectó un error HMS o de impresión en {printer}.",
+                "insuff_title": "BambuSpool: Filamento insuficiente ({printer})",
+                "insuff_msg": "La impresión requiere {needed} g, pero la bobina #{sid} solo tiene {rem} g.",
+                "low_title": "BambuSpool: Bobina #{sid} con poco stock",
+                "low_msg": "{name} (#{sid}) tiene {rem} g (umbral: {thresh} g).",
+                "status_failed": "fallida ({pct}%)",
+                "status_done": "completada",
+                "print_title": "BambuSpool: Impresión {status}",
+                "dry_title": "BambuSpool: Secado finalizado",
+                "dry_msg": "La sesión de secado en {source} ha terminado.",
+            },
+            "it": {
+                "hms_title": "BambuSpool: Errore su {printer}",
+                "hms_msg": "Rilevato un errore HMS o di stampa su {printer}.",
+                "insuff_title": "BambuSpool: Filamento insufficiente ({printer})",
+                "insuff_msg": "La stampa richiede {needed} g, ma la bobina #{sid} ha solo {rem} g.",
+                "low_title": "BambuSpool: Bobina #{sid} quasi esaurita",
+                "low_msg": "{name} (#{sid}) è a {rem} g (soglia: {thresh} g).",
+                "status_failed": "fallita ({pct}%)",
+                "status_done": "completata",
+                "print_title": "BambuSpool: Stampa {status}",
+                "dry_title": "BambuSpool: Asciugatura completata",
+                "dry_msg": "La sessione di asciugatura su {source} è terminata.",
+            },
+            "pl": {
+                "hms_title": "BambuSpool: Błąd na {printer}",
+                "hms_msg": "Wykryto błąd HMS lub druku na {printer}.",
+                "insuff_title": "BambuSpool: Za mało filamentu ({printer})",
+                "insuff_msg": "Wydruk wymaga {needed} g, a szpula #{sid} ma tylko {rem} g.",
+                "low_title": "BambuSpool: Niski stan szpuli #{sid}",
+                "low_msg": "{name} (#{sid}) ma teraz {rem} g (próg: {thresh} g).",
+                "status_failed": "nieudany ({pct}%)",
+                "status_done": "zakończony",
+                "print_title": "BambuSpool: Druk {status}",
+                "dry_title": "BambuSpool: Suszenie zakończone",
+                "dry_msg": "Sesja suszenia na {source} została zakończona.",
+            },
+            "pt": {
+                "hms_title": "BambuSpool: Erro em {printer}",
+                "hms_msg": "Foi detetado um erro HMS ou de impressão em {printer}.",
+                "insuff_title": "BambuSpool: Filamento insuficiente ({printer})",
+                "insuff_msg": "A impressão requer {needed} g, mas a bobina #{sid} só tem {rem} g.",
+                "low_title": "BambuSpool: Bobina #{sid} com stock baixo",
+                "low_msg": "{name} (#{sid}) está com {rem} g (limite: {thresh} g).",
+                "status_failed": "falhou ({pct}%)",
+                "status_done": "concluída",
+                "print_title": "BambuSpool: Impressão {status}",
+                "dry_title": "BambuSpool: Secagem concluída",
+                "dry_msg": "A sessão de secagem em {source} terminou.",
+            },
+            "cs": {
+                "hms_title": "BambuSpool: Chyba na {printer}",
+                "hms_msg": "Na {printer} byla zjištěna chyba HMS nebo tisku.",
+                "insuff_title": "BambuSpool: Nedostatek filamentu ({printer})",
+                "insuff_msg": "Tisk vyžaduje {needed} g, ale cívka #{sid} má jen {rem} g.",
+                "low_title": "BambuSpool: Cívka #{sid} téměř prázdná",
+                "low_msg": "{name} (#{sid}) má nyní {rem} g (limit: {thresh} g).",
+                "status_failed": "selhal ({pct}%)",
+                "status_done": "dokončen",
+                "print_title": "BambuSpool: Tisk {status}",
+                "dry_title": "BambuSpool: Sušení dokončeno",
+                "dry_msg": "Sušení na {source} bylo dokončeno.",
+            },
+            "zh": {
+                "hms_title": "BambuSpool：{printer} 发生错误",
+                "hms_msg": "在 {printer} 上检测到 HMS 或打印错误。",
+                "insuff_title": "BambuSpool：耗材不足 ({printer})",
+                "insuff_msg": "打印需要 {needed} g，但料盘 #{sid} 仅剩 {rem} g。",
+                "low_title": "BambuSpool：料盘 #{sid} 余量不足",
+                "low_msg": "{name} (#{sid}) 当前剩余 {rem} g（阈值：{thresh} g）。",
+                "status_failed": "失败 ({pct}%)",
+                "status_done": "已完成",
+                "print_title": "BambuSpool：打印{status}",
+                "dry_title": "BambuSpool：烘干完成",
+                "dry_msg": "{source} 上的烘干已完成。",
+            },
+            "sv": {
+                "hms_title": "BambuSpool: Fel på {printer}",
+                "hms_msg": "Ett HMS- eller utskriftsfel upptäcktes på {printer}.",
+                "insuff_title": "BambuSpool: Otillräckligt filament ({printer})",
+                "insuff_msg": "Utskriften kräver {needed} g, men spole #{sid} har bara {rem} g kvar.",
+                "low_title": "BambuSpool: Spole #{sid} låg nivå",
+                "low_msg": "{name} (#{sid}) har nu {rem} g (gräns: {thresh} g).",
+                "status_failed": "misslyckades ({pct}%)",
+                "status_done": "slutförd",
+                "print_title": "BambuSpool: Utskrift {status}",
+                "dry_title": "BambuSpool: Torkning klar",
+                "dry_msg": "Torkning på {source} har avslutats.",
+            },
+            "tr": {
+                "hms_title": "BambuSpool: {printer} üzerinde hata",
+                "hms_msg": "{printer} üzerinde bir HMS veya yazdırma hatası algılandı.",
+                "insuff_title": "BambuSpool: Yetersiz filament ({printer})",
+                "insuff_msg": "Yazdırma {needed} g gerektiriyor, ancak makara #{sid} yalnızca {rem} g kaldı.",
+                "low_title": "BambuSpool: Makara #{sid} azaldı",
+                "low_msg": "{name} (#{sid}) şu anda {rem} g (eşik: {thresh} g).",
+                "status_failed": "başarısız ({pct}%)",
+                "status_done": "tamamlandı",
+                "print_title": "BambuSpool: Yazdırma {status}",
+                "dry_title": "BambuSpool: Kurutma tamamlandı",
+                "dry_msg": "{source} üzerindeki kurutma oturumu tamamlandı.",
+            },
         }
         tmpl = table[lang].get(key, table["en"].get(key, key))
         return tmpl.format(**kwargs)
@@ -186,16 +295,15 @@ class BambuSpoolManager:
         """Load persisted data, discover slots, subscribe to MQTT and HA events."""
         stored = await self._store.async_load()
         if isinstance(stored, dict):
-            self.ams_assignments = stored.get("ams_assignments", {})
-            self.ams_slot_history = stored.get("ams_slot_history", {})
-            self.slot_counters = stored.get("slot_counters", {})
-            self.active_prints = stored.get("active_prints", {})
-            self.print_log = stored.get("print_log", {})
-            self.dry_log = stored.get("dry_log", {"logs": {}, "sessions": []})
-            self.active_dry_sessions = stored.get("active_dry_sessions", {})
-            self.printers_config = stored.get(
-                "printers_config", {"printers": [], "settings": {}}
-            )
+            self.ams_assignments = stored.get("ams_assignments") or {}
+            self.ams_slot_history = stored.get("ams_slot_history") or {}
+            self.slot_counters = stored.get("slot_counters") or {}
+            self.active_prints = stored.get("active_prints") or {}
+            self.print_log = stored.get("print_log") or {}
+            self.dry_log = stored.get("dry_log") or {"logs": {}, "sessions": []}
+            self.active_dry_sessions = stored.get("active_dry_sessions") or {}
+            self.printers_config = stored.get("printers_config") or {"printers": [], "settings": {}}
+            self.spool_climate = stored.get("spool_climate") or {}
 
         if not self.printers_config.get("settings", {}).get("spoolmanUrl"):
             self.printers_config.setdefault("settings", {})["spoolmanUrl"] = (
@@ -222,10 +330,14 @@ class BambuSpoolManager:
         await self.async_publish_ams_registry()
 
     async def async_stop(self) -> None:
-        """Unsubscribe all listeners and flush state."""
+        """Unsubscribe all listeners and cancel pending debounce tasks."""
         while self._unsubs:
             unsub = self._unsubs.pop()
             unsub()
+        for task in list(self._hms_pending_tasks.values()):
+            if not task.done():
+                task.cancel()
+        self._hms_pending_tasks.clear()
         await self.async_save()
 
     async def async_save(self) -> None:
@@ -241,6 +353,7 @@ class BambuSpoolManager:
                     "dry_log": self.dry_log,
                     "active_dry_sessions": self.active_dry_sessions,
                     "printers_config": self.printers_config,
+                    "spool_climate": self.spool_climate,
                 }
             )
 
@@ -975,11 +1088,13 @@ class BambuSpoolManager:
         if start_iso:
             try:
                 dt_start = datetime.fromisoformat(start_iso)
+                if dt_start.tzinfo is None:
+                    dt_start = dt_start.replace(tzinfo=timezone.utc)
                 duration_min = max(
                     1,
                     int((datetime.now(timezone.utc) - dt_start).total_seconds() // 60),
                 )
-            except ValueError:
+            except (ValueError, TypeError):
                 duration_min = 0
 
         # Collect tick counts across this printer's slots
@@ -1065,74 +1180,6 @@ class BambuSpoolManager:
         )
         await self.async_save()
         self._notify_update()
-
-        if sid > 0:
-            printer_cfg, _ams_unit, _serial = self._resolve_printer_for_ams(printer_ams)
-            if printer_cfg and printer_cfg.get("devmode_enabled") and printer_cfg.get("devmode_auto_sync"):
-                res = await self.async_sync_spool_to_ams(sid, printer_ams, slot_num)
-                if not res.get("ok"):
-                    _LOGGER.warning("Developer Mode auto-sync skipped/failed: %s", res.get("error"))
-
-    def _resolve_printer_for_ams(self, printer_ams: str) -> tuple[dict[str, Any] | None, int, str]:
-        """Resolve printer config dict, 1-based AMS unit, and printer serial from a printer_ams key."""
-        raw = str(printer_ams or "").strip()
-        ams_unit = 1
-        base_px = raw
-        if "_ams_" in raw:
-            base_px, unit_str = raw.rsplit("_ams_", 1)
-            if unit_str.isdigit():
-                ams_unit = int(unit_str)
-
-        printers = self.printers_config.get("printers") if isinstance(self.printers_config, dict) else []
-        matched: dict[str, Any] | None = None
-        for p in printers or []:
-            if not isinstance(p, dict):
-                continue
-            px = str(p.get("prefix") or "").strip()
-            ams_px_vals = [str(v or "").strip() for v in (p.get("amsPrefixes") or {}).values()]
-            if px == base_px or base_px in ams_px_vals or raw in ams_px_vals:
-                matched = p
-                break
-
-        serial = str((matched or {}).get("devmode_serial") or "").strip()
-        if not serial:
-            check_px = str((matched or {}).get("prefix") or base_px).lower()
-            for entry in self.hass.config_entries.async_entries("bambu_lab"):
-                cand = str(entry.data.get("serial") or entry.title or "").strip()
-                if cand and cand.lower() in check_px:
-                    serial = cand
-                    break
-        return matched, ams_unit, serial
-
-    async def async_sync_spool_to_ams(
-        self,
-        spool_id: int,
-        printer_ams: str,
-        slot_num: int,
-    ) -> dict[str, Any]:
-        """Sync a Spoolman spool's filament metadata to a Developer Mode printer AMS slot."""
-        printer_cfg, ams_unit, serial = self._resolve_printer_for_ams(printer_ams)
-        if not printer_cfg:
-            return {"ok": False, "error": f"Unknown printer for {printer_ams}"}
-        sp = self.spools_by_id.get(spool_id, {})
-        ha_sp = self.hass.states.get(f"sensor.spoolman_spool_{spool_id}")
-        ha_attrs = ha_sp.attributes if ha_sp else {}
-
-        material = str(sp.get("filament_material") or ha_attrs.get("filament_material") or "PLA")
-        color_hex = str(sp.get("filament_color_hex") or ha_attrs.get("filament_color_hex") or "808080")
-        extruder_temp = sp.get("filament_extruder_temp") or ha_attrs.get("filament_extruder_temp")
-        nozzle_temp = int(extruder_temp) if extruder_temp not in (None, "", 0, "0") else None
-
-        return await async_sync_spool_to_printer(
-            self.hass,
-            printer_cfg,
-            serial=serial,
-            ams_unit=ams_unit,
-            slot_num=slot_num,
-            material=material,
-            color_hex=color_hex,
-            nozzle_temp=nozzle_temp,
-        )
 
     async def async_set_spool_archived(self, spool_id: int, archived: bool) -> None:
         """Archive or unarchive a spool in Spoolman (without deleting it)."""
@@ -1275,6 +1322,29 @@ class BambuSpoolManager:
             await self._async_on_printers_config_updated()
             await self._async_mqtt_publish("printers/config", payload, retain=True)
             return
+        if rel == "spool/climate":
+            raw_ids = payload.get("spool_ids")
+            if not isinstance(raw_ids, list):
+                raw_ids = [payload.get("spool_id")] if payload.get("spool_id") else []
+            temp_eid = str(payload.get("temp_entity") or "").strip()
+            hum_eid = str(payload.get("humidity_entity") or "").strip()
+            for raw_id in raw_ids:
+                try:
+                    sid_str = str(int(raw_id))
+                except (TypeError, ValueError):
+                    continue
+                if int(sid_str) <= 0:
+                    continue
+                if not temp_eid and not hum_eid:
+                    self.spool_climate.pop(sid_str, None)
+                else:
+                    self.spool_climate[sid_str] = {
+                        "temp_entity": temp_eid,
+                        "humidity_entity": hum_eid,
+                    }
+            await self.async_save()
+            self._notify_update()
+            return
         if rel == "ams/assign":
             await self._async_handle_ams_assign(payload)
             return
@@ -1331,10 +1401,16 @@ class BambuSpoolManager:
         session = async_get_clientsession(self.hass)
         try:
             async with asyncio.timeout(8):
-                await session.put(
+                resp = await session.put(
                     f"{self.spoolman_url}/api/v1/spool/{spool_id}/use",
                     json={"use_weight": round(used_g, 2)},
                 )
+                if resp.status >= 400:
+                    _LOGGER.warning(
+                        "Spoolman weight deduction HTTP %s for spool #%s",
+                        resp.status,
+                        spool_id,
+                    )
         except (TimeoutError, aiohttp.ClientError) as err:
             _LOGGER.warning("Failed to deduct %.2fg from Spoolman #%s: %s", used_g, spool_id, err)
 

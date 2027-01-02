@@ -379,8 +379,22 @@
     sv: { slot_hist_title: 'AMS-fackshistorik', slot_hist_tip: 'Klicka för historik för detta AMS-fack', slot_hist_empty: 'Ingen spolhistorik loggad för detta AMS-fack ännu.', slot_hist_load: 'Ladda i AMS', slot_hist_active: 'Laddad' },
     tr: { slot_hist_title: 'AMS Yuvası Geçmişi', slot_hist_tip: 'Bu AMS yuvasının geçmişi için tıklayın', slot_hist_empty: 'Bu AMS yuvası için henüz makara geçmişi kaydedilmedi.', slot_hist_load: 'AMS’ye yükle', slot_hist_active: 'Yüklü' },
   };
+  const CLIM_I18N = {
+    nl: { clim_title: 'Klimaatsensoren', clim_temp: 'Temperatuursensor', clim_hum: 'Luchtvochtigheidssensor', clim_none: '— Geen —', clim_save: 'Opslaan', clim_apply_loc: 'Ook op zelfde locatie', clim_apply_pfx: 'Ook op voorvoegsel', clim_saved: 'Klimaatsensoren opgeslagen' },
+    en: { clim_title: 'Climate sensors', clim_temp: 'Temperature sensor', clim_hum: 'Humidity sensor', clim_none: '— None —', clim_save: 'Save', clim_apply_loc: 'Apply to same location', clim_apply_pfx: 'Apply to location prefix', clim_saved: 'Climate sensors saved' },
+    de: { clim_title: 'Klimasensoren', clim_temp: 'Temperatursensor', clim_hum: 'Luftfeuchtigkeitssensor', clim_none: '— Keine —', clim_save: 'Speichern', clim_apply_loc: 'Auf gleichen Ort anwenden', clim_apply_pfx: 'Auf Orts-Präfix anwenden', clim_saved: 'Klimasensoren gespeichert' },
+    fr: { clim_title: 'Capteurs climatiques', clim_temp: 'Capteur de température', clim_hum: 'Capteur d’humidité', clim_none: '— Aucun —', clim_save: 'Enregistrer', clim_apply_loc: 'Appliquer au même lieu', clim_apply_pfx: 'Appliquer au préfixe', clim_saved: 'Capteurs enregistrés' },
+    es: { clim_title: 'Sensores climáticos', clim_temp: 'Sensor de temperatura', clim_hum: 'Sensor de humedad', clim_none: '— Ninguno —', clim_save: 'Guardar', clim_apply_loc: 'Aplicar a misma ubicación', clim_apply_pfx: 'Aplicar al prefijo', clim_saved: 'Sensores guardados' },
+    it: { clim_title: 'Sensori climatici', clim_temp: 'Sensore temperatura', clim_hum: 'Sensore umidità', clim_none: '— Nessuno —', clim_save: 'Salva', clim_apply_loc: 'Applica a stessa posizione', clim_apply_pfx: 'Applica al prefisso', clim_saved: 'Sensori salvati' },
+    pl: { clim_title: 'Czujniki klimatu', clim_temp: 'Czujnik temperatury', clim_hum: 'Czujnik wilgotności', clim_none: '— Brak —', clim_save: 'Zapisz', clim_apply_loc: 'Zastosuj do tej samej lokalizacji', clim_apply_pfx: 'Zastosuj do prefiksu', clim_saved: 'Czujniki zapisane' },
+    pt: { clim_title: 'Sensores climáticos', clim_temp: 'Sensor de temperatura', clim_hum: 'Sensor de humidade', clim_none: '— Nenhum —', clim_save: 'Guardar', clim_apply_loc: 'Aplicar à mesma localização', clim_apply_pfx: 'Aplicar ao prefixo', clim_saved: 'Sensores guardados' },
+    cs: { clim_title: 'Klimatické senzory', clim_temp: 'Senzor teploty', clim_hum: 'Senzor vlhkosti', clim_none: '— Žádný —', clim_save: 'Uložit', clim_apply_loc: 'Použít na stejné místo', clim_apply_pfx: 'Použít na předponu', clim_saved: 'Senzory uloženy' },
+    zh: { clim_title: '环境传感器', clim_temp: '温度传感器', clim_hum: '湿度传感器', clim_none: '— 无 —', clim_save: '保存', clim_apply_loc: '应用到相同位置', clim_apply_pfx: '应用到位置前缀', clim_saved: '环境传感器已保存' },
+    sv: { clim_title: 'Klimatsensorer', clim_temp: 'Temperatursensor', clim_hum: 'Luftfuktighetssensor', clim_none: '— Ingen —', clim_save: 'Spara', clim_apply_loc: 'Använd på samma plats', clim_apply_pfx: 'Använd på platsprefix', clim_saved: 'Klimatsensorer sparade' },
+    tr: { clim_title: 'İklim sensörleri', clim_temp: 'Sıcaklık sensörü', clim_hum: 'Nem sensörü', clim_none: '— Yok —', clim_save: 'Kaydet', clim_apply_loc: 'Aynı konuma uygula', clim_apply_pfx: 'Konum ön ekine uygula', clim_saved: 'Sensörler kaydedildi' },
+  };
   for (const _k of Object.keys(SLOT_HIST_I18N)) {
-    if (POPUP_I18N[_k]) Object.assign(POPUP_I18N[_k], SLOT_HIST_I18N[_k]);
+    if (POPUP_I18N[_k]) Object.assign(POPUP_I18N[_k], SLOT_HIST_I18N[_k], CLIM_I18N[_k] || {});
   }
 
   const _popupLang = () => {
@@ -761,8 +775,29 @@
     const lastWeighed = slot?.last_updated ? formatDateTime(slot.last_updated) : '—';
     const lastUsed = spoolAttrs.last_used ? formatDateTime(spoolAttrs.last_used) : '—';
 
+    const spoolClimMap =
+      (states['sensor.bambuspool_printers_config'] || states['sensor.spoolmanscale_printers_config'])?.attributes?.spool_climate || {};
+    const spoolClim = hasSpool ? (spoolClimMap[String(spoolId)] || {}) : {};
+    const climSensorOpts = (curVal) => {
+      const eids = Object.keys(states).filter((k) => k.startsWith('sensor.')).sort();
+      return `<option value="">${escapeHtml(_pt('clim_none'))}</option>` + eids.map((eid) => {
+        const fn = states[eid]?.attributes?.friendly_name || eid;
+        return `<option value="${escapeHtml(eid)}" ${curVal === eid ? 'selected' : ''}>${escapeHtml(fn)} (${escapeHtml(eid)})</option>`;
+      }).join('');
+    };
+    const climParts = [];
+    const cT = spoolClim.temp_entity ? states[spoolClim.temp_entity] : null;
+    const cH = spoolClim.humidity_entity ? states[spoolClim.humidity_entity] : null;
+    if (cT && !['unknown', 'unavailable'].includes(cT.state)) {
+      climParts.push(`🌡️ ${cT.state}${cT.attributes?.unit_of_measurement || '°C'}`);
+    }
+    if (cH && !['unknown', 'unavailable'].includes(cH.state)) {
+      climParts.push(`💧 ${cH.state}${cH.attributes?.unit_of_measurement || '%'}`);
+    }
+
     const items = [
       { label: _pt('mat_size'), value: specLine },
+      ...(climParts.length ? [{ label: _pt('clim_title'), value: climParts.join(' · ') }] : []),
       { label: 'Nozzle temp', value: nozzleText },
       { label: 'Bed temp', value: formatNum(bedTempVal, 0, ' °C') },
       { label: _pt('dry_set'), value: dryText },
@@ -1267,6 +1302,32 @@
                   )
                   .join('')}
               </div>
+              ${
+                hasSpool
+                  ? `<details style="margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,0.22);background:rgba(148,163,184,0.06);">
+                      <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--secondary-text-color);">${escapeHtml(_pt('clim_title'))}${climParts.length ? ` · ${escapeHtml(climParts.join(' · '))}` : ''}</summary>
+                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px;">
+                        <div>
+                          <div style="font-size:11px;font-weight:700;color:var(--secondary-text-color);margin-bottom:4px;">${escapeHtml(_pt('clim_temp'))}</div>
+                          <select class="ams-select" id="clim-temp-sel" style="width:100%;">${climSensorOpts(spoolClim.temp_entity || '')}</select>
+                        </div>
+                        <div>
+                          <div style="font-size:11px;font-weight:700;color:var(--secondary-text-color);margin-bottom:4px;">${escapeHtml(_pt('clim_hum'))}</div>
+                          <select class="ams-select" id="clim-hum-sel" style="width:100%;">${climSensorOpts(spoolClim.humidity_entity || '')}</select>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                        <button class="btn-action btn-load" id="btn-clim-save" type="button">${escapeHtml(_pt('clim_save'))}</button>
+                        ${
+                          spoolAttrs.location
+                            ? `<button class="btn-action btn-dry" id="btn-clim-loc" type="button">${escapeHtml(_pt('clim_apply_loc'))} (${escapeHtml(spoolAttrs.location)})</button>
+                               <button class="btn-action btn-dry" id="btn-clim-pfx" type="button">${escapeHtml(_pt('clim_apply_pfx'))} (${escapeHtml(String(spoolAttrs.location).split(/[,/|-]/)[0].trim())})</button>`
+                            : ''
+                        }
+                      </div>
+                    </details>`
+                  : ''
+              }
               ${
                 hasSpool || currentAmsSlot
                   ? `<div class="ams-actions">
@@ -2022,6 +2083,44 @@
         }
       });
     }
+
+    const climSave = async (ids) => {
+      if (!ha?.hass?.callWS) return;
+      const temp_entity = shadow.getElementById('clim-temp-sel')?.value || '';
+      const humidity_entity = shadow.getElementById('clim-hum-sel')?.value || '';
+      try {
+        await ha.hass.callWS({
+          type: 'bambuspool/sync',
+          subtopic: 'spool/climate',
+          payload: { spool_ids: ids, temp_entity, humidity_entity },
+          retain: false,
+        });
+        setFeedback(`${_pt('clim_saved')} (${ids.length})`);
+      } catch (err) {
+        setFeedback(`${err?.message || err}`);
+      }
+    };
+    shadow.getElementById('btn-clim-save')?.addEventListener('click', () => climSave([spoolId]));
+    shadow.getElementById('btn-clim-loc')?.addEventListener('click', () => {
+      const loc = String(spoolAttrs.location || '').trim().toLowerCase();
+      if (!loc) return;
+      const ids = Object.keys(states)
+        .filter((k) => /^sensor\.spoolman_spool_\d+$/.test(k))
+        .filter((k) => String(states[k]?.attributes?.location || '').trim().toLowerCase() === loc)
+        .map((k) => Number(states[k]?.attributes?.id ?? k.replace('sensor.spoolman_spool_', '')))
+        .filter((n) => Number.isFinite(n) && n > 0);
+      climSave(ids.length ? ids : [spoolId]);
+    });
+    shadow.getElementById('btn-clim-pfx')?.addEventListener('click', () => {
+      const pfx = String(spoolAttrs.location || '').split(/[,/|-]/)[0].trim().toLowerCase();
+      if (!pfx) return;
+      const ids = Object.keys(states)
+        .filter((k) => /^sensor\.spoolman_spool_\d+$/.test(k))
+        .filter((k) => String(states[k]?.attributes?.location || '').trim().toLowerCase().startsWith(pfx))
+        .map((k) => Number(states[k]?.attributes?.id ?? k.replace('sensor.spoolman_spool_', '')))
+        .filter((n) => Number.isFinite(n) && n > 0);
+      climSave(ids.length ? ids : [spoolId]);
+    });
 
     const dryBtn = shadow.getElementById('btn-dried-today');
     if (dryBtn && hasSpool) {

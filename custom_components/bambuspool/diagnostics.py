@@ -11,6 +11,9 @@ from .const import DOMAIN, VERSION
 from .manager import BambuSpoolManager
 
 TO_REDACT = {
+    "devmode_access_code",
+    "devmode_host",
+    "devmode_serial",
     "ip",
     "notifyServices",
     "prefix",
@@ -19,6 +22,7 @@ TO_REDACT = {
     "serial",
     "spoolmanUrl",
     "spoolman_url",
+    "webhook_url",
 }
 
 

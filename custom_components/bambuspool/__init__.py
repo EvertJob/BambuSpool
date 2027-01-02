@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import time
 from typing import Any
 
 import voluptuous as vol
@@ -60,6 +61,7 @@ async def _async_register_frontend(hass: HomeAssistant, entry: ConfigEntry) -> N
         return mtimes
 
     mtimes = await hass.async_add_executor_job(_get_mtimes)
+    boot_ts = int(time.time())
 
     if not hass.data[DOMAIN].get("static_registered"):
         await hass.http.async_register_static_paths(
@@ -72,7 +74,7 @@ async def _async_register_frontend(hass: HomeAssistant, entry: ConfigEntry) -> N
             ]
         )
         for mod in FRONTEND_MODULES:
-            ver = f"{VERSION}-{mtimes.get(mod, 0)}"
+            ver = f"{VERSION}-{mtimes.get(mod, 0)}-{boot_ts}"
             add_extra_js_url(hass, f"{STATIC_URL_BASE}/{mod}?v={ver}")
         hass.data[DOMAIN]["static_registered"] = True
 
@@ -86,7 +88,7 @@ async def _async_register_frontend(hass: HomeAssistant, entry: ConfigEntry) -> N
 
     if show_sidebar:
         max_mtime = max(mtimes.values(), default=0)
-        panel_ver = f"{VERSION}-{max_mtime}"
+        panel_ver = f"{VERSION}-{max_mtime}-{boot_ts}"
         frontend.async_register_built_in_panel(
             hass,
             component_name="custom",
@@ -249,29 +251,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
         @websocket_api.websocket_command(
             {
-                vol.Required("type"): "bambuspool/devmode_sync",
-                vol.Required("spool_id"): cv.positive_int,
-                vol.Required("printer"): cv.string,
-                vol.Required("ams_slot"): vol.All(vol.Coerce(int), vol.Range(min=1, max=4)),
-            }
-        )
-        @websocket_api.async_response
-        async def _ws_devmode_sync(
-            hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
-        ) -> None:
-            for mgr in hass.data.get(DOMAIN, {}).values():
-                if isinstance(mgr, BambuSpoolManager):
-                    res = await mgr.async_sync_spool_to_ams(
-                        int(msg["spool_id"]),
-                        str(msg["printer"]),
-                        int(msg["ams_slot"]),
-                    )
-                    connection.send_result(msg["id"], res)
-                    return
-            connection.send_error(msg["id"], "not_ready", "BambuSpool manager not initialized")
-
-        @websocket_api.websocket_command(
-            {
                 vol.Required("type"): "bambuspool/create_spool",
                 vol.Optional("filament_id"): vol.Any(None, cv.positive_int),
                 vol.Optional("vendor_id"): vol.Any(None, cv.positive_int),
@@ -295,29 +274,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                         connection.send_result(msg["id"], res)
                     except Exception as err:  # noqa: BLE001
                         connection.send_error(msg["id"], "create_failed", str(err))
-                    return
-            connection.send_error(msg["id"], "not_ready", "BambuSpool manager not initialized")
-
-        @websocket_api.websocket_command(
-            {
-                vol.Required("type"): "bambuspool/devmode_sync",
-                vol.Required("spool_id"): cv.positive_int,
-                vol.Required("printer"): cv.string,
-                vol.Required("ams_slot"): vol.All(vol.Coerce(int), vol.Range(min=1, max=4)),
-            }
-        )
-        @websocket_api.async_response
-        async def _ws_devmode_sync(
-            hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
-        ) -> None:
-            for mgr in hass.data.get(DOMAIN, {}).values():
-                if isinstance(mgr, BambuSpoolManager):
-                    res = await mgr.async_sync_spool_to_ams(
-                        int(msg["spool_id"]),
-                        str(msg["printer"]),
-                        int(msg["ams_slot"]),
-                    )
-                    connection.send_result(msg["id"], res)
                     return
             connection.send_error(msg["id"], "not_ready", "BambuSpool manager not initialized")
 
@@ -372,6 +328,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             connection.send_error(msg["id"], "not_ready", "BambuSpool manager not initialized")
 
         websocket_api.async_register_command(hass, _ws_sync)
+        websocket_api.async_register_command(hass, _ws_devmode_sync)
         hass.data[DOMAIN]["ws_registered"] = True
 
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))

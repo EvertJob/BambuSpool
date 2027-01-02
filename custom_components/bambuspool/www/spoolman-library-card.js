@@ -1245,6 +1245,16 @@
             background: rgba(100, 116, 139, 0.18);
             color: #64748b;
           }
+          .clim-pill {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+          }
           .mat-pill {
             display: inline-block;
             padding: 3px 8px;
@@ -2082,6 +2092,19 @@
         }
       }
 
+      const climMap =
+        (states['sensor.bambuspool_printers_config'] || states['sensor.spoolmanscale_printers_config'])?.attributes?.spool_climate || {};
+      const getClimLabel = (sid) => {
+        const c = climMap[String(sid)];
+        if (!c) return '';
+        const parts = [];
+        const t = c.temp_entity ? states[c.temp_entity] : null;
+        const h = c.humidity_entity ? states[c.humidity_entity] : null;
+        if (t && !['unknown', 'unavailable'].includes(t.state)) parts.push(`${t.state}${t.attributes?.unit_of_measurement || '°C'}`);
+        if (h && !['unknown', 'unavailable'].includes(h.state)) parts.push(`${h.state}${h.attributes?.unit_of_measurement || '%'}`);
+        return parts.join(' · ');
+      };
+
       const list = [];
       const seenIds = new Set();
       for (const k of Object.keys(states)) {
@@ -2111,6 +2134,7 @@
           pct,
           tags,
           ams: amsById[id] || null,
+          clim: getClimLabel(id),
         });
       }
 
@@ -2139,6 +2163,7 @@
             pct,
             tags: '',
             ams: amsById[id] || null,
+            clim: getClimLabel(id),
           });
         }
       }
@@ -2215,7 +2240,7 @@
               <td><div class="swatch" style="background:${escapeHtml(s.hex)};"></div></td>
               <td class="id-cell">#${s.id}${s.ams ? `<span class="ams-pill" style="${this._printerColorStyle(s.ams.label)}">${escapeHtml(s.ams.label)}</span>` : ''}</td>
               <td>${escapeHtml(s.vendor)}</td>
-              <td>${escapeHtml(s.name)}${s.archived ? `<span class="archive-pill">${escapeHtml(this._t('archive_badge'))}</span>` : ''}</td>
+              <td>${escapeHtml(s.name)}${s.archived ? `<span class="archive-pill">${escapeHtml(this._t('archive_badge'))}</span>` : ''}${s.clim ? `<span class="clim-pill">${escapeHtml(s.clim)}</span>` : ''}</td>
               <td><span class="mat-pill">${escapeHtml(s.material)}</span></td>
               <td class="weight-cell">
                 <div class="weight-top">

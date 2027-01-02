@@ -69,7 +69,7 @@ def _safe_eval_expr(expr: str, ctx: dict[str, Any]) -> bool:
             return _SAFE_OPS[type(node.op)](_eval(node.left), _eval(node.right))
         if isinstance(node, ast.Compare):
             left = _eval(node.left)
-            for op, comp in zip(node.ops, node.comparators):
+            for op, comp in zip(node.ops, node.comparators, strict=False):
                 right = _eval(comp)
                 if isinstance(op, ast.In):
                     ok = left in right
@@ -259,7 +259,10 @@ class BambuFlowEngine:
                     active_tray_color = str(st.attributes.get("color") or "")
                     break
             for st in states.async_all("sensor"):
-                if st.entity_id.startswith(f"sensor.spoolmanscale_{prefix}_ams_") and st.attributes.get("active"):
+                if (
+                    st.entity_id.startswith(f"sensor.bambuspool_{prefix}_ams_")
+                    or st.entity_id.startswith(f"sensor.spoolmanscale_{prefix}_ams_")
+                ) and st.attributes.get("active"):
                     active_spool_id = str(st.attributes.get("spool_id") or st.state or "")
                     active_spool_name = str(st.attributes.get("filament") or "")
                     active_spool_rem = str(st.attributes.get("weight_g") or "")

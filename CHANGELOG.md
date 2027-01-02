@@ -4,15 +4,19 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
-## [Unreleased] - 2027-01-02 ([#16](https://github.com/EvertJob/BambuSpool/issues/16), [#17](https://github.com/EvertJob/BambuSpool/issues/17), [#18](https://github.com/EvertJob/BambuSpool/issues/18), [#19](https://github.com/EvertJob/BambuSpool/issues/19), [#20](https://github.com/EvertJob/BambuSpool/issues/20))
+## [Unreleased] - 2027-01-02 ([#16](https://github.com/EvertJob/BambuSpool/issues/16), [#17](https://github.com/EvertJob/BambuSpool/issues/17), [#18](https://github.com/EvertJob/BambuSpool/issues/18), [#19](https://github.com/EvertJob/BambuSpool/issues/19), [#20](https://github.com/EvertJob/BambuSpool/issues/20), [#21](https://github.com/EvertJob/BambuSpool/issues/21), [#22](https://github.com/EvertJob/BambuSpool/issues/22))
 
 ### ✨ New
+- 📷 **Primary + Extra External Camera Support per Printer ([#22](https://github.com/EvertJob/BambuSpool/issues/22)):** Added `cameraEntity` (auto-detects `camera.<prefix>_camera` when available) and `extraCameraEntity` (any external `camera.*`) under **Settings → Printers → Sensors**, plus a header camera button opening a live multi-camera popup (`ha-camera-stream` with snapshot fallback).
+- 🌡️ **Read-Only Climate Sensors per Printer & Spool/Box ([#21](https://github.com/EvertJob/BambuSpool/issues/21)):** Added `ambientTempEntity` and `ambientHumidityEntity` to printer settings/cards, and persistent `spool_climate` storage (`manager.py`, `sensor.py`) with per-spool selectors + bulk **Apply to same location / prefix** actions in `spool-detail-popup.js` and live climate badges in `spoolman-library-card.js` (translated across all 12 languages).
 - 🔧 **Opt-In Developer Mode (LAN-Only MQTT) Filament Sync ([#16](https://github.com/EvertJob/BambuSpool/issues/16)):** Added `devmode_sync.py`, `bambuspool.sync_spool_to_ams` service, `bambuspool/devmode_sync` WebSocket command, per-printer Developer Mode settings gated behind **Enable advanced options**, safety guards (`RUNNING`, `DRYING`, RFID `tag_uid`), and a manual **Sync → Printer (LAN)** button in the spool popup.
 
 ### 🛠️ Improved
 - 🏷️ **More Prominent Loaded AMS Slot Badges ([#17](https://github.com/EvertJob/BambuSpool/issues/17)):** Upgraded `.ams-pill` contrast, border, dot indicator, and row accent styling in `spoolman-library-card.js` so loaded spools stand out clearly.
+- 🌐 **12-Language Notification Parity & Cache-Busting:** Expanded `BambuSpoolManager._n()` to all 12 languages, and appended startup `boot_ts` to static frontend URLs in `__init__.py` so HA restarts always serve fresh JS modules.
 
 ### 🐛 Fixed
+- 🔒 **Diagnostics Redaction, Print Finalization, HMS Debounce & WS Registration:** Registered `bambuspool/devmode_sync`, removed duplicate `manager.py` block causing `NameError` on print finish, added `import time` for HMS debounce, redacted `devmode_access_code`/`devmode_host`/`devmode_serial`/`webhook_url` in `diagnostics.py`, cancelled pending HMS tasks on `async_stop()`, and added HTTP status logging on Spoolman weight deduction.
 - 📱 **Printer Photo Visibility in Mobile Landscape ([#18](https://github.com/EvertJob/BambuSpool/issues/18)):** Updated `.hide-photo-mobile` / `.hide-photo-desktop` media queries in `spoolman-tabs-card.js` to use `(max-width: 960px), (hover: none) and (pointer: coarse)` so phones in landscape mode respect the `desktop` / `mobile` photo visibility setting.
 - 🖼️ **Replaced Wrong X2D Image ([#19](https://github.com/EvertJob/BambuSpool/issues/19)):** Replaced `custom_components/bambuspool/www/models/x2d.jpg` (which previously showed an H2D label) with a dedicated Bambu Lab X2D + AMS 2 Pro render.
 - 📋 **JSON Clipboard Copy on HTTP / iOS Safari ([#20](https://github.com/EvertJob/BambuSpool/issues/20)):** Added a `textarea` + `document.execCommand('copy')` fallback in `spoolman-tabs-card.js` when `navigator.clipboard.writeText` is unavailable.
