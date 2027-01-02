@@ -4,7 +4,7 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
-## [Unreleased] - 2027-01-02 ([#16](https://github.com/EvertJob/BambuSpool/issues/16), [#17](https://github.com/EvertJob/BambuSpool/issues/17), [#18](https://github.com/EvertJob/BambuSpool/issues/18), [#19](https://github.com/EvertJob/BambuSpool/issues/19), [#20](https://github.com/EvertJob/BambuSpool/issues/20), [#21](https://github.com/EvertJob/BambuSpool/issues/21), [#22](https://github.com/EvertJob/BambuSpool/issues/22))
+## [1.4.5] - 2027-01-02 ([#16](https://github.com/EvertJob/BambuSpool/issues/16), [#17](https://github.com/EvertJob/BambuSpool/issues/17), [#18](https://github.com/EvertJob/BambuSpool/issues/18), [#19](https://github.com/EvertJob/BambuSpool/issues/19), [#20](https://github.com/EvertJob/BambuSpool/issues/20), [#21](https://github.com/EvertJob/BambuSpool/issues/21), [#22](https://github.com/EvertJob/BambuSpool/issues/22))
 
 ### ✨ New
 - 📷 **Primary + Extra External Camera Support per Printer ([#22](https://github.com/EvertJob/BambuSpool/issues/22)):** Added `cameraEntity` (auto-detects `camera.<prefix>_camera` when available) and `extraCameraEntity` (any external `camera.*`) under **Settings → Printers → Sensors**, plus a header camera button opening a live multi-camera popup (`ha-camera-stream` with snapshot fallback).

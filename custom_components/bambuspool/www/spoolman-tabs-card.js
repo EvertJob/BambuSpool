@@ -6070,7 +6070,7 @@
 
         return {
           exported_at: new Date().toISOString(),
-          integration_version: '1.4.4',
+          integration_version: '1.4.5',
           ha_version: this._hass?.config?.version || 'unknown',
           ha_language: this._hass?.language || 'unknown',
           ha_currency: this._hass?.config?.currency || 'EUR',
