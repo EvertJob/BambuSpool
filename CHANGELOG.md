@@ -4,6 +4,13 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
+## [Unreleased] - 2027-01-02 ([#23](https://github.com/EvertJob/BambuSpool/issues/23))
+
+### 🐛 Fixed
+- 📜 **Custom AMS Tray Entities in `print_log` & Slot Sensors ([#23](https://github.com/EvertJob/BambuSpool/issues/23)):** Updated `discover_ams_slots()` and `_async_on_printers_config_updated()` in `manager.py` to also register manually selected `amsTrayEntities` (e.g. `sensor.eetkamer_ams_2_pro_tray_1`) into `known_ams_slots`, so prints are logged to history and deducted from Spoolman.
+
+---
+
 ## [1.4.5] - 2027-01-02 ([#16](https://github.com/EvertJob/BambuSpool/issues/16), [#17](https://github.com/EvertJob/BambuSpool/issues/17), [#18](https://github.com/EvertJob/BambuSpool/issues/18), [#19](https://github.com/EvertJob/BambuSpool/issues/19), [#20](https://github.com/EvertJob/BambuSpool/issues/20), [#21](https://github.com/EvertJob/BambuSpool/issues/21), [#22](https://github.com/EvertJob/BambuSpool/issues/22))
 
 ### ✨ New

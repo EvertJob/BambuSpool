@@ -374,8 +374,40 @@ class BambuSpoolManager:
         async_dispatcher_send(self.hass, SIGNAL_STATE_UPDATED)
 
     def discover_ams_slots(self) -> list[dict[str, Any]]:
-        """Scan HA states for Bambu Lab AMS tray entities and return newly found slots."""
+        """Scan HA states and custom printer amsTrayEntities for Bambu Lab AMS tray entities."""
         new_slots: list[dict[str, Any]] = []
+        printers = self.printers_config.get("printers") if isinstance(self.printers_config, dict) else []
+        for p in printers or []:
+            if not isinstance(p, dict) or p.get("enabled") is False:
+                continue
+            px = str(p.get("prefix") or "").strip()
+            trays = p.get("amsTrayEntities")
+            if not px or not isinstance(trays, dict):
+                continue
+            for tkey, tray_eid in trays.items():
+                eid = str(tray_eid or "").strip()
+                if not eid or "_" not in str(tkey):
+                    continue
+                ams_s, slot_s = str(tkey).split("_", 1)
+                if not (ams_s.isdigit() and slot_s.isdigit()):
+                    continue
+                ams_num, slot_num = int(ams_s), int(slot_s)
+                if ams_num <= 0 or slot_num <= 0:
+                    continue
+                key = f"{px}_ams_{ams_num}_slot_{slot_num}"
+                if key in self.known_ams_slots:
+                    self.known_ams_slots[key]["tray_entity"] = eid
+                else:
+                    info = {
+                        "key": key,
+                        "prefix": px,
+                        "ams_num": ams_num,
+                        "slot_num": slot_num,
+                        "tray_entity": eid,
+                    }
+                    self.known_ams_slots[key] = info
+                    new_slots.append(info)
+
         for state in self.hass.states.async_all("sensor"):
             match = AMS_TRAY_RE.match(state.entity_id)
             if not match:
@@ -586,7 +618,10 @@ class BambuSpoolManager:
         self._notify_update()
 
     async def _async_on_printers_config_updated(self) -> None:
-        """Persist updated printer/dashboard settings and refresh AMS registry."""
+        """Persist updated printer/dashboard settings, discover custom AMS slots, and refresh registry."""
+        new_slots = self.discover_ams_slots()
+        if new_slots:
+            async_dispatcher_send(self.hass, SIGNAL_NEW_AMS_SLOTS, new_slots)
         await self.async_save()
         await self.async_publish_ams_registry()
         self._notify_update()
