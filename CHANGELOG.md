@@ -4,6 +4,22 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
+## [Unreleased] - 2027-01-02 ([#16](https://github.com/EvertJob/BambuSpool/issues/16), [#17](https://github.com/EvertJob/BambuSpool/issues/17), [#18](https://github.com/EvertJob/BambuSpool/issues/18), [#19](https://github.com/EvertJob/BambuSpool/issues/19), [#20](https://github.com/EvertJob/BambuSpool/issues/20))
+
+### ✨ New
+- 🔧 **Opt-In Developer Mode (LAN-Only MQTT) Filament Sync ([#16](https://github.com/EvertJob/BambuSpool/issues/16)):** Added `devmode_sync.py`, `bambuspool.sync_spool_to_ams` service, `bambuspool/devmode_sync` WebSocket command, per-printer Developer Mode settings gated behind **Enable advanced options**, safety guards (`RUNNING`, `DRYING`, RFID `tag_uid`), and a manual **Sync → Printer (LAN)** button in the spool popup.
+
+### 🛠️ Improved
+- 🏷️ **More Prominent Loaded AMS Slot Badges ([#17](https://github.com/EvertJob/BambuSpool/issues/17)):** Upgraded `.ams-pill` contrast, border, dot indicator, and row accent styling in `spoolman-library-card.js` so loaded spools stand out clearly.
+
+### 🐛 Fixed
+- 📱 **Printer Photo Visibility in Mobile Landscape ([#18](https://github.com/EvertJob/BambuSpool/issues/18)):** Updated `.hide-photo-mobile` / `.hide-photo-desktop` media queries in `spoolman-tabs-card.js` to use `(max-width: 960px), (hover: none) and (pointer: coarse)` so phones in landscape mode respect the `desktop` / `mobile` photo visibility setting.
+- 🖼️ **Replaced Wrong X2D Image ([#19](https://github.com/EvertJob/BambuSpool/issues/19)):** Replaced `custom_components/bambuspool/www/models/x2d.jpg` (which previously showed an H2D label) with a dedicated Bambu Lab X2D + AMS 2 Pro render.
+- 📋 **JSON Clipboard Copy on HTTP / iOS Safari ([#20](https://github.com/EvertJob/BambuSpool/issues/20)):** Added a `textarea` + `document.execCommand('copy')` fallback in `spoolman-tabs-card.js` when `navigator.clipboard.writeText` is unavailable.
+- 🔌 **Missing Printer/Slot Badges & Slot Persistence Lookup:** Fixed `discoverAmsSlots` and slot state lookups across `spoolman-library-card.js`, `spool-detail-popup.js`, and `spoolman-tabs-card.js` to also match `sensor.bambuspool_<model>_ams_<n>_slot_<slot>_spool` and split badge labels on both `·` and `:`.
+
+---
+
 ## [1.4.4] - 2027-01-02 ([#12](https://github.com/EvertJob/BambuSpool/issues/12), [#13](https://github.com/EvertJob/BambuSpool/issues/13), [#14](https://github.com/EvertJob/BambuSpool/issues/14), [#15](https://github.com/EvertJob/BambuSpool/issues/15))
 
 ### ✨ New

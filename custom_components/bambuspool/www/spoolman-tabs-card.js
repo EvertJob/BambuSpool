@@ -3286,10 +3286,12 @@
             .printer-horiz-body {
               grid-template-columns: minmax(0, 1fr);
             }
+          }
+          @media (max-width: 960px), (hover: none) and (pointer: coarse) {
             .printer-col.hide-photo-mobile .printer-photo-card { display: none; }
             .printer-col.hide-photo-mobile .printer-horiz-body { grid-template-columns: minmax(0, 1fr); }
           }
-          @media (min-width: 821px) {
+          @media (min-width: 961px) and (hover: hover) {
             .printer-col.hide-photo-desktop .printer-photo-card { display: none; }
             .printer-col.hide-photo-desktop .printer-horiz-body { grid-template-columns: minmax(0, 1fr); }
           }
@@ -5845,7 +5847,25 @@
         const expMsg = shadow.getElementById('export-msg');
         try {
           const jsonStr = JSON.stringify(buildSafeDiagnostics(), null, 2);
-          await navigator.clipboard.writeText(jsonStr);
+          let copied = false;
+          if (navigator?.clipboard?.writeText) {
+            try {
+              await navigator.clipboard.writeText(jsonStr);
+              copied = true;
+            } catch (_clipErr) {}
+          }
+          if (!copied) {
+            const ta = document.createElement('textarea');
+            ta.value = jsonStr;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, jsonStr.length);
+            copied = document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          if (!copied) throw new Error('Clipboard unavailable in this browser context');
           expMsg.style.color = '#16a34a';
           expMsg.textContent = this._t('json_copied');
           setTimeout(() => { if (expMsg) expMsg.textContent = ''; }, 3000);

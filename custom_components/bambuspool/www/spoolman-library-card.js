@@ -1207,14 +1207,33 @@
             white-space: nowrap;
           }
           .ams-pill {
-            display: inline-block;
-            margin-left: 6px;
-            padding: 2px 7px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 8px;
+            padding: 3px 9px;
             border-radius: 999px;
-            font-size: 10.5px;
-            font-weight: 700;
-            background: rgba(59, 130, 246, 0.16);
-            color: #3b82f6;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            background: rgba(37, 99, 235, 0.18);
+            color: #1d4ed8;
+            border: 1.5px solid rgba(37, 99, 235, 0.42);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+          }
+          .ams-pill::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            flex-shrink: 0;
+          }
+          tr.in-ams-row {
+            background: rgba(37, 99, 235, 0.045);
+          }
+          tr.in-ams-row td:first-child {
+            box-shadow: inset 3px 0 0 #2563eb;
           }
           .archive-pill {
             display: inline-block;
@@ -2049,7 +2068,7 @@
       const r = parseInt(hex.slice(1, 3), 16);
       const g = parseInt(hex.slice(3, 5), 16);
       const b = parseInt(hex.slice(5, 7), 16);
-      return `background:rgba(${r},${g},${b},0.14);color:${hex};border:1px solid rgba(${r},${g},${b},0.28);`;
+      return `background:rgba(${r},${g},${b},0.22);color:${hex};border:1.5px solid rgba(${r},${g},${b},0.55);box-shadow:0 1px 2px rgba(${r},${g},${b},0.14);`;
     }
 
     _getSpools() {
@@ -2192,7 +2211,7 @@
         .map((s) => {
           const barColor = s.pct > 30 ? '#22c55e' : s.pct > 10 ? '#f59e0b' : '#ef4444';
           return `
-            <tr data-spool-id="${s.id}" style="${s.archived ? 'opacity:0.74;' : ''}">
+            <tr data-spool-id="${s.id}" class="${s.ams ? 'in-ams-row' : ''}" style="${s.archived ? 'opacity:0.74;' : ''}">
               <td><div class="swatch" style="background:${escapeHtml(s.hex)};"></div></td>
               <td class="id-cell">#${s.id}${s.ams ? `<span class="ams-pill" style="${this._printerColorStyle(s.ams.label)}">${escapeHtml(s.ams.label)}</span>` : ''}</td>
               <td>${escapeHtml(s.vendor)}</td>
