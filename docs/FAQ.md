@@ -102,6 +102,12 @@ Every 30 seconds during an active print, BambuSpool checks which AMS tray has `a
 ### Q: How is the print cost calculated?
 BambuSpool uses the spool's purchase price and initial weight from Spoolman (`(used_grams / initial_grams) * spool_price`) and formats it in your Home Assistant currency (`hass.config.currency`, e.g., `EUR` or `USD`).
 
+### Q: Can I see which spools were previously loaded in a specific AMS slot?
+**Yes!** Open any AMS slot (or spool linked to an AMS slot) and click the **AMS slot badge** at the top-left of the popup (e.g. `Bambu Lab A1 · AMS Lite Slot 3`). You will see the complete history of spools that have been in that slot, and you can click **Load in AMS** on any row to reload a previous spool into that slot in 1 click.
+
+### Q: Can the same physical spool be active in two AMS slots at once?
+**No.** When you assign a spool to a new AMS slot, BambuSpool automatically removes it from any previous AMS slot so each physical spool can only occupy one slot at a time.
+
 ---
 
 ## 5. MQTT & Optional ESP32 Scale (SpoolmanScale)
