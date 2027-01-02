@@ -2668,6 +2668,24 @@
     { key: 'coverEntity', dom: ['image', 'camera'], auto: ['cover_afbeelding', 'cover_image'], lbl: 'prn_sns_cover' },
   ];
 
+  const EXTRA_SNS_I18N = {
+    nl: { ams_dev_lbl: 'AMS apparaat / prefix', ams_dev_auto: 'Automatisch (printer-prefix)', sns_grp_printer: 'Deze printer', sns_grp_ams: 'AMS / Tray sensoren', sns_grp_other: 'Alle overige entiteiten' },
+    en: { ams_dev_lbl: 'AMS device / prefix', ams_dev_auto: 'Automatic (printer prefix)', sns_grp_printer: 'This printer', sns_grp_ams: 'AMS / Tray sensors', sns_grp_other: 'All other entities' },
+    de: { ams_dev_lbl: 'AMS-Gerät / Präfix', ams_dev_auto: 'Automatisch (Drucker-Präfix)', sns_grp_printer: 'Dieser Drucker', sns_grp_ams: 'AMS / Tray-Sensoren', sns_grp_other: 'Alle anderen Entitäten' },
+    fr: { ams_dev_lbl: 'Appareil AMS / préfixe', ams_dev_auto: 'Automatique (préfixe imprimante)', sns_grp_printer: 'Cette imprimante', sns_grp_ams: 'Capteurs AMS / Tray', sns_grp_other: 'Toutes les autres entités' },
+    es: { ams_dev_lbl: 'Dispositivo AMS / prefijo', ams_dev_auto: 'Automático (prefijo de impresora)', sns_grp_printer: 'Esta impresora', sns_grp_ams: 'Sensores AMS / Tray', sns_grp_other: 'Todas las demás entidades' },
+    it: { ams_dev_lbl: 'Dispositivo AMS / prefisso', ams_dev_auto: 'Automatico (prefisso stampante)', sns_grp_printer: 'Questa stampante', sns_grp_ams: 'Sensori AMS / Tray', sns_grp_other: 'Tutte le altre entità' },
+    pl: { ams_dev_lbl: 'Urządzenie AMS / prefiks', ams_dev_auto: 'Automatycznie (prefiks drukarki)', sns_grp_printer: 'Ta drukarka', sns_grp_ams: 'Czujniki AMS / Tray', sns_grp_other: 'Wszystkie inne encje' },
+    pt: { ams_dev_lbl: 'Dispositivo AMS / prefixo', ams_dev_auto: 'Automático (prefixo da impressora)', sns_grp_printer: 'Esta impressora', sns_grp_ams: 'Sensores AMS / Tray', sns_grp_other: 'Todas as outras entidades' },
+    cs: { ams_dev_lbl: 'Zařízení AMS / prefix', ams_dev_auto: 'Automaticky (prefix tiskárny)', sns_grp_printer: 'Tato tiskárna', sns_grp_ams: 'Senzory AMS / Tray', sns_grp_other: 'Všechny ostatní entity' },
+    zh: { ams_dev_lbl: 'AMS 设备 / 前缀', ams_dev_auto: '自动 (打印机前缀)', sns_grp_printer: '当前打印机', sns_grp_ams: 'AMS / 料槽传感器', sns_grp_other: '所有其他实体' },
+    sv: { ams_dev_lbl: 'AMS-enhet / prefix', ams_dev_auto: 'Automatiskt (skrivarprefix)', sns_grp_printer: 'Denna skrivare', sns_grp_ams: 'AMS / Tray-sensorer', sns_grp_other: 'Alla andra entiteter' },
+    tr: { ams_dev_lbl: 'AMS cihazı / ön ek', ams_dev_auto: 'Otomatik (yazıcı ön eki)', sns_grp_printer: 'Bu yazıcı', sns_grp_ams: 'AMS / Tepsi sensörleri', sns_grp_other: 'Diğer tüm varlıklar' },
+  };
+  for (const _k of Object.keys(EXTRA_SNS_I18N)) {
+    if (I18N[_k]) Object.assign(I18N[_k], EXTRA_SNS_I18N[_k]);
+  }
+
   const printerPillStyle = (hex) => {
     const clean = normalizeHex(hex);
     if (!clean || clean === '#64748B') return '';
@@ -3869,6 +3887,7 @@
             amsUnits: Array.isArray(cfg?.amsUnits) ? cfg.amsUnits : d.detectedAmsUnits,
             detectedAmsUnits: d.detectedAmsUnits,
             lastMaintenanceG: Number(cfg?.lastMaintenanceG || 0),
+            amsPrefixes: cfg?.amsPrefixes && typeof cfg.amsPrefixes === 'object' ? cfg.amsPrefixes : {},
             amsTrayEntities: cfg?.amsTrayEntities && typeof cfg.amsTrayEntities === 'object' ? cfg.amsTrayEntities : {},
             ...Object.fromEntries(PRINTER_SENSOR_DEFS.map((sd) => [sd.key, cfg?.[sd.key] || ''])),
           };
@@ -4777,6 +4796,18 @@
               `<option value="${escapeHtml(m.id)}" ${m.id === selectedModel ? 'selected' : ''}>${escapeHtml(m.name)}</option>`
           )
           .join('');
+      const amsTypeLblMap = {
+        none: this._t('no_ams_ext'),
+        ams_lite: 'AMS Lite',
+        ams: 'AMS',
+        ams_2_pro: 'AMS 2 Pro',
+        ams_ht: 'AMS HT',
+      };
+      const unitModelLabel = (p, u) => {
+        const base = amsTypeLblMap[p.amsType || 'ams'] || 'AMS';
+        const multi = (p.detectedAmsUnits || [1]).length > 1;
+        return multi ? `${base} ${u}` : base;
+      };
       const amsTypeOptionsHtml = (selectedAms) => {
         const opts = [
           ['none', this._t('no_ams_ext')],
@@ -4789,13 +4820,32 @@
           .map(([val, lbl]) => `<option value="${val}" ${val === selectedAms ? 'selected' : ''}>${lbl}</option>`)
           .join('');
       };
-      const printerSensorOpts = (prefix, domains, autoCandidates, curVal) => {
-        const allKeys = Object.keys(s).filter((k) => domains.some((d) => k.startsWith(`${d}.${prefix}_`))).sort();
-        const autoMatch = autoCandidates.map((c) => allKeys.find((k) => k.endsWith(`_${c}`))).find(Boolean) || '';
+      const allDomainEntities = (domains) =>
+        Object.keys(s).filter((k) => domains.some((d) => k.startsWith(`${d}.`))).sort();
+      const detectedAmsPrefixes = [...new Set(
+        Object.keys(s)
+          .map((k) => k.match(/^sensor\.(.+?)_tray_\d+$/)?.[1])
+          .filter(Boolean)
+      )].sort();
+      const printerSensorOpts = (prefix, domains, autoCandidates, curVal, isAmsTray = false) => {
+        const allDom = allDomainEntities(domains);
+        const prnKeys = allDom.filter((k) => domains.some((d) => k.startsWith(`${d}.${prefix}_`)));
+        const prnSet = new Set(prnKeys);
+        const amsKeys = isAmsTray ? allDom.filter((k) => !prnSet.has(k) && /(?:ams|tray)/i.test(k)) : [];
+        const amsSet = new Set(amsKeys);
+        const otherKeys = allDom.filter((k) => !prnSet.has(k) && !amsSet.has(k));
+        const autoMatch = autoCandidates.map((c) => prnKeys.find((k) => k.endsWith(`_${c}`))).find(Boolean) || '';
         const autoLbl = autoMatch ? `${this._t('prn_sns_auto')} (${autoMatch.replace(/^[^.]+\./, '')})` : this._t('prn_sns_auto');
-        return `<option value="" ${!curVal ? 'selected' : ''}>${escapeHtml(autoLbl)}</option>` +
-          allKeys.map((k) => `<option value="${escapeHtml(k)}" ${curVal === k ? 'selected' : ''}>${escapeHtml(k)}</option>`).join('');
+        const mkOpts = (arr) => arr.map((k) => `<option value="${escapeHtml(k)}" ${curVal === k ? 'selected' : ''}>${escapeHtml(k)}</option>`).join('');
+        let html = `<option value="" ${!curVal ? 'selected' : ''}>${escapeHtml(autoLbl)}</option>`;
+        if (prnKeys.length) html += `<optgroup label="${escapeHtml(this._t('sns_grp_printer'))}">${mkOpts(prnKeys)}</optgroup>`;
+        if (amsKeys.length) html += `<optgroup label="${escapeHtml(this._t('sns_grp_ams'))}">${mkOpts(amsKeys)}</optgroup>`;
+        if (otherKeys.length) html += `<optgroup label="${escapeHtml(this._t('sns_grp_other'))}">${mkOpts(otherKeys)}</optgroup>`;
+        return html;
       };
+      const amsPrefixOpts = (curAmsPx) =>
+        `<option value="" ${!curAmsPx ? 'selected' : ''}>${escapeHtml(this._t('ams_dev_auto'))}</option>` +
+        detectedAmsPrefixes.map((ap) => `<option value="${escapeHtml(ap)}" ${curAmsPx === ap ? 'selected' : ''}>${escapeHtml(ap)}</option>`).join('');
       const printersSettingsHtml = configuredPrinters.length
         ? configuredPrinters
             .map(
@@ -4839,7 +4889,7 @@
                       (u) => `
                       <label class="ams-unit-chk">
                         <input type="checkbox" class="inp-prn-ams-unit" value="${u}" ${(p.amsUnits || [1]).includes(u) ? 'checked' : ''} />
-                        <span>AMS ${u}</span>
+                        <span>${escapeHtml(unitModelLabel(p, u))}</span>
                       </label>`
                     )
                     .join('')}
@@ -4859,15 +4909,23 @@
                     `).join('')}
                     ${(p.detectedAmsUnits || [1]).flatMap((u) => {
                       const cnt = p.amsType === 'ams_ht' ? 1 : 4;
-                      return Array.from({ length: cnt }, (_, i) => i + 1).map((sl) => {
+                      const curAmsPx = p.amsPrefixes?.[String(u)] || '';
+                      const uLbl = unitModelLabel(p, u);
+                      const amsPicker = `
+                        <div class="printer-cfg-field" style="grid-column:1 / -1;">
+                          <span class="printer-cfg-lbl">${escapeHtml(uLbl)} · ${escapeHtml(this._t('ams_dev_lbl'))}</span>
+                          <select class="input-txt inp-prn-ams-prefix" data-ams-unit="${u}">${amsPrefixOpts(curAmsPx)}</select>
+                        </div>`;
+                      const slotFields = Array.from({ length: cnt }, (_, i) => i + 1).map((sl) => {
                         const tKey = `${u}_${sl}`;
                         const curT = p.amsTrayEntities?.[tKey] || '';
                         return `
                           <div class="printer-cfg-field">
-                            <span class="printer-cfg-lbl">AMS ${u} · Slot ${sl}</span>
-                            <select class="input-txt inp-prn-ams-tray" data-tkey="${tKey}">${printerSensorOpts(p.prefix, ['sensor'], [`ams_${u}_tray_${sl}`], curT)}</select>
+                            <span class="printer-cfg-lbl">${escapeHtml(uLbl)} · Slot ${sl}</span>
+                            <select class="input-txt inp-prn-ams-tray" data-tkey="${tKey}">${printerSensorOpts(p.prefix, ['sensor'], [`ams_${u}_tray_${sl}`], curT, true)}</select>
                           </div>`;
                       });
+                      return [amsPicker, ...slotFields];
                     }).join('')}
                   </div>
                 </details>
@@ -5551,7 +5609,10 @@
           const amsAvailability = {};
           const amsSlotsLinked = {};
           for (const u of p.detectedAmsUnits || [1]) {
-            amsAvailability[`ams_${u}`] = [1, 2, 3, 4].map((slot) => Boolean(st[`sensor.${px}_ams_${u}_tray_${slot}`]));
+            amsAvailability[`ams_${u}`] = [1, 2, 3, 4].map((slot) => {
+              const customTray = p.amsTrayEntities?.[`${u}_${slot}`];
+              return Boolean((customTray && st[customTray]) || st[`sensor.${px}_ams_${u}_tray_${slot}`]);
+            });
             amsSlotsLinked[`ams_${u}`] = [1, 2, 3, 4].map((slot) => {
               const slotEid =
                 st[`sensor.bambuspool_${px}_ams_${u}_slot_${slot}_spool`]
@@ -5596,7 +5657,7 @@
 
         return {
           exported_at: new Date().toISOString(),
-          integration_version: '1.4.1',
+          integration_version: '1.4.2',
           ha_version: this._hass?.config?.version || 'unknown',
           ha_language: this._hass?.language || 'unknown',
           ha_currency: this._hass?.config?.currency || 'EUR',
@@ -5868,6 +5929,26 @@
         });
       });
 
+      shadow.querySelectorAll('.inp-prn-ams-prefix').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const row = sel.closest('.printer-cfg-row');
+          const unit = sel.getAttribute('data-ams-unit');
+          const amsPx = sel.value;
+          if (!row || !unit) return;
+          row.querySelectorAll(`.inp-prn-ams-tray[data-tkey^="${unit}_"]`).forEach((tSel) => {
+            const slotNum = tSel.getAttribute('data-tkey').split('_')[1];
+            if (!amsPx) {
+              tSel.value = '';
+              return;
+            }
+            const cand = `sensor.${amsPx}_tray_${slotNum}`;
+            if ([...tSel.options].some((o) => o.value === cand)) {
+              tSel.value = cand;
+            }
+          });
+        });
+      });
+
       shadow.querySelectorAll('.maint-reset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const px = btn.getAttribute('data-maint-prefix');
@@ -5955,6 +6036,9 @@
               amsType: row.querySelector('.inp-prn-ams-type')?.value || 'ams',
               amsUnits,
               lastMaintenanceG: lastMaintG,
+              amsPrefixes: Object.fromEntries(
+                [...row.querySelectorAll('.inp-prn-ams-prefix')].map((sel) => [sel.getAttribute('data-ams-unit'), sel.value || ''])
+              ),
               amsTrayEntities: Object.fromEntries(
                 [...row.querySelectorAll('.inp-prn-ams-tray')].map((sel) => [sel.getAttribute('data-tkey'), sel.value || ''])
               ),

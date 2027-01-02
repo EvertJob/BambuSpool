@@ -861,16 +861,12 @@
       }
     }
     const slots = [];
-    for (const eid of Object.keys(states).sort()) {
-      const m = eid.match(/^sensor\.(.+)_ams_(\d+)_tray_(\d+)$/);
-      if (!m) continue;
-      const px = m[1];
-      const amsNum = Number(m[2]);
-      const slotNum = Number(m[3]);
+    const seenTrays = new Set();
+    const addSlot = (px, amsNum, slotNum, trayEid, pCfg) => {
+      if (!trayEid || seenTrays.has(trayEid)) return;
+      seenTrays.add(trayEid);
       const short = px.split('_')[0];
       const shortUp = short.toUpperCase();
-      const pCfg = cfgByPrefix.get(px);
-      if (pCfg && pCfg.enabled === false) continue;
       const pName = pCfg?.name || `Bambu Lab ${shortUp}`;
       const pShort = pCfg?.scaleName || shortUp;
       const candidates = [
@@ -879,9 +875,42 @@
         `input_number.ams_${px}_ams_${amsNum}_slot_${slotNum}_spool_id`,
       ];
       const slotEid = candidates.find((c) => states[c]) || candidates[candidates.length - 1];
+      const amsModelMap = { ams_lite: 'AMS Lite', ams: 'AMS', ams_2_pro: 'AMS 2 Pro', ams_ht: 'AMS HT' };
+      const amsBase = amsModelMap[pCfg?.amsType] || 'AMS';
       const label = amsNum > 1 ? `${pShort} · A${amsNum}S${slotNum}` : `${pShort} · S${slotNum}`;
-      const title = `${pName} · AMS${amsNum > 1 ? ` ${amsNum}` : ''} Slot ${slotNum}`;
-      slots.push({ slot: slotEid, tray: eid, label, title, assignPrinter: `${px}_ams_${amsNum}`, assignSlot: slotNum });
+      const title = `${pName} · ${amsBase}${amsNum > 1 ? ` ${amsNum}` : ''} Slot ${slotNum}`;
+      slots.push({ slot: slotEid, tray: trayEid, label, title, assignPrinter: `${px}_ams_${amsNum}`, assignSlot: slotNum });
+    };
+
+    if (Array.isArray(cfgPrinters)) {
+      for (const pCfg of cfgPrinters) {
+        if (!pCfg?.prefix || pCfg.enabled === false) continue;
+        const trays = pCfg.amsTrayEntities || {};
+        for (const [tKey, customEid] of Object.entries(trays)) {
+          if (!customEid || !states[customEid]) continue;
+          const [uStr, sStr] = tKey.split('_');
+          addSlot(pCfg.prefix, Number(uStr || 1), Number(sStr || 1), customEid, pCfg);
+        }
+      }
+    }
+
+    for (const eid of Object.keys(states).sort()) {
+      const m = eid.match(/^sensor\.(.+)_ams_(\d+)_tray_(\d+)$/);
+      if (m) {
+        const px = m[1];
+        const pCfg = cfgByPrefix.get(px);
+        if (pCfg && pCfg.enabled === false) continue;
+        addSlot(px, Number(m[2]), Number(m[3]), eid, pCfg);
+        continue;
+      }
+      const m2 = eid.match(/^sensor\.(ams[^.]*)_tray_(\d+)$/i);
+      if (m2) {
+        const enabledPrns = Array.isArray(cfgPrinters) ? cfgPrinters.filter((p) => p?.enabled !== false) : [];
+        const fallbackPrn = enabledPrns.length === 1 ? enabledPrns[0] : null;
+        if (fallbackPrn) {
+          addSlot(fallbackPrn.prefix, 1, Number(m2[2]), eid, fallbackPrn);
+        }
+      }
     }
     return slots;
   };
@@ -1818,7 +1847,6 @@
         listEl.querySelectorAll('.pick-item').forEach((x) => x.classList.remove('selected'));
         item.classList.add('selected');
         const trayEid = item.getAttribute('data-tray');
-        const assignVal = item.getAttribute('data-assign');
         const st = states[trayEid];
         if (!st) return;
         const a = st.attributes || {};
@@ -1846,7 +1874,6 @@
         if (a.tag_uid && !/^0+$/.test(String(a.tag_uid))) {
           sr.getElementById('f-note').value = `RFID: ${a.tag_uid}`;
         }
-        if (assignVal) sr.getElementById('f-assign').value = assignVal;
       };
 
       listEl.querySelectorAll('.pick-item').forEach((item) => {
