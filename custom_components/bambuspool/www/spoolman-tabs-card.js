@@ -2714,8 +2714,142 @@
     sv: { prn_sns_cam: 'Kamera (primär)', prn_sns_cam_extra: 'Extra kamera (extern)', prn_sns_amb_t: 'Omgivningstemperatur', prn_sns_amb_h: 'Omgivande luftfuktighet', cam_btn_tip: 'Visa livekamera', cam_primary: 'Primär kamera', cam_extra: 'Extra kamera' },
     tr: { prn_sns_cam: 'Kamera (birincil)', prn_sns_cam_extra: 'Ek kamera (harici)', prn_sns_amb_t: 'Ortam sıcaklığı', prn_sns_amb_h: 'Ortam nemi', cam_btn_tip: 'Canlı kamerayı izle', cam_primary: 'Birincil kamera', cam_extra: 'Ek kamera' },
   };
+  const ADV_FLOW_I18N = {
+    nl: {
+      adv_sec_title: 'Geavanceerd',
+      adv_opts_lbl: 'Geavanceerde opties inschakelen',
+      adv_opts_warn: 'Doe dit alleen als je weet wat je doet (o.a. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) is uitgeschakeld. Tabblad verbergen?',
+      flows_hide_tab: 'Tab verbergen',
+      flows_keep_tab: 'Zichtbaar houden',
+      flows_tab_ask: 'Visual Flows (Flow Builder) staat momenteel uit. Wat wil je doen?',
+      flows_only_tab: 'Alleen tab inschakelen',
+      flows_and_enable: 'Ook Flow Builder activeren',
+    },
+    en: {
+      adv_sec_title: 'Advanced',
+      adv_opts_lbl: 'Enable advanced options',
+      adv_opts_warn: 'Only do this if you know what you are doing (e.g. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) is disabled. Hide the Flows tab?',
+      flows_hide_tab: 'Hide tab',
+      flows_keep_tab: 'Keep visible',
+      flows_tab_ask: 'Visual Flows (Flow Builder) is currently disabled. What would you like to do?',
+      flows_only_tab: 'Enable tab only',
+      flows_and_enable: 'Also activate Flow Builder',
+    },
+    de: {
+      adv_sec_title: 'Erweitert',
+      adv_opts_lbl: 'Erweiterte Optionen aktivieren',
+      adv_opts_warn: 'Nur aktivieren, wenn Sie wissen, was Sie tun (z. B. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) ist deaktiviert. Tab ausblenden?',
+      flows_hide_tab: 'Tab ausblenden',
+      flows_keep_tab: 'Sichtbar lassen',
+      flows_tab_ask: 'Visual Flows (Flow Builder) ist derzeit deaktiviert. Was möchten Sie tun?',
+      flows_only_tab: 'Nur Tab aktivieren',
+      flows_and_enable: 'Auch Flow Builder aktivieren',
+    },
+    fr: {
+      adv_sec_title: 'Avancé',
+      adv_opts_lbl: 'Activer les options avancées',
+      adv_opts_warn: 'Ne faites cela que si vous savez ce que vous faites (ex. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) est désactivé. Masquer l’onglet ?',
+      flows_hide_tab: 'Masquer l’onglet',
+      flows_keep_tab: 'Garder visible',
+      flows_tab_ask: 'Visual Flows (Flow Builder) est actuellement désactivé. Que souhaitez-vous faire ?',
+      flows_only_tab: 'Activer l’onglet uniquement',
+      flows_and_enable: 'Activer aussi Flow Builder',
+    },
+    es: {
+      adv_sec_title: 'Avanzado',
+      adv_opts_lbl: 'Habilitar opciones avanzadas',
+      adv_opts_warn: 'Haz esto solo si sabes lo que estás haciendo (p. ej. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) está desactivado. ¿Ocultar la pestaña?',
+      flows_hide_tab: 'Ocultar pestaña',
+      flows_keep_tab: 'Mantener visible',
+      flows_tab_ask: 'Visual Flows (Flow Builder) está desactivado. ¿Qué deseas hacer?',
+      flows_only_tab: 'Solo habilitar pestaña',
+      flows_and_enable: 'Activar también Flow Builder',
+    },
+    it: {
+      adv_sec_title: 'Avanzate',
+      adv_opts_lbl: 'Abilita opzioni avanzate',
+      adv_opts_warn: 'Fallo solo se sai cosa stai facendo (es. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) è disattivato. Nascondere la scheda?',
+      flows_hide_tab: 'Nascondi scheda',
+      flows_keep_tab: 'Mantieni visibile',
+      flows_tab_ask: 'Visual Flows (Flow Builder) è attualmente disattivato. Cosa vuoi fare?',
+      flows_only_tab: 'Abilita solo scheda',
+      flows_and_enable: 'Attiva anche Flow Builder',
+    },
+    pl: {
+      adv_sec_title: 'Zaawansowane',
+      adv_opts_lbl: 'Włącz opcje zaawansowane',
+      adv_opts_warn: 'Zrób to tylko wtedy, gdy wiesz, co robisz (np. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) jest wyłączony. Ukryć kartę?',
+      flows_hide_tab: 'Ukryj kartę',
+      flows_keep_tab: 'Pozostaw widoczną',
+      flows_tab_ask: 'Visual Flows (Flow Builder) jest obecnie wyłączony. Co chcesz zrobić?',
+      flows_only_tab: 'Włącz tylko kartę',
+      flows_and_enable: 'Aktywuj też Flow Builder',
+    },
+    pt: {
+      adv_sec_title: 'Avançado',
+      adv_opts_lbl: 'Ativar opções avançadas',
+      adv_opts_warn: 'Faça isto apenas se souber o que está a fazer (ex. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) está desativado. Ocultar o separador?',
+      flows_hide_tab: 'Ocultar separador',
+      flows_keep_tab: 'Manter visível',
+      flows_tab_ask: 'Visual Flows (Flow Builder) está desativado. O que pretende fazer?',
+      flows_only_tab: 'Ativar apenas separador',
+      flows_and_enable: 'Ativar também Flow Builder',
+    },
+    cs: {
+      adv_sec_title: 'Pokročilé',
+      adv_opts_lbl: 'Povolit pokročilé možnosti',
+      adv_opts_warn: 'Dělejte to jen pokud víte, co děláte (např. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) je vypnutý. Skrýt kartu?',
+      flows_hide_tab: 'Skrýt kartu',
+      flows_keep_tab: 'Ponechat viditelnou',
+      flows_tab_ask: 'Visual Flows (Flow Builder) je momentálně vypnutý. Co chcete udělat?',
+      flows_only_tab: 'Povolit pouze kartu',
+      flows_and_enable: 'Aktivovat také Flow Builder',
+    },
+    zh: {
+      adv_sec_title: '高级',
+      adv_opts_lbl: '启用高级选项',
+      adv_opts_warn: '仅在您清楚后果时启用（例如 Developer Mode LAN MQTT）。',
+      flows_off_ask: 'Visual Flows (Flow Builder) 已禁用。是否隐藏该标签页？',
+      flows_hide_tab: '隐藏标签页',
+      flows_keep_tab: '保持可见',
+      flows_tab_ask: 'Visual Flows (Flow Builder) 当前已禁用。您想如何操作？',
+      flows_only_tab: '仅启用标签页',
+      flows_and_enable: '同时启用 Flow Builder',
+    },
+    sv: {
+      adv_sec_title: 'Avancerat',
+      adv_opts_lbl: 'Aktivera avancerade alternativ',
+      adv_opts_warn: 'Gör bara detta om du vet vad du gör (t.ex. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) är inaktiverat. Dölj fliken?',
+      flows_hide_tab: 'Dölj flik',
+      flows_keep_tab: 'Behåll synlig',
+      flows_tab_ask: 'Visual Flows (Flow Builder) är för närvarande inaktiverat. Vad vill du göra?',
+      flows_only_tab: 'Aktivera endast flik',
+      flows_and_enable: 'Aktivera även Flow Builder',
+    },
+    tr: {
+      adv_sec_title: 'Gelişmiş',
+      adv_opts_lbl: 'Gelişmiş seçenekleri etkinleştir',
+      adv_opts_warn: 'Bunu yalnızca ne yaptığınızı biliyorsanız yapın (örn. Developer Mode LAN MQTT).',
+      flows_off_ask: 'Visual Flows (Flow Builder) devre dışı. Sekme gizlensin mi?',
+      flows_hide_tab: 'Sekmeyi gizle',
+      flows_keep_tab: 'Görünür tut',
+      flows_tab_ask: 'Visual Flows (Flow Builder) şu anda devre dışı. Ne yapmak istersiniz?',
+      flows_only_tab: 'Yalnızca sekmeyi etkinleştir',
+      flows_and_enable: 'Flow Builder’ı da etkinleştir',
+    },
+  };
   for (const _k of Object.keys(EXTRA_SNS_I18N)) {
-    if (I18N[_k]) Object.assign(I18N[_k], EXTRA_SNS_I18N[_k], VIEW_JSON_I18N[_k] || {}, CAM_CLIM_I18N[_k] || {});
+    if (I18N[_k]) Object.assign(I18N[_k], EXTRA_SNS_I18N[_k], VIEW_JSON_I18N[_k] || {}, CAM_CLIM_I18N[_k] || {}, ADV_FLOW_I18N[_k] || {});
   }
 
   const printerPillStyle = (hex) => {
@@ -4261,11 +4395,13 @@
       const logMap = logAttrs.logs || {};
       const seenPrintKeys = new Set();
       const minsByPrinter = new Map();
+      const gramsByPrinter = new Map();
       for (const arr of Object.values(logMap)) {
         if (!Array.isArray(arr)) continue;
         for (const item of arr) {
           const pr = String(item?.printer || '').trim().toLowerCase();
           if (!pr) continue;
+          gramsByPrinter.set(pr, (gramsByPrinter.get(pr) || 0) + (Number(item?.used_g) || 0));
           const k = `${pr}|${item?.ts || ''}|${item?.job || ''}`;
           if (seenPrintKeys.has(k)) continue;
           seenPrintKeys.add(k);
@@ -4397,7 +4533,19 @@
           const bedType = (states[bedTypeEid]?.state || '').replace(/_/g, ' ');
           const activeNozzle = states[actNozEid]?.state;
           const airDuct = states[airDuctEid]?.state;
-          const totalUsedG = Number(states[totalUsedEid]?.state || 0);
+          const totalUsedSt = states[totalUsedEid];
+          const totalUsedUom = String(totalUsedSt?.attributes?.unit_of_measurement || '').trim().toLowerCase();
+          const loggedGrams =
+            gramsByPrinter.get(String(p.scaleName || '').toLowerCase()) ||
+            gramsByPrinter.get(String(p.shortName || '').toLowerCase()) ||
+            gramsByPrinter.get(String(p.name || '').toLowerCase()) ||
+            0;
+          const totalUsedG =
+            totalUsedUom === 'g'
+              ? Number(totalUsedSt?.state || 0)
+              : totalUsedUom === 'kg'
+                ? Number(totalUsedSt?.state || 0) * 1000
+                : loggedGrams;
           const skippedObj = Number(states[skippedEid]?.state || 0);
           const printableObj = Number(states[printableEid]?.state || 0);
 
@@ -5063,8 +5211,16 @@
                     )
                     .join('')}
                   <div style="display:flex;gap:8px;margin-left:auto;">
-                    <button type="button" class="maint-reset-btn" data-maint-prefix="${escapeHtml(p.prefix)}" data-maint-g="${Number(p.lastMaintenanceG || 0)}" title="${this._t('maint_reset_tip')}">${this._t('maint_reset')}</button>
-                    <button type="button" class="prn-del-btn" data-del-prefix="${escapeHtml(p.prefix)}" data-del-name="${escapeHtml(p.name)}" style="height:28px;padding:0 10px;border-radius:8px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.1);color:#ef4444;font:inherit;font-size:12px;font-weight:700;cursor:pointer;">${this._t('del_btn')}</button>
+                    ${
+                      gSettings.maintenanceKg > 0
+                        ? `<button type="button" class="maint-reset-btn" data-maint-prefix="${escapeHtml(p.prefix)}" data-maint-g="${Number(p.lastMaintenanceG || 0)}" title="${this._t('maint_reset_tip')}">${this._t('maint_reset')}</button>`
+                        : ''
+                    }
+                    ${
+                      gSettings.enableAdvancedOptions
+                        ? `<button type="button" class="prn-del-btn" data-del-prefix="${escapeHtml(p.prefix)}" data-del-name="${escapeHtml(p.name)}" style="height:28px;padding:0 10px;border-radius:8px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.1);color:#ef4444;font:inherit;font-size:12px;font-weight:700;cursor:pointer;">${this._t('del_btn')}</button>`
+                        : ''
+                    }
                   </div>
                 </div>
                 <details style="margin-top:8px;">
@@ -5591,6 +5747,16 @@
                         <input class="input-num" id="inp-maint-kg" type="number" min="0" max="100" step="1" value="${gSettings.maintenanceKg}" />
                       </div>
                     </div>
+                    <div class="section-title" style="margin-top:14px;">${escapeHtml(this._t('adv_sec_title'))}</div>
+                    <div class="setting-card" style="border-color:rgba(245,158,11,0.38);">
+                      <div class="row">
+                        <div>
+                          <label for="inp-adv-options" style="font-weight:700;">${escapeHtml(this._t('adv_opts_lbl'))}</label>
+                          <div style="font-size:11.5px;color:#d97706;margin-top:2px;">⚠️ ${escapeHtml(this._t('adv_opts_warn'))}</div>
+                        </div>
+                        <input id="inp-adv-options" type="checkbox" ${gSettings.enableAdvancedOptions ? 'checked' : ''} />
+                      </div>
+                    </div>
                   </div>
                   <div class="stab-pane" data-spane="appearance">
                     <div class="section-title">${this._t('sec_presets')}</div>
@@ -5660,10 +5826,6 @@
                       <div class="row">
                         <label for="inp-hide-archived">${this._t('hide_archived_lbl')}</label>
                         <input id="inp-hide-archived" type="checkbox" ${gSettings.hideArchived ? 'checked' : ''} />
-                      </div>
-                      <div class="row">
-                        <label for="inp-adv-options">Enable advanced options</label>
-                        <input id="inp-adv-options" type="checkbox" ${gSettings.enableAdvancedOptions ? 'checked' : ''} />
                       </div>
                     </div>
                     <div class="section-title" style="margin-top:14px;">${this._t('sec_tab_order')}</div>
@@ -6310,9 +6472,9 @@
               const n = Number(cb.value);
               if (Number.isFinite(n) && n > 0) amsUnits.push(n);
             });
-            const maintBtn = row.querySelector('.maint-reset-btn');
-            const lastMaintG = Number(maintBtn?.getAttribute('data-maint-g') || 0);
             const prevP = (this._getConfiguredPrinters() || []).find((x) => x.prefix === prefix) || {};
+            const maintBtn = row.querySelector('.maint-reset-btn');
+            const lastMaintG = maintBtn ? Number(maintBtn.getAttribute('data-maint-g') || 0) : Number(prevP.lastMaintenanceG || 0);
             const hasDm = Boolean(row.querySelector('.inp-prn-devmode-en'));
             printerCfg.push({
               prefix,
@@ -6501,6 +6663,54 @@
             }
           });
         });
+        const setTabVis = (btn, visible) => {
+          btn.setAttribute('data-vis', visible ? '1' : '0');
+          btn.style.opacity = visible ? '1' : '0.45';
+          const ico = btn.querySelector('ha-icon');
+          if (ico) ico.setAttribute('icon', visible ? 'mdi:eye' : 'mdi:eye-off');
+        };
+        const askChoice = (message, choices) => {
+          const ov = document.createElement('div');
+          ov.style.cssText = 'position:fixed;inset:0;z-index:10002;background:rgba(2,6,23,0.55);display:flex;align-items:center;justify-content:center;padding:16px;';
+          const card = document.createElement('div');
+          card.style.cssText = 'width:min(420px,100%);background:var(--card-background-color,#fff);color:var(--primary-text-color,#0f172a);border-radius:14px;border:1px solid rgba(148,163,184,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.3);padding:18px;';
+          const p = document.createElement('div');
+          p.style.cssText = 'font-size:13.5px;font-weight:700;line-height:1.45;margin-bottom:14px;';
+          p.textContent = message;
+          const btns = document.createElement('div');
+          btns.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;';
+          choices.forEach((ch) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = ch.label;
+            b.style.cssText = ch.primary
+              ? 'padding:7px 13px;border-radius:9px;border:none;background:#0d7377;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;'
+              : 'padding:7px 13px;border-radius:9px;border:1px solid rgba(148,163,184,0.35);background:transparent;color:inherit;font-weight:600;font-size:12.5px;cursor:pointer;';
+            b.addEventListener('click', () => { ov.remove(); ch.onSelect(); });
+            btns.appendChild(b);
+          });
+          card.appendChild(p);
+          card.appendChild(btns);
+          ov.appendChild(card);
+          shadow.appendChild(ov);
+        };
+
+        const flowsCb = shadow.getElementById('inp-flows-enabled');
+        if (flowsCb) {
+          flowsCb.addEventListener('change', () => {
+            if (!flowsCb.checked) {
+              const flowsEye = tabList.querySelector('.tab-order-row[data-tid="flows"] .btn-tab-eye');
+              if (flowsEye && flowsEye.getAttribute('data-vis') !== '0') {
+                askChoice(this._t('flows_off_ask'), [
+                  { label: this._t('cancel'), onSelect: () => { flowsCb.checked = true; } },
+                  { label: this._t('flows_keep_tab'), onSelect: () => {} },
+                  { label: this._t('flows_hide_tab'), primary: true, onSelect: () => { setTabVis(flowsEye, false); } },
+                ]);
+              }
+            }
+          });
+        }
+
         tabList.querySelectorAll('.btn-tab-eye').forEach((btn) => {
           btn.addEventListener('click', () => {
             const isVis = btn.getAttribute('data-vis') !== '0';
@@ -6515,12 +6725,19 @@
                 }
                 return;
               }
+              setTabVis(btn, false);
+              return;
             }
-            const next = !isVis;
-            btn.setAttribute('data-vis', next ? '1' : '0');
-            btn.style.opacity = next ? '1' : '0.45';
-            const ico = btn.querySelector('ha-icon');
-            if (ico) ico.setAttribute('icon', next ? 'mdi:eye' : 'mdi:eye-off');
+            const tid = btn.closest('.tab-order-row')?.getAttribute('data-tid');
+            if (tid === 'flows' && flowsCb && !flowsCb.checked) {
+              askChoice(this._t('flows_tab_ask'), [
+                { label: this._t('cancel'), onSelect: () => {} },
+                { label: this._t('flows_only_tab'), onSelect: () => { setTabVis(btn, true); } },
+                { label: this._t('flows_and_enable'), primary: true, onSelect: () => { setTabVis(btn, true); flowsCb.checked = true; } },
+              ]);
+              return;
+            }
+            setTabVis(btn, true);
           });
         });
       }
