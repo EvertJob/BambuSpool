@@ -487,6 +487,8 @@ class BambuFlowEngine:
             async def _delayed() -> None:
                 try:
                     await asyncio.sleep(delay_sec)
+                    if not self._is_enabled():
+                        return
                     for ed in self._outgoing_edges(nid):
                         target = next((n for n in self._nodes if n.get("id") == ed.get("target")), None)
                         if target:
