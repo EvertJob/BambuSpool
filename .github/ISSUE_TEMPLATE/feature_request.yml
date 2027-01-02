@@ -1,6 +1,7 @@
 name: Feature Request / Improvement
 description: Suggest a new feature or improvement for BambuSpool
 title: "[Feature]: "
+type: Feature
 labels: ["enhancement"]
 body:
   - type: textarea

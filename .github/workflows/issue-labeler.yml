@@ -2,7 +2,7 @@ name: Issue Auto-Labeler & Triage
 
 on:
   issues:
-    types: [opened]
+    types: [opened, labeled]
 
 permissions:
   issues: write
@@ -43,9 +43,25 @@ jobs:
             }
 
             const isBugFinal = existing.has('bug') || toAdd.includes('bug');
+            const isEnhancementFinal = existing.has('enhancement') || toAdd.includes('enhancement');
+            const targetType = isBugFinal ? 'Bug' : (isEnhancementFinal ? 'Feature' : null);
+
+            if (targetType && (!issue.type || issue.type.name !== targetType)) {
+              try {
+                await github.request('PATCH /repos/{owner}/{repo}/issues/{issue_number}', {
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  type: targetType,
+                });
+              } catch (err) {
+                core.warning(`Could not set issue type ${targetType}: ${err.message}`);
+              }
+            }
+
             const hasJson = body.includes('"exported_at"') || body.includes('"card_version"') || body.includes('"printers_db_loaded"');
 
-            if (isBugFinal && !hasJson) {
+            if (context.payload.action === 'opened' && isBugFinal && !hasJson) {
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
