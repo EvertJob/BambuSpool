@@ -1,0 +1,892 @@
+[
+  {
+    "entity_id_pattern": "sensor.x2d_<SERIAL>_ams_1_tray_1",
+    "state": "Generic PLA",
+    "attributes": {
+      "slot": {
+        "value": 1,
+        "type": "int"
+      },
+      "filament_diameter": {
+        "value": 1.75,
+        "type": "float"
+      },
+      "remaining_weight_g": {
+        "value": null,
+        "type": "none"
+      },
+      "active": {
+        "value": false,
+        "type": "bool"
+      },
+      "bed_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "color": {
+        "value": "#AF7933FF",
+        "type": "str"
+      },
+      "color_name": {
+        "value": null,
+        "type": "none"
+      },
+      "cols": {
+        "value": [
+          "#AF7933FF"
+        ],
+        "type": "list"
+      },
+      "ctype": {
+        "value": 2,
+        "type": "int"
+      },
+      "dry_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "dry_time": {
+        "value": "0",
+        "type": "str"
+      },
+      "empty": {
+        "value": false,
+        "type": "bool"
+      },
+      "in_extruder": {
+        "value": false,
+        "type": "bool"
+      },
+      "unknown": {
+        "value": false,
+        "type": "bool"
+      },
+      "state": {
+        "value": 11,
+        "type": "int"
+      },
+      "filament_id": {
+        "value": "GFL99",
+        "type": "str"
+      },
+      "tray_weight": {
+        "value": "0",
+        "type": "str"
+      },
+      "name": {
+        "value": "Generic PLA",
+        "type": "str"
+      },
+      "nozzle_temp_min": {
+        "value": "190",
+        "type": "str"
+      },
+      "nozzle_temp_max": {
+        "value": "240",
+        "type": "str"
+      },
+      "remain": {
+        "value": -1,
+        "type": "int"
+      },
+      "remain_enabled": {
+        "value": true,
+        "type": "bool"
+      },
+      "tag_uid": "<REDACTED>",
+      "tray_uuid": "<REDACTED>",
+      "type": {
+        "value": "PLA",
+        "type": "str"
+      },
+      "icon": {
+        "value": "mdi:printer-3d-nozzle",
+        "type": "str"
+      },
+      "friendly_name": {
+        "value": "X2D_20P5BJ681701710_AMS_1 Tray 1",
+        "type": "str"
+      }
+    }
+  },
+  {
+    "entity_id_pattern": "sensor.x2d_<SERIAL>_ams_1_tray_2",
+    "state": "Generic PLA",
+    "attributes": {
+      "slot": {
+        "value": 2,
+        "type": "int"
+      },
+      "filament_diameter": {
+        "value": 1.75,
+        "type": "float"
+      },
+      "remaining_weight_g": {
+        "value": null,
+        "type": "none"
+      },
+      "active": {
+        "value": false,
+        "type": "bool"
+      },
+      "bed_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "color": {
+        "value": "#FFFFFFFF",
+        "type": "str"
+      },
+      "color_name": {
+        "value": null,
+        "type": "none"
+      },
+      "cols": {
+        "value": [
+          "#FFFFFFFF"
+        ],
+        "type": "list"
+      },
+      "ctype": {
+        "value": 2,
+        "type": "int"
+      },
+      "dry_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "dry_time": {
+        "value": "0",
+        "type": "str"
+      },
+      "empty": {
+        "value": false,
+        "type": "bool"
+      },
+      "in_extruder": {
+        "value": false,
+        "type": "bool"
+      },
+      "unknown": {
+        "value": false,
+        "type": "bool"
+      },
+      "state": {
+        "value": 11,
+        "type": "int"
+      },
+      "filament_id": {
+        "value": "GFL99",
+        "type": "str"
+      },
+      "tray_weight": {
+        "value": "0",
+        "type": "str"
+      },
+      "name": {
+        "value": "Generic PLA",
+        "type": "str"
+      },
+      "nozzle_temp_min": {
+        "value": "190",
+        "type": "str"
+      },
+      "nozzle_temp_max": {
+        "value": "240",
+        "type": "str"
+      },
+      "remain": {
+        "value": -1,
+        "type": "int"
+      },
+      "remain_enabled": {
+        "value": true,
+        "type": "bool"
+      },
+      "tag_uid": "<REDACTED>",
+      "tray_uuid": "<REDACTED>",
+      "type": {
+        "value": "PLA",
+        "type": "str"
+      },
+      "icon": {
+        "value": "mdi:printer-3d-nozzle",
+        "type": "str"
+      },
+      "friendly_name": {
+        "value": "X2D_20P5BJ681701710_AMS_1 Tray 2",
+        "type": "str"
+      }
+    }
+  },
+  {
+    "entity_id_pattern": "sensor.x2d_<SERIAL>_ams_1_tray_3",
+    "state": "Generic PLA",
+    "attributes": {
+      "slot": {
+        "value": 3,
+        "type": "int"
+      },
+      "filament_diameter": {
+        "value": 1.75,
+        "type": "float"
+      },
+      "remaining_weight_g": {
+        "value": null,
+        "type": "none"
+      },
+      "active": {
+        "value": false,
+        "type": "bool"
+      },
+      "bed_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "color": {
+        "value": "#7C4B00FF",
+        "type": "str"
+      },
+      "color_name": {
+        "value": null,
+        "type": "none"
+      },
+      "cols": {
+        "value": [
+          "#7C4B00FF"
+        ],
+        "type": "list"
+      },
+      "ctype": {
+        "value": 2,
+        "type": "int"
+      },
+      "dry_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "dry_time": {
+        "value": "0",
+        "type": "str"
+      },
+      "empty": {
+        "value": false,
+        "type": "bool"
+      },
+      "in_extruder": {
+        "value": false,
+        "type": "bool"
+      },
+      "unknown": {
+        "value": false,
+        "type": "bool"
+      },
+      "state": {
+        "value": 11,
+        "type": "int"
+      },
+      "filament_id": {
+        "value": "GFL99",
+        "type": "str"
+      },
+      "tray_weight": {
+        "value": "0",
+        "type": "str"
+      },
+      "name": {
+        "value": "Generic PLA",
+        "type": "str"
+      },
+      "nozzle_temp_min": {
+        "value": "190",
+        "type": "str"
+      },
+      "nozzle_temp_max": {
+        "value": "240",
+        "type": "str"
+      },
+      "remain": {
+        "value": -1,
+        "type": "int"
+      },
+      "remain_enabled": {
+        "value": true,
+        "type": "bool"
+      },
+      "tag_uid": "<REDACTED>",
+      "tray_uuid": "<REDACTED>",
+      "type": {
+        "value": "PLA",
+        "type": "str"
+      },
+      "icon": {
+        "value": "mdi:printer-3d-nozzle",
+        "type": "str"
+      },
+      "friendly_name": {
+        "value": "X2D_20P5BJ681701710_AMS_1 Tray 3",
+        "type": "str"
+      }
+    }
+  },
+  {
+    "entity_id_pattern": "sensor.x2d_<SERIAL>_ams_1_tray_4",
+    "state": "Generic PLA",
+    "attributes": {
+      "slot": {
+        "value": 4,
+        "type": "int"
+      },
+      "filament_diameter": {
+        "value": 1.75,
+        "type": "float"
+      },
+      "remaining_weight_g": {
+        "value": null,
+        "type": "none"
+      },
+      "active": {
+        "value": false,
+        "type": "bool"
+      },
+      "bed_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "color": {
+        "value": "#898989FF",
+        "type": "str"
+      },
+      "color_name": {
+        "value": null,
+        "type": "none"
+      },
+      "cols": {
+        "value": [
+          "#898989FF"
+        ],
+        "type": "list"
+      },
+      "ctype": {
+        "value": 2,
+        "type": "int"
+      },
+      "dry_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "dry_time": {
+        "value": "0",
+        "type": "str"
+      },
+      "empty": {
+        "value": false,
+        "type": "bool"
+      },
+      "in_extruder": {
+        "value": false,
+        "type": "bool"
+      },
+      "unknown": {
+        "value": false,
+        "type": "bool"
+      },
+      "state": {
+        "value": 11,
+        "type": "int"
+      },
+      "filament_id": {
+        "value": "GFL99",
+        "type": "str"
+      },
+      "tray_weight": {
+        "value": "0",
+        "type": "str"
+      },
+      "name": {
+        "value": "Generic PLA",
+        "type": "str"
+      },
+      "nozzle_temp_min": {
+        "value": "190",
+        "type": "str"
+      },
+      "nozzle_temp_max": {
+        "value": "240",
+        "type": "str"
+      },
+      "remain": {
+        "value": -1,
+        "type": "int"
+      },
+      "remain_enabled": {
+        "value": true,
+        "type": "bool"
+      },
+      "tag_uid": "<REDACTED>",
+      "tray_uuid": "<REDACTED>",
+      "type": {
+        "value": "PLA",
+        "type": "str"
+      },
+      "icon": {
+        "value": "mdi:printer-3d-nozzle",
+        "type": "str"
+      },
+      "friendly_name": {
+        "value": "X2D_20P5BJ681701710_AMS_1 Tray 4",
+        "type": "str"
+      }
+    }
+  },
+  {
+    "entity_id_pattern": "sensor.a1_<SERIAL>_ams_1_tray_1",
+    "state": "Empty",
+    "attributes": {
+      "slot": {
+        "value": 1,
+        "type": "int"
+      },
+      "filament_diameter": {
+        "value": null,
+        "type": "none"
+      },
+      "remaining_weight_g": {
+        "value": null,
+        "type": "none"
+      },
+      "active": {
+        "value": false,
+        "type": "bool"
+      },
+      "bed_temp": {
+        "value": 0,
+        "type": "int"
+      },
+      "color": {
+        "value": "#00000000",
+        "type": "str"
+      },
+      "color_name": {
+        "value": null,
+        "type": "none"
+      },
+      "cols": {
+        "value": [],
+        "type": "list"
+      },
+      "ctype": {
+        "value": 0,
+        "type": "int"
+      },
+      "dry_temp": {
+        "value": 0,
+        "type": "int"
+      },
+      "dry_time": {
+        "value": 0,
+        "type": "int"
+      },
+      "empty": {
+        "value": true,
+        "type": "bool"
+      },
+      "in_extruder": {
+        "value": false,
+        "type": "bool"
+      },
+      "unknown": {
+        "value": false,
+        "type": "bool"
+      },
+      "state": {
+        "value": 0,
+        "type": "int"
+      },
+      "filament_id": {
+        "value": "",
+        "type": "str"
+      },
+      "k_value": {
+        "value": 0,
+        "type": "int"
+      },
+      "tray_weight": {
+        "value": 0,
+        "type": "int"
+      },
+      "name": {
+        "value": "Empty",
+        "type": "str"
+      },
+      "nozzle_temp_min": {
+        "value": 0,
+        "type": "int"
+      },
+      "nozzle_temp_max": {
+        "value": 0,
+        "type": "int"
+      },
+      "remain": {
+        "value": -1,
+        "type": "int"
+      },
+      "remain_enabled": {
+        "value": true,
+        "type": "bool"
+      },
+      "tag_uid": "<REDACTED>",
+      "tray_uuid": "<REDACTED>",
+      "type": {
+        "value": "Empty",
+        "type": "str"
+      },
+      "icon": {
+        "value": "mdi:printer-3d-nozzle",
+        "type": "str"
+      },
+      "friendly_name": {
+        "value": "A1_03919D531800082_AMS_1 Tray 1",
+        "type": "str"
+      }
+    }
+  },
+  {
+    "entity_id_pattern": "sensor.a1_<SERIAL>_ams_1_tray_2",
+    "state": "Empty",
+    "attributes": {
+      "slot": {
+        "value": 2,
+        "type": "int"
+      },
+      "filament_diameter": {
+        "value": null,
+        "type": "none"
+      },
+      "remaining_weight_g": {
+        "value": null,
+        "type": "none"
+      },
+      "active": {
+        "value": false,
+        "type": "bool"
+      },
+      "bed_temp": {
+        "value": 0,
+        "type": "int"
+      },
+      "color": {
+        "value": "#00000000",
+        "type": "str"
+      },
+      "color_name": {
+        "value": null,
+        "type": "none"
+      },
+      "cols": {
+        "value": [],
+        "type": "list"
+      },
+      "ctype": {
+        "value": 0,
+        "type": "int"
+      },
+      "dry_temp": {
+        "value": 0,
+        "type": "int"
+      },
+      "dry_time": {
+        "value": 0,
+        "type": "int"
+      },
+      "empty": {
+        "value": true,
+        "type": "bool"
+      },
+      "in_extruder": {
+        "value": false,
+        "type": "bool"
+      },
+      "unknown": {
+        "value": false,
+        "type": "bool"
+      },
+      "state": {
+        "value": 0,
+        "type": "int"
+      },
+      "filament_id": {
+        "value": "",
+        "type": "str"
+      },
+      "k_value": {
+        "value": 0,
+        "type": "int"
+      },
+      "tray_weight": {
+        "value": 0,
+        "type": "int"
+      },
+      "name": {
+        "value": "Empty",
+        "type": "str"
+      },
+      "nozzle_temp_min": {
+        "value": 0,
+        "type": "int"
+      },
+      "nozzle_temp_max": {
+        "value": 0,
+        "type": "int"
+      },
+      "remain": {
+        "value": -1,
+        "type": "int"
+      },
+      "remain_enabled": {
+        "value": true,
+        "type": "bool"
+      },
+      "tag_uid": "<REDACTED>",
+      "tray_uuid": "<REDACTED>",
+      "type": {
+        "value": "Empty",
+        "type": "str"
+      },
+      "icon": {
+        "value": "mdi:printer-3d-nozzle",
+        "type": "str"
+      },
+      "friendly_name": {
+        "value": "A1_03919D531800082_AMS_1 Tray 2",
+        "type": "str"
+      }
+    }
+  },
+  {
+    "entity_id_pattern": "sensor.a1_<SERIAL>_ams_1_tray_3",
+    "state": "Generic PETG",
+    "attributes": {
+      "slot": {
+        "value": 3,
+        "type": "int"
+      },
+      "filament_diameter": {
+        "value": null,
+        "type": "none"
+      },
+      "remaining_weight_g": {
+        "value": null,
+        "type": "none"
+      },
+      "active": {
+        "value": false,
+        "type": "bool"
+      },
+      "bed_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "color": {
+        "value": "#000000FF",
+        "type": "str"
+      },
+      "color_name": {
+        "value": null,
+        "type": "none"
+      },
+      "cols": {
+        "value": [
+          "#000000FF"
+        ],
+        "type": "list"
+      },
+      "ctype": {
+        "value": 0,
+        "type": "int"
+      },
+      "dry_temp": {
+        "value": "0",
+        "type": "str"
+      },
+      "dry_time": {
+        "value": "0",
+        "type": "str"
+      },
+      "empty": {
+        "value": false,
+        "type": "bool"
+      },
+      "in_extruder": {
+        "value": false,
+        "type": "bool"
+      },
+      "unknown": {
+        "value": false,
+        "type": "bool"
+      },
+      "state": {
+        "value": 3,
+        "type": "int"
+      },
+      "filament_id": {
+        "value": "GFG99",
+        "type": "str"
+      },
+      "k_value": {
+        "value": 0.03999999910593,
+        "type": "float"
+      },
+      "tray_weight": {
+        "value": "0",
+        "type": "str"
+      },
+      "name": {
+        "value": "Generic PETG",
+        "type": "str"
+      },
+      "nozzle_temp_min": {
+        "value": "220",
+        "type": "str"
+      },
+      "nozzle_temp_max": {
+        "value": "270",
+        "type": "str"
+      },
+      "remain": {
+        "value": 100,
+        "type": "int"
+      },
+      "remain_enabled": {
+        "value": true,
+        "type": "bool"
+      },
+      "tag_uid": "<REDACTED>",
+      "tray_uuid": "<REDACTED>",
+      "type": {
+        "value": "PETG",
+        "type": "str"
+      },
+      "icon": {
+        "value": "mdi:printer-3d-nozzle",
+        "type": "str"
+      },
+      "friendly_name": {
+        "value": "A1_03919D531800082_AMS_1 Tray 3",
+        "type": "str"
+      }
+    }
+  },
+  {
+    "entity_id_pattern": "sensor.a1_<SERIAL>_ams_1_tray_4",
+    "state": "Empty",
+    "attributes": {
+      "slot": {
+        "value": 4,
+        "type": "int"
+      },
+      "filament_diameter": {
+        "value": null,
+        "type": "none"
+      },
+      "remaining_weight_g": {
+        "value": null,
+        "type": "none"
+      },
+      "active": {
+        "value": false,
+        "type": "bool"
+      },
+      "bed_temp": {
+        "value": 0,
+        "type": "int"
+      },
+      "color": {
+        "value": "#00000000",
+        "type": "str"
+      },
+      "color_name": {
+        "value": null,
+        "type": "none"
+      },
+      "cols": {
+        "value": [],
+        "type": "list"
+      },
+      "ctype": {
+        "value": 0,
+        "type": "int"
+      },
+      "dry_temp": {
+        "value": 0,
+        "type": "int"
+      },
+      "dry_time": {
+        "value": 0,
+        "type": "int"
+      },
+      "empty": {
+        "value": true,
+        "type": "bool"
+      },
+      "in_extruder": {
+        "value": false,
+        "type": "bool"
+      },
+      "unknown": {
+        "value": false,
+        "type": "bool"
+      },
+      "state": {
+        "value": 0,
+        "type": "int"
+      },
+      "filament_id": {
+        "value": "",
+        "type": "str"
+      },
+      "k_value": {
+        "value": 0,
+        "type": "int"
+      },
+      "tray_weight": {
+        "value": 0,
+        "type": "int"
+      },
+      "name": {
+        "value": "Empty",
+        "type": "str"
+      },
+      "nozzle_temp_min": {
+        "value": 0,
+        "type": "int"
+      },
+      "nozzle_temp_max": {
+        "value": 0,
+        "type": "int"
+      },
+      "remain": {
+        "value": -1,
+        "type": "int"
+      },
+      "remain_enabled": {
+        "value": true,
+        "type": "bool"
+      },
+      "tag_uid": "<REDACTED>",
+      "tray_uuid": "<REDACTED>",
+      "type": {
+        "value": "Empty",
+        "type": "str"
+      },
+      "icon": {
+        "value": "mdi:printer-3d-nozzle",
+        "type": "str"
+      },
+      "friendly_name": {
+        "value": "A1_03919D531800082_AMS_1 Tray 4",
+        "type": "str"
+      }
+    }
+  }
+]
