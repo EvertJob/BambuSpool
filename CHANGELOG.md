@@ -4,6 +4,21 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
+## [1.4.4] - 2027-01-02 ([#12](https://github.com/EvertJob/BambuSpool/issues/12), [#13](https://github.com/EvertJob/BambuSpool/issues/13), [#14](https://github.com/EvertJob/BambuSpool/issues/14), [#15](https://github.com/EvertJob/BambuSpool/issues/15))
+
+### ✨ New
+- 🖼️ **Bundled Studio Images for All 14 Printer Models ([#12](https://github.com/EvertJob/BambuSpool/issues/12)):** Added default 1:1 studio images for all 14 Bambu Lab models (`a1_mini`, `a1`, `a2l`, `p1p`, `p1s`, `p2s`, `x1`/`x1c`, `x1e`, `x2d`, `h2s`, `h2d`, `h2d_pro`, `h2c`) directly inside `custom_components/bambuspool/www/models/` (served via `/bambuspool_static/models/...`) with tuned nozzle/bed/chamber overlay coordinates.
+- ⚖️ **Spool Weight Sufficiency Check in 3D Viewer ([#13](https://github.com/EvertJob/BambuSpool/issues/13)):** When selecting a Spoolman spool in `stl-viewer.js`, a live badge now indicates whether the remaining spool weight is enough for the model's estimated/slicer weight (translated across all 12 languages).
+- 👁️ **View Help JSON Directly ([#15](https://github.com/EvertJob/BambuSpool/issues/15)):** Added a **View JSON / Hide JSON** button under **Settings → Help** to inspect the privacy-redacted diagnostics JSON directly on screen without copying or downloading.
+
+### 🛠️ Improved
+- 📊 **Detailed Privacy-Safe Sensor Diagnostics:** Updated `buildSafeDiagnostics()` (`spoolman-tabs-card.js`) to include `selected_sensors`, `selected_ams_prefixes`, and `selected_ams_trays` (`custom:...` / `auto:...` / `missing`) with automatic serial-number anonymization, and fixed `custom_sensors_count` counting.
+
+### 🐛 Fixed
+- 🔌 **AMS Slot Picker Missing for Custom/Standalone AMS Trays in Spool Popup ([#14](https://github.com/EvertJob/BambuSpool/issues/14)):** Updated `discoverAmsSlots()` in `spool-detail-popup.js` to match `spoolman-library-card.js` by reading manual `amsTrayEntities` overrides, standalone `sensor.ams*_tray_*` entities, and real AMS model labels (`AMS 2 Pro`, `AMS Lite`, `AMS HT`).
+
+---
+
 ## [1.4.3] - 2027-01-02 ([#10](https://github.com/EvertJob/BambuSpool/issues/10), [#11](https://github.com/EvertJob/BambuSpool/issues/11))
 
 ### ✨ New

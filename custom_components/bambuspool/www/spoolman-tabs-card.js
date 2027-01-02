@@ -2682,8 +2682,22 @@
     sv: { ams_dev_lbl: 'AMS-enhet / prefix', ams_dev_auto: 'Automatiskt (skrivarprefix)', sns_grp_printer: 'Denna skrivare', sns_grp_ams: 'AMS / Tray-sensorer', sns_grp_other: 'Alla andra entiteter' },
     tr: { ams_dev_lbl: 'AMS cihazı / ön ek', ams_dev_auto: 'Otomatik (yazıcı ön eki)', sns_grp_printer: 'Bu yazıcı', sns_grp_ams: 'AMS / Tepsi sensörleri', sns_grp_other: 'Diğer tüm varlıklar' },
   };
+  const VIEW_JSON_I18N = {
+    nl: { view_json_btn: 'Bekijk JSON', hide_json_btn: 'Verberg JSON' },
+    en: { view_json_btn: 'View JSON', hide_json_btn: 'Hide JSON' },
+    de: { view_json_btn: 'JSON anzeigen', hide_json_btn: 'JSON ausblenden' },
+    fr: { view_json_btn: 'Voir JSON', hide_json_btn: 'Masquer JSON' },
+    es: { view_json_btn: 'Ver JSON', hide_json_btn: 'Ocultar JSON' },
+    it: { view_json_btn: 'Vedi JSON', hide_json_btn: 'Nascondi JSON' },
+    pl: { view_json_btn: 'Pokaż JSON', hide_json_btn: 'Ukryj JSON' },
+    pt: { view_json_btn: 'Ver JSON', hide_json_btn: 'Ocultar JSON' },
+    cs: { view_json_btn: 'Zobrazit JSON', hide_json_btn: 'Skrýt JSON' },
+    zh: { view_json_btn: '查看 JSON', hide_json_btn: '隐藏 JSON' },
+    sv: { view_json_btn: 'Visa JSON', hide_json_btn: 'Dölj JSON' },
+    tr: { view_json_btn: 'JSON’u gör', hide_json_btn: 'JSON’u gizle' },
+  };
   for (const _k of Object.keys(EXTRA_SNS_I18N)) {
-    if (I18N[_k]) Object.assign(I18N[_k], EXTRA_SNS_I18N[_k]);
+    if (I18N[_k]) Object.assign(I18N[_k], EXTRA_SNS_I18N[_k], VIEW_JSON_I18N[_k] || {});
   }
 
   const printerPillStyle = (hex) => {
@@ -3750,7 +3764,7 @@
         this._printersDb = window.__bambuPrintersDb;
         return this._printersDb;
       }
-      for (const url of ['/bambuspool_static/bambu_printers.json?v=2', '/local/printers/bambu_printers.json?v=2']) {
+      for (const url of ['/bambuspool_static/bambu_printers.json?v=3', '/local/printers/bambu_printers.json?v=3']) {
         try {
           const resp = await fetch(url, { cache: 'no-cache' });
           if (resp.ok) {
@@ -5562,11 +5576,13 @@
                       <div style="font-size:12.5px;color:var(--secondary-text-color);line-height:1.45;">
                         ${this._t('diag_desc')}
                       </div>
-                      <div class="btn-group" style="justify-content:flex-end;">
+                      <div class="btn-group" style="justify-content:flex-end;flex-wrap:wrap;">
+                        <button class="test-btn" id="btn-export-view" type="button">${this._t('view_json_btn')}</button>
                         <button class="test-btn" id="btn-export-copy" type="button">${this._t('copy_json_btn')}</button>
                         <button class="save-btn" id="btn-export-dl" type="button">${this._t('dl_json_btn')}</button>
                       </div>
                       <span class="save-msg" id="export-msg" style="text-align:right;"></span>
+                      <pre id="export-json-pre" style="display:none;margin:8px 0 0;padding:12px;border-radius:10px;background:var(--secondary-background-color,rgba(15,23,42,0.18));color:var(--primary-text-color);font-size:11.5px;line-height:1.45;max-height:300px;overflow:auto;border:1px solid rgba(148,163,184,0.25);white-space:pre-wrap;word-break:break-word;user-select:all;"></pre>
                     </div>
                   </div>
                 </div>
@@ -5607,12 +5623,44 @@
         const printers = this._getConfiguredPrinters().map((p, idx) => {
           const px = p.prefix;
           const shortPrefix = px.split('_')[0];
+          const anonId = `printer_${idx + 1}`;
+          const redactEntity = (eid) => {
+            if (!eid) return '';
+            let out = String(eid).split(px).join(anonId);
+            out = out.replace(/_[0-9a-z]{10,}(?=_|$)/gi, '_[SERIAL]');
+            return out;
+          };
+          const selectedSensors = {};
+          for (const sd of PRINTER_SENSOR_DEFS) {
+            const customEid = p[sd.key];
+            if (customEid) {
+              selectedSensors[sd.key] = `custom:${redactEntity(customEid)}`;
+            } else {
+              let autoEid = '';
+              for (const d of sd.dom) {
+                for (const sfx of sd.auto) {
+                  const cand = `${d}.${px}_${sfx}`;
+                  if (st[cand]) { autoEid = cand; break; }
+                }
+                if (autoEid) break;
+              }
+              selectedSensors[sd.key] = autoEid ? `auto:${redactEntity(autoEid)}` : 'missing';
+            }
+          }
+          const selectedAmsPrefixes = {};
+          for (const [u, ap] of Object.entries(p.amsPrefixes || {})) {
+            if (ap) selectedAmsPrefixes[`ams_${u}`] = redactEntity(ap);
+          }
+          const selectedAmsTrays = {};
           const amsAvailability = {};
           const amsSlotsLinked = {};
           for (const u of p.detectedAmsUnits || [1]) {
             amsAvailability[`ams_${u}`] = [1, 2, 3, 4].map((slot) => {
               const customTray = p.amsTrayEntities?.[`${u}_${slot}`];
-              return Boolean((customTray && st[customTray]) || st[`sensor.${px}_ams_${u}_tray_${slot}`]);
+              const autoTray = `sensor.${px}_ams_${u}_tray_${slot}`;
+              const resolved = (customTray && st[customTray]) ? customTray : (st[autoTray] ? autoTray : '');
+              selectedAmsTrays[`${u}_${slot}`] = customTray ? `custom:${redactEntity(customTray)}` : (resolved ? `auto:${redactEntity(resolved)}` : 'missing');
+              return Boolean(resolved);
             });
             amsSlotsLinked[`ams_${u}`] = [1, 2, 3, 4].map((slot) => {
               const slotEid =
@@ -5625,13 +5673,16 @@
             });
           }
           return {
-            anon_id: `printer_${idx + 1}`,
+            anon_id: anonId,
             enabled: p.enabled,
             modelId: p.modelId,
             amsType: p.amsType,
             amsUnits: p.amsUnits,
-            custom_sensors_count: Object.keys(p).filter((k) => k.startsWith('sns_') && p[k]).length,
+            custom_sensors_count: PRINTER_SENSOR_DEFS.filter((sd) => Boolean(p[sd.key])).length,
             custom_ams_trays_count: Object.values(p.amsTrayEntities || {}).filter(Boolean).length,
+            selected_sensors: selectedSensors,
+            selected_ams_prefixes: selectedAmsPrefixes,
+            selected_ams_trays: selectedAmsTrays,
             lastMaintenanceG: p.lastMaintenanceG || 0,
             entities_present: {
               printstatus: st[`sensor.${px}_printstatus`]?.state || st[`sensor.${px}_print_status`]?.state || null,
@@ -5658,7 +5709,7 @@
 
         return {
           exported_at: new Date().toISOString(),
-          integration_version: '1.4.3',
+          integration_version: '1.4.4',
           ha_version: this._hass?.config?.version || 'unknown',
           ha_language: this._hass?.language || 'unknown',
           ha_currency: this._hass?.config?.currency || 'EUR',
@@ -5716,6 +5767,22 @@
           printers,
         };
       };
+
+      const viewBtn = shadow.getElementById('btn-export-view');
+      const viewPre = shadow.getElementById('export-json-pre');
+      if (viewBtn && viewPre) {
+        viewBtn.addEventListener('click', () => {
+          const isOpen = viewPre.style.display !== 'none';
+          if (isOpen) {
+            viewPre.style.display = 'none';
+            viewBtn.textContent = this._t('view_json_btn');
+          } else {
+            viewPre.textContent = JSON.stringify(buildSafeDiagnostics(), null, 2);
+            viewPre.style.display = 'block';
+            viewBtn.textContent = this._t('hide_json_btn');
+          }
+        });
+      }
 
       shadow.getElementById('btn-export-copy').addEventListener('click', async () => {
         const expMsg = shadow.getElementById('export-msg');

@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.4.3-16a34a?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.4.4-16a34a?style=for-the-badge">
   <img alt="HACS" src="https://img.shields.io/badge/HACS-Ready-0ea5e9?style=for-the-badge">
   <img alt="Home Assistant" src="https://img.shields.io/badge/Home%20Assistant-2024.8%2B-41bdf5?style=for-the-badge&logo=homeassistant&logoColor=white">
   <img alt="Languages" src="https://img.shields.io/badge/i18n-12%20Languages-f97316?style=for-the-badge">
@@ -55,7 +55,7 @@
 ## Key Features
 
 * **1-Click Sidebar Dashboard (`/bambuspool`)** — Automatically adds a responsive full-width panel to the Home Assistant sidebar (optional; cards can also be placed on any existing Lovelace dashboard).
-* **Built-in 14-Model Bambu Lab Database** — Automatic serial-prefix detection, capability awareness (enclosure door, heated/monitored chamber, dual nozzle), and positioned live temperature/progress/light overlays on printer visuals.
+* **Built-in 14-Model Bambu Lab Database & Bundled Visuals** — Automatic serial-prefix detection, capability awareness (enclosure door, heated/monitored chamber, dual nozzle), bundled default studio images for all 14 printer models (`custom_components/bambuspool/www/models/`), and positioned live temperature/progress/light overlays.
 * **Smart Hardware & Safety Alerts** — Instant visual banners and mobile notifications for:
   * **HMS & Print Errors**
   * **Abrasive Filament (CF / GF / Glow) loaded on a Stainless Steel nozzle**
@@ -69,8 +69,8 @@
 * **Customizable Tabs, Appearance & Layout Presets** — Reorder or hide workspace tabs, switch between desktop/mobile presets, adjust UI scaling, configure printer column counts, stack or side-by-side printer cards, and toggle printer images per device (**Everywhere**, **Desktop only**, or **Mobile only**).
 * **Manual Printer & AMS Sensor Overrides** — Automatically detects printer and AMS entities while allowing manual overrides for any printer or AMS sensor under **Settings -> Printers -> Sensors**, plus total print hours displayed next to each printer name.
 * **Create Filaments & Spools Directly in Spoolman** — Add new brands, filaments, and `1–10` spools directly from the **Filaments** tab or via the **`+ Spoolman`** quick button on unlinked AMS slots. Supports importing live data from an **AMS slot** (material, color, temperatures, weight/remaining %, RFID tag), searching **Spoolman's External Database**, duplicating an existing filament, or manual entry — with optional 1-click assignment to an AMS slot (`bambuspool.create_spool`).
-* **Local 3D Model Viewer (`.STL` & `.3MF`)** — Built-in WebGL 3D inspector (`custom:spoolman-stl-viewer` & **3D Viewer** tab) running 100% locally in your browser with Spoolman spool color preview & search, volume/weight/cost & print time estimation, IndexedDB recent models cache, Smart Snap CAD measurements (Distance with `ΔX/ΔY/ΔZ`, 1-click Circle Diameter & auto-center snap, Area, Angle, custom measurement names), and 1-click A4 Technical Drawing PDF export.
-* **Privacy-Safe JSON Diagnostics Export** — Built-in 1-click **Copy JSON / Download JSON** in Settings (plus Home Assistant's native integration diagnostics) that automatically redacts URLs, IP addresses, serial numbers, and personal notify device names.
+* **Local 3D Model Viewer (`.STL` & `.3MF`)** — Built-in WebGL 3D inspector (`custom:spoolman-stl-viewer` & **3D Viewer** tab) running 100% locally in your browser with Spoolman spool color preview & search, volume/weight/cost & print time estimation, **remaining spool weight sufficiency check**, IndexedDB recent models cache, Smart Snap CAD measurements (Distance with `ΔX/ΔY/ΔZ`, 1-click Circle Diameter & auto-center snap, Area, Angle, custom measurement names), and 1-click A4 Technical Drawing PDF export.
+* **Privacy-Safe JSON Diagnostics Export** — Built-in 1-click **View JSON / Copy JSON / Download JSON** in Settings (plus Home Assistant's native integration diagnostics) that automatically redacts URLs, IP addresses, serial numbers, and personal notify device names.
 
 ---
 
@@ -145,7 +145,7 @@ BambuSpool includes a zero-dependency **WebGL 3D Model Viewer** (`custom:spoolma
 
 1. Open **HACS** in Home Assistant.
 2. Search for **BambuSpool** under **Integrations** (or click the **⋮** menu top-right -> **Custom repositories** -> add your GitHub URL with category **Integration**).
-3. Click **Download** (`v1.4.3`).
+3. Click **Download** (`v1.4.4`).
 4. **Restart Home Assistant** once so the new Python domain `bambuspool` is registered.
 
 ### Option B: Manual Installation

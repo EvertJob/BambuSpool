@@ -1169,6 +1169,24 @@
     ]);
   };
 
+  const SPOOL_FIT_I18N = {
+    nl: { spool_fit_ok: 'Voldoende op spoel', spool_fit_no: 'Onvoldoende op spoel' },
+    en: { spool_fit_ok: 'Enough on spool', spool_fit_no: 'Not enough on spool' },
+    de: { spool_fit_ok: 'Genug auf der Spule', spool_fit_no: 'Nicht genug auf Spule' },
+    fr: { spool_fit_ok: 'Assez sur la bobine', spool_fit_no: 'Pas assez sur la bobine' },
+    es: { spool_fit_ok: 'Suficiente en bobina', spool_fit_no: 'Insuficiente en bobina' },
+    it: { spool_fit_ok: 'Sufficiente su bobina', spool_fit_no: 'Insufficiente su bobina' },
+    pl: { spool_fit_ok: 'Wystarczy na szpuli', spool_fit_no: 'Za mało na szpuli' },
+    pt: { spool_fit_ok: 'Suficiente na bobina', spool_fit_no: 'Insuficiente na bobina' },
+    cs: { spool_fit_ok: 'Dostatek na cívce', spool_fit_no: 'Nedostatek na cívce' },
+    zh: { spool_fit_ok: '料盘余量充足', spool_fit_no: '料盘余量不足' },
+    sv: { spool_fit_ok: 'Tillräckligt på spole', spool_fit_no: 'Otillräckligt på spole' },
+    tr: { spool_fit_ok: 'Makarada yeterli', spool_fit_no: 'Makarada yetersiz' },
+  };
+  for (const _k of Object.keys(SPOOL_FIT_I18N)) {
+    if (VIEWER_I18N[_k]) Object.assign(VIEWER_I18N[_k], SPOOL_FIT_I18N[_k]);
+  }
+
   class SpoolmanStlViewer extends HTMLElement {
     constructor() {
       super();
@@ -1317,6 +1335,7 @@
           density: Number(a.filament_density || 1.24),
           price: Number(a.filament_price ?? a.price ?? 0),
           initial: Number(a.initial_weight || 1000),
+          remaining: Number(a.remaining_weight ?? st[k]?.state ?? 0),
         });
       }
       return out.sort((a, b) => a.id - b.id);
@@ -1495,6 +1514,7 @@
                   </div>
                 </div>
                 <div id="fit-badge"></div>
+                <div id="spool-fit-badge" style="margin-top:6px;"></div>
                 <div class="err-msg" id="err-msg"></div>
               </div>
               <div class="box" id="meas-box">
@@ -1983,6 +2003,16 @@
       const fits = m.sizeX <= bed && m.sizeY <= bed && m.sizeZ <= bed;
       const fitEl = sr.getElementById('fit-badge');
       fitEl.innerHTML = `<span class="fit-pill ${fits ? 'fit-ok' : 'fit-no'}">${fits ? '✓' : '⚠'} ${escapeHtml(this._t(fits ? 'bed_fit_ok' : 'bed_fit_no'))} (${bed}³ mm)</span>`;
+
+      const spoolFitEl = sr.getElementById('spool-fit-badge');
+      if (spoolFitEl) {
+        if (sp && Number.isFinite(sp.remaining)) {
+          const enough = sp.remaining >= estG;
+          spoolFitEl.innerHTML = `<span class="fit-pill ${enough ? 'fit-ok' : 'fit-no'}">${enough ? '✓' : '⚠'} ${escapeHtml(this._t(enough ? 'spool_fit_ok' : 'spool_fit_no'))} (${Math.round(sp.remaining)} g / ${estG.toFixed(1)} g)</span>`;
+        } else {
+          spoolFitEl.innerHTML = '';
+        }
+      }
     }
 
     _initGL() {

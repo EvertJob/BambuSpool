@@ -59,8 +59,8 @@ In newer `ha-bambulab` versions—especially with **AMS 2 Pro**, **AMS HT**, or 
 2. Select your exact usage entity under **Total usage**.
 3. Click **Save settings**.
 
-### Q: Can I use real photos of my printers instead of the built-in vector graphics?
-**Yes!** Place your image in `/config/www/printers/` (for example `/config/www/printers/a1.jpg` or `/config/www/printers/models/<model_id>.jpg`), and BambuSpool will automatically use it and place the live temperature/progress overlays on top. You can also hide printer images per device (**Everywhere**, **Desktop only**, or **Mobile only**) under **Settings -> Appearance**.
+### Q: Do I need to copy printer images into `/config/www/printers/` manually?
+**No!** Since **v1.4.4**, all 14 Bambu Lab printer model images (`a1_mini`, `a1`, `a2l`, `p1p`, `p1s`, `p2s`, `x1`/`x1c`, `x1e`, `x2d`, `h2s`, `h2d`, `h2d_pro`, `h2c`) are bundled directly inside `custom_components/bambuspool/www/models/` and served automatically via `/bambuspool_static/models/`.
 
 ---
 
@@ -178,6 +178,9 @@ BambuSpool supports **12 languages**: English (`en`), Dutch (`nl`), German (`de`
 ---
 
 ## 10. Troubleshooting & Privacy-Safe Diagnostics
+
+### Q: I mapped my AMS 2 Pro trays manually, but the Spool Popup still doesn't show the "Load in AMS" dropdown!
+Make sure you are on **v1.4.4** or newer and hard-refresh (`Ctrl + F5`). In **v1.4.4**, `spool-detail-popup.js` was updated so `discoverAmsSlots()` reads your manual `amsTrayEntities` overrides and standalone `sensor.ams*_tray_*` entities too.
 
 ### Q: I updated BambuSpool and restarted Home Assistant, but I still see the old UI or missing languages!
 Home Assistant restarts the backend, but your **browser or Companion App caches JavaScript**:

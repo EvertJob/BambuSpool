@@ -457,17 +457,15 @@
       }
     }
     const slots = [];
-    for (const eid of Object.keys(states).sort()) {
-      const m = eid.match(/^sensor\.(.+)_ams_(\d+)_tray_(\d+)$/);
-      if (!m) continue;
-      const px = m[1];
-      const amsNum = Number(m[2]);
-      const slotNum = Number(m[3]);
+    const seenTrays = new Set();
+    const amsModelMap = { ams_lite: 'AMS Lite', ams: 'AMS', ams_2_pro: 'AMS 2 Pro', ams_ht: 'AMS HT' };
+    const addSlot = (px, amsNum, slotNum, trayEid, pCfg) => {
+      if (!trayEid || seenTrays.has(trayEid)) return;
+      seenTrays.add(trayEid);
       const short = px.split('_')[0];
       const shortUp = short.toUpperCase();
-      const pCfg = cfgByPrefix.get(px);
-      if (pCfg && pCfg.enabled === false) continue;
       const pName = pCfg?.name || `Bambu Lab ${shortUp}`;
+      const amsBase = amsModelMap[pCfg?.amsType] || 'AMS';
       const helperEid = `input_number.ams_${px}_ams_${amsNum}_slot_${slotNum}_spool_id`;
       const candidates = [
         `sensor.bambuspool_${px}_ams_${amsNum}_slot_${slotNum}_spool`,
@@ -477,14 +475,45 @@
       const slotEid = candidates.find((c) => states[c]) || helperEid;
       slots.push({
         slot: slotEid,
-        tray: eid,
+        tray: trayEid,
         helper: states[helperEid] ? helperEid : '',
         printerId: `${px}_ams_${amsNum}`,
         printerPrefix: px,
         amsNum,
         slotNum,
-        title: `${pName} · AMS${amsNum > 1 ? ` ${amsNum}` : ''} Slot ${slotNum}`,
+        title: `${pName} · ${amsBase}${amsNum > 1 ? ` ${amsNum}` : ''} Slot ${slotNum}`,
       });
+    };
+
+    if (Array.isArray(cfgPrinters)) {
+      for (const pCfg of cfgPrinters) {
+        if (!pCfg?.prefix || pCfg.enabled === false) continue;
+        const trays = pCfg.amsTrayEntities || {};
+        for (const [tKey, customEid] of Object.entries(trays)) {
+          if (!customEid || !states[customEid]) continue;
+          const [uStr, sStr] = tKey.split('_');
+          addSlot(pCfg.prefix, Number(uStr || 1), Number(sStr || 1), customEid, pCfg);
+        }
+      }
+    }
+
+    for (const eid of Object.keys(states).sort()) {
+      const m = eid.match(/^sensor\.(.+)_ams_(\d+)_tray_(\d+)$/);
+      if (m) {
+        const px = m[1];
+        const pCfg = cfgByPrefix.get(px);
+        if (pCfg && pCfg.enabled === false) continue;
+        addSlot(px, Number(m[2]), Number(m[3]), eid, pCfg);
+        continue;
+      }
+      const m2 = eid.match(/^sensor\.(ams[^.]*)_tray_(\d+)$/i);
+      if (m2) {
+        const enabledPrns = Array.isArray(cfgPrinters) ? cfgPrinters.filter((p) => p?.enabled !== false) : [];
+        const fallbackPrn = enabledPrns.length === 1 ? enabledPrns[0] : null;
+        if (fallbackPrn) {
+          addSlot(fallbackPrn.prefix, 1, Number(m2[2]), eid, fallbackPrn);
+        }
+      }
     }
     return slots;
   };
