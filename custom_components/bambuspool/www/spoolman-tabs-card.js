@@ -4216,12 +4216,12 @@
         notifyDryDone: saved?.notifyDryDone === true,
         flowsEnabled: saved?.flowsEnabled !== false,
         abrasiveCheck: saved?.abrasiveCheck !== false,
-        lowStockG: Number.isFinite(Number(saved?.lowStockG)) ? Number(saved.lowStockG) : 100,
+        lowStockG: (saved?.lowStockG !== undefined && saved?.lowStockG !== null && saved?.lowStockG !== '' && Number.isFinite(Number(saved.lowStockG))) ? Number(saved.lowStockG) : 100,
         notifyLowStock: saved?.notifyLowStock !== false,
         notifyInsufficient: saved?.notifyInsufficient !== false,
         deductOnFail: saved?.deductOnFail !== false,
         notifyServices: saved?.notifyServices || '',
-        maintenanceKg: Number.isFinite(Number(saved?.maintenanceKg)) ? Number(saved.maintenanceKg) : 10,
+        maintenanceKg: (saved?.maintenanceKg !== undefined && saved?.maintenanceKg !== null && saved?.maintenanceKg !== '' && Number.isFinite(Number(saved.maintenanceKg))) ? Number(saved.maintenanceKg) : 10,
       };
     }
 
@@ -4805,7 +4805,7 @@
                   <span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(148,163,184,0.16);color:var(--secondary-text-color);white-space:nowrap;">${escapeHtml(hrsTxt)}</span>
                   ${
                     camList.length
-                      ? `<button type="button" class="maint-reset-btn" style="height:24px;padding:0 8px;display:inline-flex;align-items:center;gap:4px;" data-open-cam='${escapeHtml(JSON.stringify({ name: p.name, cams: camList }))}' title="${escapeHtml(this._t('cam_btn_tip'))}"><ha-icon icon="mdi:cctv" style="--mdc-icon-size:14px;"></ha-icon>${camList.length > 1 ? `<span>${camList.length}</span>` : ''}</button>`
+                      ? `<button type="button" class="cam-open-btn" style="height:24px;padding:0 8px;display:inline-flex;align-items:center;gap:4px;border-radius:7px;border:1px solid rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);color:var(--primary-text-color,#0f172a);font:inherit;font-size:11px;font-weight:600;cursor:pointer;" data-open-cam='${escapeHtml(JSON.stringify({ name: p.name, cams: camList }))}' title="${escapeHtml(this._t('cam_btn_tip'))}"><ha-icon icon="mdi:cctv" style="--mdc-icon-size:14px;"></ha-icon>${camList.length > 1 ? `<span>${camList.length}</span>` : ''}</button>`
                       : ''
                   }
                 </span>
@@ -6400,10 +6400,34 @@
       shadow.querySelectorAll('.maint-reset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const px = btn.getAttribute('data-maint-prefix');
-          const curTotal = Number(
-            (this._hass?.states?.[`sensor.${px}_totaalgebruik`] || this._hass?.states?.[`sensor.${px}_total_usage`])?.state || 0
-          );
-          btn.setAttribute('data-maint-g', String(curTotal));
+          const prn = (this._getConfiguredPrinters() || []).find((x) => x.prefix === px) || {};
+          const uSt =
+            (prn.usageEntity && this._hass?.states?.[prn.usageEntity]) ||
+            this._hass?.states?.[`sensor.${px}_totaalgebruik`] ||
+            this._hass?.states?.[`sensor.${px}_total_usage`];
+          const uom = String(uSt?.attributes?.unit_of_measurement || '').trim().toLowerCase();
+          let curTotal = 0;
+          if (uom === 'g') {
+            curTotal = Number(uSt?.state || 0);
+          } else if (uom === 'kg') {
+            curTotal = Number(uSt?.state || 0) * 1000;
+          } else {
+            const logs = (this._hass?.states?.['sensor.bambuspool_print_log'] || this._hass?.states?.['sensor.spoolmanscale_print_log'])?.attributes?.logs || {};
+            const keys = new Set([
+              String(prn.scaleName || '').toLowerCase(),
+              String(prn.shortName || '').toLowerCase(),
+              String(prn.name || '').toLowerCase(),
+            ].filter(Boolean));
+            for (const arr of Object.values(logs)) {
+              if (!Array.isArray(arr)) continue;
+              for (const it of arr) {
+                if (keys.has(String(it?.printer || '').trim().toLowerCase())) {
+                  curTotal += Number(it?.used_g) || 0;
+                }
+              }
+            }
+          }
+          btn.setAttribute('data-maint-g', String(Math.round(curTotal)));
           btn.textContent = this._t('reset_saved');
           btn.style.borderColor = '#16a34a';
           btn.style.color = '#16a34a';

@@ -780,7 +780,8 @@ class BambuSpoolManager:
             if ams_type == "none":
                 continue
             slot_count = 1 if ams_type == "ams_ht" else 4
-            units = cfg.get("amsUnits") or [1]
+            raw_units = cfg.get("amsUnits")
+            units = raw_units if isinstance(raw_units, list) else [1]
             scale_name = cfg.get("scaleName") or px.split("_")[0].upper()
             for u in units:
                 u_num = int(u)
@@ -1121,10 +1122,11 @@ class BambuSpoolManager:
         total_ticks = sum(t for _, _, t in slot_ticks) or 1
         now_ts = _now_iso()
         printer_short = self._printer_display_name(px, use_scale_name=True)
+        raw_low = self.settings.get("lowStockG")
         low_threshold = float(
-            self.settings.get(
-                "lowStockG", self.cfg.get(CONF_LOW_STOCK_G, DEFAULT_LOW_STOCK_G)
-            )
+            raw_low
+            if raw_low is not None
+            else self.cfg.get(CONF_LOW_STOCK_G, DEFAULT_LOW_STOCK_G)
         )
 
         for info, sid, ticks in slot_ticks:
@@ -1153,7 +1155,7 @@ class BambuSpoolManager:
         await self.async_refresh_spoolman()
 
         # Check low stock
-        if self.settings.get("notifyLowStock", True):
+        if self.settings.get("notifyLowStock", True) and low_threshold > 0:
             for _, sid, _ in slot_ticks:
                 rem = float(self.spools_by_id.get(sid, {}).get("remaining_weight") or 0)
                 if 0 <= rem <= low_threshold:
