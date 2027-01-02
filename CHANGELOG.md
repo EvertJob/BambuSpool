@@ -4,7 +4,7 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
-## [1.4.3] - 2027-01-02
+## [1.4.3] - 2027-01-02 (`#10`, `#11`)
 
 ### ✨ New
 - 📜 **Clickable AMS Slot History (`spool-detail-popup.js`, `manager.py`, `sensor.py`):** Clicking the AMS slot badge (e.g. `Bambu Lab A1 · AMS Lite Slot 3`) in the spool popup opens the persistent history of all spools previously loaded into that specific AMS slot, complete with a 1-click **Load in AMS** button to reload any historical spool back into that slot (translated across all 12 languages).
@@ -17,7 +17,7 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
-## [1.4.2] - 2027-01-02
+## [1.4.2] - 2027-01-02 (`#9`)
 
 ### ✨ New
 - 📖 **Comprehensive FAQ & Wiki Guide ([docs/FAQ.md](docs/FAQ.md)):** Added a thorough English FAQ covering setup, AMS 2 Pro / AMS HT sensor mapping, Spoolman filament creation, automatic deduction, MQTT-free operation, drying charts, Flow Builder, 3D Model Viewer, and troubleshooting.
@@ -32,7 +32,7 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
-## [1.4.1] - 2027-01-01
+## [1.4.1] - 2027-01-01 (`#8`)
 
 ### 🛠️ Improved
 - 📊 **Up-to-Date Diagnostics & Help JSON Export:** Updated `VERSION` (`1.4.1`), `buildSafeDiagnostics()`, `custom_elements_registered` (`spoolman-stl-viewer`, `bambu-flow-builder`), appearance/flow settings, flow node/edge counts, and per-printer custom sensor override counts (strictly privacy-safe).
@@ -42,7 +42,7 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
-## [1.4.0] - 2027-01-01
+## [1.4.0] - 2027-01-01 (`#7`)
 
 ### ✨ New
 - 🧵 **Create Filaments & Spools in Spoolman:** Added a **New filament / spool** modal in the **Filaments** tab (`spoolman-library-card.js`) backed by new WebSocket commands (`bambuspool/spoolman_catalog`, `bambuspool/create_spool`) and the `bambuspool.create_spool` Home Assistant service.
@@ -52,7 +52,7 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
-## [1.3.0] - 2027-01-01
+## [1.3.0] - 2027-01-01 (`#5`, `#6`)
 
 ### ✨ New
 - 🔀 **Visual Bambu Lab Flow Builder (`custom:bambu-flow-builder`):** Drag-and-drop automation builder powered by a built-in backend flow engine (`flow_engine.py`) with Bambu Lab triggers (Print Status, Progress & Layers, AMS/HMS Alerts), logic/filter nodes (RBE, If/Else, Delay/Cooldown), action nodes (HA Notify + Camera Snapshot, Discord/Telegram Webhooks, HA Service Call, Debug Console), an extensive template variable menu, and a live Bambu Event Simulator.
@@ -72,7 +72,7 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
-## [1.2.0] - 2027-01-01
+## [1.2.0] - 2027-01-01 (`#4`)
 
 ### ✨ New
 - 🧊 **Local 3D Model Viewer (`.STL` & `.3MF`):** Added a built-in WebGL 3D viewer (`custom:spoolman-stl-viewer` and **3D Viewer** tab) running 100% locally in your browser with drag/drop loading, 360° orbit, pan, zoom, wireframe, build plate grid, and auto-spin.
@@ -89,7 +89,7 @@ All notable changes to **BambuSpool** are documented in this file.
 
 ---
 
-## [1.1.0] - 2027-01-01
+## [1.1.0] - 2027-01-01 (`#1`, `#2`, `#3`)
 
 ### ✨ New
 - 🎨 **Custom Printer Colors:** Pick a dedicated color per printer under **Settings → Printers**, automatically applied to printer badges across **History**, **Drying**, and **Filaments**.
